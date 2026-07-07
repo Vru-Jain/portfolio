@@ -122,16 +122,19 @@ Sources: Fancy Components (fancycomponents.dev — the distinctive/rare pick), M
 
 ### Photos — files in `/images`
 
-- `1G2A9557.JPG` — 6000×4000, speaking with mic at **UK-India Advanced AI Bootcamp** (Network Science × UK Government). Prime About/documentary image. *Open: his role there, for the caption.*
+- `1G2A9557.JPG` — 6000×4000, speaking with mic at **UK-India Advanced AI Bootcamp** (Network Science × UK Government). **Decided 2026-07-07: he presented there** — this is the About-page image; caption says he presented at the bootcamp. Also earns a mention in About copy.
 - `WhatsApp Image 2024-07-02...jpg` — 640×640 B&W waterside portrait. Fits the desaturated editorial treatment; resolution caps it at small display sizes (~300px max).
 
 **Asset policy:** originals in `/Certificates` and `/images` stay **untracked** (repo goes public; no raw 5.8MB originals or full-res certificate scans in history). Build step produces optimized derivatives into `public/`.
 
+### Curation decisions (user, 2026-07-07)
+
+- **Certifications on site: strongest 3 only** — Yale Financial Markets (with honors), Microsoft Data Analysis, SS&C Blue Prism RPA. Google Python omitted. British Council stays an About one-liner.
+- **Bootcamp photo: use it; he presented** at the UK-India Advanced AI Bootcamp — About-page image with "presented" caption.
+
 ### Still pending
 
-1. **CV PDF** for `/cv.pdf` — not found in Downloads or repo as of 2026-07-07. Drop-in file; does not block planning or build.
-2. **Curation decisions** (user, at spec review): include Google Python cert or show only the strongest 3? Bootcamp photo caption wording?
-3. Formal sign-off on Section 9/architecture (presented; no objections raised yet).
+1. **CV PDF** for `/cv.pdf` — not delivered as of 2026-07-07. Drop-in file; does not block planning or build. Wire the CV link to `/cv.pdf` regardless; add file when it arrives.
 
 ## 12. Next step
 
