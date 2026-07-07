@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-06
 **Owner:** Vrushabh Jain (Vru-Jain)
-**Status:** Design approved section-by-section in brainstorming session. Awaiting final content inputs (see "Pending inputs") before implementation planning.
+**Status:** Design approved section-by-section in brainstorming session. Content inputs received 2026-07-07 (certs + photos; CV still pending — non-blocking). Ready for implementation planning after curation decisions in §11.
 
 ---
 
@@ -66,7 +66,8 @@ Chosen over Astro (new framework for a one-shot build; doesn't showcase his inte
 3. **Honest margin notes in case studies** (small mono asides), e.g. CGPO: "The landing page took three redesigns. The first two were rejected for changing colors instead of structure."
 4. **Mumbai, unapologetically:** "AI Engineer, Mumbai" in hero; live IST clock in footer (mono).
 5. **Living status line in footer:** `now: building NAUTOS at Martech · training A2C agents on rented GPUs` (NO student references).
-6. British Council Climate Action Project involvement — one line in About.
+6. British Council **Climate Skills — Seeds for Transition India** participation (Nov 2025, with HSBC/HSNC University) — one line in About, not in the certifications list.
+7. **UK-India Advanced AI Bootcamp** (Network Science × UK Government, pre-summit of the AI Impact Summit) — he has a strong 6000×4000 photo speaking with a mic there. Candidate for the About-page image or a documentary moment. *Caption needs his confirmation of role (presented vs. participated).*
 
 ## 7. Component palette (each used EXACTLY once, in one role)
 
@@ -107,12 +108,30 @@ Sources: Fancy Components (fancycomponents.dev — the distinctive/rare pick), M
 - **LinkedIn:** Featured section links the three case studies + site.
 - Links inventory: GitHub `Vru-Jain` · LinkedIn `/in/vru-jain` · StackOverflow `users/22717445` · email `vrushabhjain2016@gmail.com` · live: `cgpo-project.vercel.app`, `aqi-dashboard-eight.vercel.app` · CGPO paper PDF in repo `LogBook/`.
 
-## 11. Pending inputs (user delivers next session)
+## 11. Content inputs (received 2026-07-07, except where noted)
 
-1. **Certifications list** (name + issuer + year) — user will paste in chat (LinkedIn blocks automated reading; attempted and confirmed blocked).
-2. **Photos** — user drops candidates in a folder (suggested `C:\Users\vrush\portfolio-assets`) and shares the path.
-3. **CV PDF** for `/cv.pdf` (latest: `Vrushabh-Jain-CV.pdf` seen in Downloads).
-4. Formal sign-off on Section 9/architecture (presented; no objections raised yet).
+### Certifications — files in `/Certificates` (originals; web derivatives generated at build)
+
+| # | Certificate | Issuer | Date | Notes |
+|---|---|---|---|---|
+| 1 | Financial Markets — **with honors** | Yale University (Robert J. Shiller) via Coursera | Oct 2023 | Strongest finance/quant signal (JPMC/Citi). Verify: `coursera.org/verify/XCHPWFC4BD5V` |
+| 2 | Career Essentials in Data Analysis | Microsoft × LinkedIn | Mar 2023 | Skills: Data Analysis, Visualization, Analytics |
+| 3 | SS&C Blue Prism RPA Professional Certificate | SS&C Blue Prism via LinkedIn Learning | Mar 2023 | Ties to the automation/Martech story |
+| 4 | Crash Course on Python | Google via Coursera | Jun 2021 | Entry-level, oldest — candidate to omit from site (curation question below) |
+| 5 | Climate Skills — Seeds for Transition India | British Council × HSBC (at HSNC University) | Nov 2025 | Participant cert. Planned as About one-liner (§6.6), NOT in certifications list |
+
+### Photos — files in `/images`
+
+- `1G2A9557.JPG` — 6000×4000, speaking with mic at **UK-India Advanced AI Bootcamp** (Network Science × UK Government). Prime About/documentary image. *Open: his role there, for the caption.*
+- `WhatsApp Image 2024-07-02...jpg` — 640×640 B&W waterside portrait. Fits the desaturated editorial treatment; resolution caps it at small display sizes (~300px max).
+
+**Asset policy:** originals in `/Certificates` and `/images` stay **untracked** (repo goes public; no raw 5.8MB originals or full-res certificate scans in history). Build step produces optimized derivatives into `public/`.
+
+### Still pending
+
+1. **CV PDF** for `/cv.pdf` — not found in Downloads or repo as of 2026-07-07. Drop-in file; does not block planning or build.
+2. **Curation decisions** (user, at spec review): include Google Python cert or show only the strongest 3? Bootcamp photo caption wording?
+3. Formal sign-off on Section 9/architecture (presented; no objections raised yet).
 
 ## 12. Next step
 

@@ -1,0 +1,4 @@
+# Raw content originals — never committed (repo goes public).
+# Optimized web derivatives are generated into public/ at build time.
+/Certificates/
+/images/
