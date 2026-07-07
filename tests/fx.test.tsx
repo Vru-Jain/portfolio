@@ -30,3 +30,22 @@ describe("fx text components accessibility", () => {
     expect(container.textContent).toBe("01");
   });
 });
+
+import { BlurFade } from "@/components/fx/blur-fade";
+import { NumberTicker } from "@/components/fx/number-ticker";
+
+describe("fx view components", () => {
+  it("BlurFade renders its children", () => {
+    render(
+      <BlurFade>
+        <p>section content</p>
+      </BlurFade>,
+    );
+    expect(screen.getByText("section content")).toBeInTheDocument();
+  });
+
+  it("NumberTicker renders a numeric starting value", () => {
+    const { container } = render(<NumberTicker value={117} />);
+    expect(container.textContent).toMatch(/^\d/);
+  });
+});
