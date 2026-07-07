@@ -2,3 +2,12 @@
 # Optimized web derivatives are generated into public/ at build time.
 /Certificates/
 /images/
+
+# dependencies / build
+/node_modules
+/.next
+/out
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+.vercel
