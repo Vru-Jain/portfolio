@@ -1,6 +1,8 @@
 import "./globals.css";
 import { Fraunces, Inter, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/site/header";
+import { Footer } from "@/components/site/footer";
+import { StickyFooterReveal } from "@/components/fx/sticky-footer";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -23,10 +25,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <div className="relative z-10 bg-paper">
+        <div className="relative z-10 bg-paper pb-24">
           <Header />
           <main id="main">{children}</main>
         </div>
+        <StickyFooterReveal height="360px">
+          <Footer />
+        </StickyFooterReveal>
       </body>
     </html>
   );
