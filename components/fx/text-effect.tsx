@@ -1,18 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/fx/use-safe-reduced-motion";
 
 type Props = { text: string; className?: string; delay?: number };
 
 export function TextEffect({ text, className, delay = 0 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) {
     return <p className={className}>{text}</p>;
   }
   const words = text.split(" ");
   const totalMs = 0.6; // spec: ~600ms total
   return (
-    <p className={className} aria-label={text}>
+    <p className={className} role="text" aria-label={text}>
       <span aria-hidden="true">
         {words.map((word, i) => (
           <motion.span

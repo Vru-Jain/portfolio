@@ -1,11 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/fx/use-safe-reduced-motion";
 
 type Props = { children: React.ReactNode; className?: string; delay?: number };
 
 export function BlurFade({ children, className, delay = 0 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) {
     return <div className={className}>{children}</div>;
   }

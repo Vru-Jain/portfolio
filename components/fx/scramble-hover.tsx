@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/fx/use-safe-reduced-motion";
 
 const SCRAMBLE_CHARS = "0123456789";
 
@@ -10,7 +10,7 @@ type Props = { text: string; className?: string };
 export function ScrambleHover({ text, className }: Props) {
   const [display, setDisplay] = useState(text);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
 
   function stop() {
     if (timer.current) clearInterval(timer.current);
@@ -48,6 +48,7 @@ export function ScrambleHover({ text, className }: Props) {
         stop();
         setDisplay(text);
       }}
+      role="text"
       aria-label={text}
     >
       <span aria-hidden="true">{display}</span>

@@ -1,17 +1,18 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/fx/use-safe-reduced-motion";
 
 type Props = { text: string; className?: string };
 
 export function LetterSwapHover({ text, className }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) {
     return <span className={className}>{text}</span>;
   }
   return (
     <span
       className={`group/swap relative inline-block overflow-hidden align-bottom ${className ?? ""}`}
+      role="text"
       aria-label={text}
     >
       <span aria-hidden="true" className="flex">

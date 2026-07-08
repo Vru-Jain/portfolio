@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/fx/use-safe-reduced-motion";
 
 type Props = {
   text: string;
@@ -15,14 +16,14 @@ export function VerticalCutReveal({
   delay = 0,
   stagger = 0.025,
 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) {
     return <span className={className}>{text}</span>;
   }
   const words = text.split(" ");
   let charIndex = 0;
   return (
-    <span className={className} aria-label={text}>
+    <span className={className} role="text" aria-label={text}>
       <span aria-hidden="true">
         {words.map((word, w) => (
           <span key={w} className="inline-block whitespace-nowrap">
