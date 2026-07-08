@@ -1,0 +1,78 @@
+import { CaseStudyShell } from "@/components/case-study/shell";
+import { MetricRow, Metric } from "@/components/case-study/metric";
+import { MarginNote } from "@/components/case-study/margin-note";
+
+export const metadata = {
+  title: "Parsel — deterministic PDF table extraction",
+  description:
+    "A fully offline, rule-based engine that extracts spare-parts tables from PDF manuals — and beat the ML tier it replaced, byte for byte.",
+};
+
+<CaseStudyShell slug="parsel">
+
+## Problem
+
+Maritime spare-parts manuals arrive as PDFs — often scanned — and their
+tables must land in a fixed 14-column Excel schema. The environment rules out
+cloud anything: documents cannot leave the machine, so every stage has to run
+locally, offline, on ordinary Windows hardware, operated by people who are not
+developers.
+
+## Constraints
+
+- **No network, ever.** No API calls, no model downloads, no telemetry.
+- Scanned pages are routine, so OCR had to ship **inside** the app.
+- The deliverable is an `.exe` a non-technical operator can run — no Python,
+  no installers-of-installers.
+
+## Architecture
+
+A five-stage pipeline: `pdf_extractor → semantic_mapper → transformer →
+qc_validator → Excel`, with a preview window before anything touches disk.
+PyMuPDF reconstructs tables from text blocks scored by header quality; pages
+without a text layer are detected and routed through bundled RapidOCR (ONNX),
+which rebuilds rows from word-level bounding boxes. Headers map onto the
+schema by exact alias lookup first, edit-distance fuzzy matching second.
+A reconciliation check compares detected item numbers against extracted rows,
+so silent row loss is surfaced rather than hidden — and a failure on one page
+never aborts the rest of the file.
+
+## Decisions
+
+| Choice | Why |
+| --- | --- |
+| PyMuPDF only — no Camelot, no pdfplumber | Camelot needs a separate Ghostscript install and is GPL. pdfplumber took ~13 minutes to open a 492-page manual; PyMuPDF took 0.2 seconds, with no loss in extraction quality. |
+| No ML for column mapping | A semantic-embedding tier (sentence-transformers + PyTorch) produced **byte-identical** results to exact + fuzzy matching on real manuals — while adding ~1 GB, ~18 s of startup, and a DLL conflict with Qt. Removed. |
+| PyInstaller `--onedir`, not `--onefile` | `--onefile` re-extracts on every launch: slower, antivirus-prone, DLL-fragile. |
+| `config.json` beside the exe, not frozen in | Business rules stay editable after the build — new column aliases don't need a release. |
+| Language detection off by default | Unreliable on short part-name strings; gated behind a setting and a length guard. |
+
+<MarginNote>
+  The embedding experiment is the whole thesis in one line: measure the ML
+  tier against the rules, and keep whichever earns it. Here, the rules won —
+  byte for byte, a gigabyte lighter.
+</MarginNote>
+
+## Outcomes
+
+<MetricRow>
+  <Metric
+    before="13 min"
+    value={0.2}
+    decimals={1}
+    suffix=" s"
+    label="to open a 492-page manual — PyMuPDF vs pdfplumber"
+  />
+  <Metric value={117} label="tests in the suite" />
+  <Metric value={150} suffix=" MB" label="packaged, fully offline" />
+</MetricRow>
+
+A self-contained Windows build that starts instantly, extracts and validates
+against the schema, flags QC failures on their own sheet, and shows the
+operator exactly what will be written before it is. Deterministic where it
+matters — OCR, the one learned component, only at the edge where scanned
+pages force it.
+
+{/* TODO(screenshots): parsel-preview */}
+
+</CaseStudyShell>
