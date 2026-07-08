@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Hero } from "@/components/site/hero";
+import { SelectedWork } from "@/components/site/selected-work";
 
 describe("Hero", () => {
   it("renders name, role, and the four hero links", () => {
@@ -23,5 +24,18 @@ describe("Hero", () => {
       "href",
       "mailto:vrushabhjain2016@gmail.com",
     );
+  });
+});
+
+describe("SelectedWork", () => {
+  it("links to all three case studies", () => {
+    render(<SelectedWork />);
+    for (const slug of ["nautos", "cgpo", "parsel"]) {
+      expect(
+        screen.getAllByRole("link").some(
+          (a) => a.getAttribute("href") === `/work/${slug}`,
+        ),
+      ).toBe(true);
+    }
   });
 });
