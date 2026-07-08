@@ -1,8 +1,12 @@
 import "./globals.css";
+import type { Metadata } from "next";
 import { Fraunces, Inter, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { StickyFooterReveal } from "@/components/fx/sticky-footer";
+import { SITE_URL } from "@/lib/site";
+import { site } from "@/content/data";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -11,6 +15,26 @@ const fraunces = Fraunces({
 });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Vrushabh Jain — AI Engineer, Mumbai",
+    template: "%s · Vrushabh Jain",
+  },
+  description: site.thesis,
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  url: SITE_URL,
+  address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+  sameAs: site.links.map((l) => l.href),
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -32,6 +56,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyFooterReveal height="360px">
           <Footer />
         </StickyFooterReveal>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <Analytics />
       </body>
     </html>
   );
