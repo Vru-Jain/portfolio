@@ -1,3 +1,5 @@
+import { Hero } from "@/components/site/hero";
+
 export default function Home() {
-  return <main>portfolio scaffold</main>;
+  return <Hero />;
 }
