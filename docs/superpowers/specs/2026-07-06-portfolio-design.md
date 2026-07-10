@@ -85,6 +85,16 @@ Sources: Fancy Components (fancycomponents.dev — the distinctive/rare pick), M
 
 **Restraint rules:** ≤ ~500ms each; all respect `prefers-reduced-motion`; nothing animates on case-study reading surface; no other motion anywhere. (Component availability verified at build time; substitute like-for-like if a source changed.)
 
+**Amendment (2026-07-08, user feedback "looks bland" + refs skiper-ui.com / cult-ui.com / ruixen portfolio):**
+
+| Moment | Component | Effect |
+|---|---|---|
+| Site navigation | **Floating Dock** (owned; ruixen-inspired, made ours) | bottom-center pill, proximity magnification, mono tooltips, live status-dot + IST-clock cap — the "production console" |
+| Work-card hover | **Hover Peek** (owned) | screenshot preview floats with the cursor; renders only when the project has a cover image |
+| Thesis key phrase | navy accent | "run in production" set in navy (spec §5 always called for this) |
+
+Top header reduced to the wordmark only (LetterSwapHover's role moves there); nav lives in the dock. Both new components are hover-driven (no autonomous motion), keyboard-accessible, and reduced-motion safe — the restraint rules above still hold.
+
 ## 8. Anti-"vibe-coded" guardrails (hard rules)
 
 - **Banned:** purple/teal gradient meshes; glassmorphism; emoji section headers; tech-logo marquees; icon+title+blurb 3-col feature grids; "passionate about crafting scalable solutions" filler; default-shadcn-looking cards; AI-generated imagery; student framing.
@@ -139,3 +149,48 @@ Sources: Fancy Components (fancycomponents.dev — the distinctive/rare pick), M
 ## 12. Next step
 
 User reviews this spec → then invoke **superpowers:writing-plans** to produce the implementation plan. Implementation only after that plan exists.
+
+---
+
+## 13. v2 redesign — "Monograph in a ruixen frame" (2026-07-10, supersedes §5, §7, and the 2026-07-08 amendment)
+
+**Trigger:** user verdict — the built site still reads generic/"vibecoded" despite §8's guardrails. Diagnosis: the guardrails ban clichés but the *chosen ingredients* are themselves the 2024–26 AI-portfolio kit: Fraunces + Inter + Geist Mono, mono `01 02 03` section numbers, uppercase tracked kickers, floating dock, sticky-footer reveal, blur-fade/cut-reveal motion set. Passing §8 while using these still pattern-matches to generated sites.
+
+**Base reference (user-chosen):** the ruixen portfolio (`portfolio-ruixens-projects.vercel.app`) — narrow centered column, hairline dividers, quiet text header, live GitHub data, compact project cards, near-monochrome. We adopt its skeleton and quietness; the voice, type, and signature elements below are ours.
+
+### 13.1 Typography (replaces §5 type)
+
+- **Charter** (Matthew Butterick's free webfonts; `next/font/local`, files committed) for everything: name, headings, body, links, buttons.
+- **Iosevka** (OFL; two weights, subset) strictly for *data*: IST clock, dates, stack lists, metrics, status line. Never decorative — no uppercase tracked kickers, no mono section labels anywhere.
+- Body 18px / 1.6 / 65ch. Fraunces, Inter, Geist Mono removed entirely.
+
+### 13.2 Color (replaces §5 color)
+
+- Paper `#FAFAF8` + ink `#1A1A1A` + hairline only. **No accent color** — navy demoted to nothing; rubric red considered and rejected (user: overused by generated sites).
+- **Rule: color is reserved for live data.** The only chromatic elements on the site are the GitHub contribution graph's green and the footer status dot. Links underline in ink; thesis emphasis is italic, not colored.
+
+### 13.3 Layout & structure
+
+- **Home = single centered column (~680px)**, sections separated by hairline rules (replaces the 1100px asymmetric grid on home only).
+- **Header:** wordmark left, `Work · About · CV` text links right. Not sticky. Dock deleted.
+- **Hero (title-page inversion):** name set small as a byline; the **thesis is the largest text on the site**, Charter roman; "run in production" italic. Links become one plain sentence ("GitHub, LinkedIn, CV, or email me"), real underlines. No load animation.
+- **Selected Work:** ruixen-style compact cards, monograph-voiced — uniform framed screenshot (§5 imagery treatment: identical radius, hairline border, subtle shadow), Charter project name, one-line tagline, single Iosevka metric line (e.g. `22 min → 40 sec`). Whole card is the link. (Table-of-contents/leader-dots concept dropped — user 2026-07-10.)
+- **Contribution graph:** Vru-Jain's real GitHub contributions, fetched/snapshotted at build, restyled to sit on paper. One of only two colored elements.
+- **Certificates promoted to visual content:** the 3 curated certificate scans (Yale PDF rasterized; Microsoft, Blue Prism PNGs) shown as framed images in About — same uniform frame as screenshots — each linking to its verification URL. Pipeline: `scripts/images.mjs` extended, `Certificates/` → `public/certificates/` (originals stay untracked).
+- **Footer = colophon:** "Set in Charter & Iosevka. Built in Mumbai." + IST clock + live status line + socials. Sticky-reveal deleted.
+- **Case studies:** keep wider shell; §6.3 margin asides become true Tufte-style sidenotes in the margin on desktop. Reading surface stays animation-free.
+
+### 13.4 Motion (replaces §7)
+
+- `components/fx` emptied: vertical-cut-reveal, text-effect, blur-fade, scramble-hover, letter-swap, number-ticker, sticky-footer, dock, hover-peek all deleted (incl. uncommitted dock work — superseded).
+- Remaining motion: hover underline/color transitions and focus styles only. Stillness is the signature.
+
+### 13.5 Misc
+
+- OG images re-set in Charter to match.
+- "Pronounce my name" feature considered, skipped (user 2026-07-10).
+- §8 guardrails still apply, plus new bans: Fraunces/Inter/Geist-Mono stack, mono numbered sections, floating docks, cursor-chasing previews, accent-colored links.
+
+### 13.6 Next step
+
+User reviews this v2 → **superpowers:writing-plans** → implement: fonts → layout restructure → deletions → live-data elements → certificates.
