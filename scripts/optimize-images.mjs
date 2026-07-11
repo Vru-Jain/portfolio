@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { pdf } from "pdf-to-img";
 import { mkdir, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -49,4 +50,35 @@ if (existsSync(workDir)) {
     const base = path.parse(file).name.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
     await convert(path.join(workDir, file), `public/work/${base}`, [1600, 800]);
   }
+}
+
+// Curated certificates → public/certificates (spec §13.3: shown as
+// framed images in About). Only the 3 curated certs — Google Python and
+// British Council stay out by decision 2026-07-07.
+const certJobs = [
+  { src: "Certificates/Yale Financial Markets.pdf", out: "public/certificates/yale-financial-markets", isPdf: true },
+  { src: "Certificates/Microsoft Data Analysis.png", out: "public/certificates/microsoft-data-analysis" },
+  { src: "Certificates/SSC & Blue Prism.png", out: "public/certificates/blueprism-rpa" },
+];
+await mkdir("public/certificates", { recursive: true });
+for (const job of certJobs) {
+  if (!existsSync(job.src)) {
+    console.warn(`SKIP missing ${job.src}`);
+    continue;
+  }
+  let input = job.src;
+  if (job.isPdf) {
+    // Rasterize page 1 at 3x for a crisp downscale.
+    const doc = await pdf(job.src, { scale: 3 });
+    for await (const page of doc) {
+      input = page;
+      break;
+    }
+  }
+  const dest = `${job.out}-1200.webp`;
+  const info = await sharp(input)
+    .resize({ width: 1200, withoutEnlargement: true })
+    .webp({ quality: QUALITY })
+    .toFile(dest);
+  console.log(`wrote ${dest} (${info.width}x${info.height})`);
 }

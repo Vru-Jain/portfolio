@@ -32,7 +32,7 @@ export function FramedImage({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-3 font-mono text-xs text-ink-muted">
+        <figcaption className="mt-3 text-sm italic text-ink-muted">
           {caption}
         </figcaption>
       ) : null}

@@ -129,22 +129,32 @@ export const alsoBuilt: { name: string; description: string; href?: string }[] =
   },
 ];
 
-export const certifications: { name: string; issuer: string; year: number; href?: string }[] = [
+export const certifications: {
+  name: string;
+  issuer: string;
+  year: number;
+  href?: string;
+  /** Framed scan in About (public/ path + intrinsic size from npm run images). */
+  image: { src: string; width: number; height: number };
+}[] = [
   {
     name: "Financial Markets — with honors",
     issuer: "Yale University · Coursera",
     year: 2023,
     href: "https://coursera.org/verify/XCHPWFC4BD5V",
+    image: { src: "/certificates/yale-financial-markets-1200.webp", width: 1200, height: 927 },
   },
   {
     name: "Career Essentials in Data Analysis",
     issuer: "Microsoft × LinkedIn",
     year: 2023,
+    image: { src: "/certificates/microsoft-data-analysis-1200.webp", width: 1200, height: 927 },
   },
   {
     name: "Robotic Process Automation Professional Certificate",
     issuer: "SS&C Blue Prism · LinkedIn Learning",
     year: 2023,
+    image: { src: "/certificates/blueprism-rpa-1200.webp", width: 1200, height: 927 },
   },
 ];
 

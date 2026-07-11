@@ -67,6 +67,13 @@ describe("About", () => {
     expect(container.textContent!.toLowerCase()).not.toContain("student");
   });
 
+  it("shows the three certificate scans as framed images", () => {
+    render(<About />);
+    expect(screen.getByAltText(/Financial Markets/)).toBeInTheDocument();
+    expect(screen.getByAltText(/Data Analysis/)).toBeInTheDocument();
+    expect(screen.getByAltText(/Robotic Process Automation/)).toBeInTheDocument();
+  });
+
   it("has the bootcamp portrait with a meaningful alt", () => {
     render(<About />);
     expect(
