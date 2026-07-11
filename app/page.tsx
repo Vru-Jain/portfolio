@@ -1,7 +1,8 @@
 import { Hero } from "@/components/site/hero";
 import { SelectedWork } from "@/components/site/selected-work";
-import { PullQuote } from "@/components/site/pull-quote";
+import { Contributions } from "@/components/site/contributions";
 import { AlsoBuilt } from "@/components/site/also-built";
+import { PullQuote } from "@/components/site/pull-quote";
 import { About } from "@/components/site/about";
 
 export default function Home() {
@@ -9,8 +10,9 @@ export default function Home() {
     <>
       <Hero />
       <SelectedWork />
-      <PullQuote />
+      <Contributions />
       <AlsoBuilt />
+      <PullQuote />
       <About />
     </>
   );
