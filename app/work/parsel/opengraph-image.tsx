@@ -8,5 +8,5 @@ export const contentType = "image/png";
 
 export default function OpengraphImage() {
   const f = flagships.find((p) => p.slug === "parsel")!;
-  return ogCard(`Case study — ${f.name}`, f.dek);
+  return ogCard(`Case study: ${f.name}`, f.dek);
 }

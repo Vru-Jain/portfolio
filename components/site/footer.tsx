@@ -7,22 +7,7 @@ const link =
 export function Footer() {
   return (
     <footer className="mx-auto max-w-column border-t border-hairline px-6 py-12">
-      <p>
-        Set in{" "}
-        <a
-          href="https://practicaltypography.com/charter.html"
-          target="_blank"
-          rel="noreferrer"
-          className={link}
-        >
-          Charter
-        </a>{" "}
-        &{" "}
-        <a href="https://typeof.net/Iosevka/" target="_blank" rel="noreferrer" className={link}>
-          Iosevka
-        </a>
-        . Built in Mumbai.
-      </p>
+      <p>Built in Mumbai.</p>
       <p className="mt-4 flex items-center gap-2 font-data text-sm text-ink-muted">
         <span
           className="inline-block h-2 w-2 rounded-full bg-[#40C463]"

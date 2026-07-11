@@ -32,7 +32,7 @@ export function ISTClock({ className }: { className?: string }) {
 
   return (
     <span className={className} suppressHydrationWarning>
-      {now ? formatIST(now) : "—:— IST"}
+      {now ? formatIST(now) : "--:-- IST"}
     </span>
   );
 }

@@ -27,7 +27,7 @@ export function About() {
             <span className="block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]">
               <Image
                 src={c.image.src}
-                alt={`${c.name} certificate — ${c.issuer}`}
+                alt={`${c.name} certificate, ${c.issuer}`}
                 width={c.image.width}
                 height={c.image.height}
                 className="h-auto w-full"

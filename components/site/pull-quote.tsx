@@ -6,7 +6,7 @@ export function PullQuote() {
       <blockquote className="text-2xl italic leading-snug">
         “{pullQuote.text}”
       </blockquote>
-      <p className="mt-3 text-sm text-ink-muted">— {pullQuote.attribution}</p>
+      <p className="mt-3 text-sm text-ink-muted">{pullQuote.attribution}</p>
     </aside>
   );
 }

@@ -29,7 +29,7 @@ export async function ogCard(kicker: string, title: string) {
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <div style={{ height: 1, width: 160, background: "#E4E2DC" }} />
           <div style={{ fontSize: 24, color: "#55524C" }}>
-            Vrushabh Jain — AI Engineer, Mumbai
+            Vrushabh Jain · AI & Quant Developer, Mumbai
           </div>
         </div>
       </div>

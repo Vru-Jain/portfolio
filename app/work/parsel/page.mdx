@@ -3,54 +3,73 @@ import { MetricRow, Metric } from "@/components/case-study/metric";
 import { MarginNote } from "@/components/case-study/margin-note";
 
 export const metadata = {
-  title: "Parsel — deterministic PDF table extraction",
+  title: "Parsel: deterministic PDF table extraction",
   description:
-    "A fully offline, rule-based engine that extracts spare-parts tables from PDF manuals — and beat the ML tier it replaced, byte for byte.",
+    "A rule-based extraction engine behind a multi-user web dashboard, with a self-hosted LLM only for never-seen layouts.",
 };
 
 <CaseStudyShell slug="parsel">
 
 ## Problem
 
-Maritime spare-parts manuals arrive as PDFs — often scanned — and their
-tables must land in a fixed 14-column Excel schema. The environment rules out
-cloud anything: documents cannot leave the machine, so every stage has to run
-locally, offline, on ordinary Windows hardware, operated by people who are not
-developers.
+Maritime spare-parts manuals arrive as PDFs, often scanned, and their tables
+must land in a fixed 15-column Excel schema. The documents cannot leave the
+company network, so every stage has to run on-premises. What began as a
+single-operator desktop tool now serves a whole team: employees upload folders
+of PDFs and get back one Excel file per document.
 
 ## Constraints
 
-- **No network, ever.** No API calls, no model downloads, no telemetry.
+- **Nothing leaves the network.** No cloud API, no API key, no telemetry.
+  Even the LLM is self-hosted.
 - Scanned pages are routine, so OCR had to ship **inside** the app.
-- The deliverable is an `.exe` a non-technical operator can run — no Python,
-  no installers-of-installers.
+- Multiple employees share the system, so it needed accounts, roles, and an
+  admin view of every job.
+- New table layouts keep appearing. Resolving them had to be automatic, but
+  every automatic resolution had to stay **auditable** before other users'
+  documents could trust it.
 
 ## Architecture
 
-A five-stage pipeline: `pdf_extractor → semantic_mapper → transformer →
-qc_validator → Excel`, with a preview window before anything touches disk.
-PyMuPDF reconstructs tables from text blocks scored by header quality; pages
-without a text layer are detected and routed through bundled RapidOCR (ONNX),
-which rebuilds rows from word-level bounding boxes. Headers map onto the
-schema by exact alias lookup first, edit-distance fuzzy matching second.
-A reconciliation check compares detected item numbers against extracted rows,
-so silent row loss is surfaced rather than hidden — and a failure on one page
-never aborts the rest of the file.
+The deterministic core is unchanged from day one: `pdf_extractor →
+semantic_mapper → transformer → qc_validator → Excel`. PyMuPDF reconstructs
+tables from text blocks scored by header quality; pages without a text layer
+route through bundled RapidOCR (ONNX), which rebuilds rows from word-level
+bounding boxes. Headers map onto the schema by exact alias lookup first,
+edit-distance fuzzy matching second. A failure on one page never aborts the
+rest of the file.
+
+Around that core now sits a multi-user web dashboard: a FastAPI backend with
+SQLite, and a React + Vite frontend. Before the engine's mapping is accepted
+as final, a **fingerprint check** asks whether this column layout has been
+resolved before. A hit reuses the stored mapping instantly. A miss with
+unmapped columns hands the document to a bounded, self-hosted LLM resolver
+(Ollama, default `qwen2.5:7b`): it **proposes** a mapping, few-shot prompted
+with the most similar already-approved templates, then **verifies** that
+proposal against real sample rows before trusting it. The result is saved as
+a pending template for an admin to approve.
+
+<MarginNote>
+  The set of real layouts a company handles is small and finite, so the LLM
+  runs rarely and the cache does the heavy lifting. If Ollama is unreachable,
+  the file is parked and the job finishes its other files unharmed.
+</MarginNote>
 
 ## Decisions
 
 | Choice | Why |
 | --- | --- |
-| PyMuPDF only — no Camelot, no pdfplumber | Camelot needs a separate Ghostscript install and is GPL. pdfplumber took ~13 minutes to open a 492-page manual; PyMuPDF took 0.2 seconds, with no loss in extraction quality. |
-| No ML for column mapping | A semantic-embedding tier (sentence-transformers + PyTorch) produced **byte-identical** results to exact + fuzzy matching on real manuals — while adding ~1 GB, ~18 s of startup, and a DLL conflict with Qt. Removed. |
-| PyInstaller `--onedir`, not `--onefile` | `--onefile` re-extracts on every launch: slower, antivirus-prone, DLL-fragile. |
-| `config.json` beside the exe, not frozen in | Business rules stay editable after the build — new column aliases don't need a release. |
-| Language detection off by default | Unreliable on short part-name strings; gated behind a setting and a length guard. |
+| PyMuPDF only, no Camelot, no pdfplumber | Camelot needs a separate Ghostscript install and is GPL. pdfplumber took ~13 minutes to open a 492-page manual; PyMuPDF took 0.2 seconds, with no loss in extraction quality. |
+| No ML for column mapping | A semantic-embedding tier (sentence-transformers + PyTorch) produced **byte-identical** results to exact + fuzzy matching on real manuals, while adding ~1 GB, ~18 s of startup, and a DLL conflict. Removed. |
+| Fingerprint templates, not a trained model | A lightweight, explainable layout signature plus the mapping that resolved it. No training, no inference cost, fully auditable by an admin. |
+| Self-hosted Ollama with propose-then-verify, not a cloud API | Runs entirely on-premises. Rather than one zero-shot call, the resolver retrieves approved templates as few-shot examples and self-verifies against real sample rows. Bounded, so it fails safe instead of crashing a run. |
+| FastAPI + SQLite + a thread pool, not Postgres/Redis/Celery | A small internal team on a VPN doesn't justify the operational cost of a heavier stack. |
 
 <MarginNote>
   The embedding experiment is the whole thesis in one line: measure the ML
-  tier against the rules, and keep whichever earns it. Here, the rules won —
-  byte for byte, a gigabyte lighter.
+  tier against the rules, and keep whichever earns it. The rules won, byte
+  for byte. When a genuinely new layout appears, the LLM earns exactly one
+  call; the cache takes it from there.
 </MarginNote>
 
 ## Outcomes
@@ -61,18 +80,24 @@ never aborts the rest of the file.
     value={0.2}
     decimals={1}
     suffix=" s"
-    label="to open a 492-page manual — PyMuPDF vs pdfplumber"
+    label="to open a 492-page manual, PyMuPDF vs pdfplumber"
   />
-  <Metric value={117} label="tests in the suite" />
-  <Metric value={150} suffix=" MB" label="packaged, fully offline" />
+  <Metric value={117} label="tests in the engine suite" />
+  <Metric
+    value={1}
+    label="local-LLM call per new layout; every repeat resolves from the fingerprint cache"
+  />
 </MetricRow>
 
-A self-contained Windows build that starts instantly, extracts and validates
-against the schema, flags QC failures on their own sheet, and shows the
-operator exactly what will be written before it is. Deterministic where it
-matters — OCR, the one learned component, only at the edge where scanned
-pages force it.
+Employees upload a folder of PDFs and download validated Excel, with QC
+failures flagged on their own sheet. Admins manage accounts and curate the
+layout-template store, reviewing LLM-resolved templates before other users'
+documents reuse them. The dashboard's landing page is a self-hosted chat over
+your own uploaded documents: answers cite the source filename and page, and a
+parts manual routed through the same deterministic engine links straight to
+its generated Excel. The original desktop app still works, but the dashboard
+is now the supported way to run Parsel.
 
-{/* TODO(screenshots): parsel-preview */}
+{/* TODO(screenshots): parsel-dashboard */}
 
 </CaseStudyShell>

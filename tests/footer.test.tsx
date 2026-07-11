@@ -16,13 +16,9 @@ describe("formatIST", () => {
 });
 
 describe("Footer colophon", () => {
-  it("credits the typefaces and shows the status line", () => {
+  it("shows the Mumbai line and the status line", () => {
     render(<Footer />);
-    expect(screen.getByText(/Set in/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Charter" })).toHaveAttribute(
-      "href",
-      "https://practicaltypography.com/charter.html",
-    );
+    expect(screen.getByText("Built in Mumbai.")).toBeInTheDocument();
     expect(screen.getByText(/building NAUTOS at Martech/)).toBeInTheDocument();
   });
 });

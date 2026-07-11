@@ -87,6 +87,10 @@ describe("content integrity", () => {
     }
   });
 
+  it("contains no em dashes, ever (decided 2026-07-11)", () => {
+    expect(allCopy).not.toContain("—");
+  });
+
   it("status line and location are set", () => {
     expect(site.statusLine).toContain("NAUTOS");
     expect(site.location).toBe("Mumbai");
@@ -103,7 +107,7 @@ describe("content integrity", () => {
     expect(site.thesis).toContain(site.thesisEmphasis);
   });
 
-  it.skip("education line pending interview", () => {
+  it("education line is set (from CV, 2026-07)", () => {
     expect(about.education.length).toBeGreaterThan(10);
   });
 });
