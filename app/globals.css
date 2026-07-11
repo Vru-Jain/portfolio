@@ -11,6 +11,87 @@
 
   --container-content: 68.75rem; /* 1100px */
   --container-column: 42.5rem; /* 680px — the home measure */
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Entrance: the hero rises on page load — once, fast, ease-out. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 500ms var(--ease-out-strong) both;
+}
+
+/* Scroll reveal: home sections fade up the first time they enter view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms var(--ease-out-strong),
+    transform 500ms var(--ease-out-strong);
+}
+.reveal[data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Contribution graph: cells sweep in left to right once revealed. */
+@keyframes cell-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.reveal:not([data-visible]) .contrib-cell {
+  opacity: 0;
+}
+.reveal[data-visible] .contrib-cell {
+  animation: cell-in 300ms ease-out both;
+}
+
+/* Work-card cover lift — pointer devices only, transform + shadow only. */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift {
+    transition:
+      transform 200ms var(--ease-out-strong),
+      box-shadow 200ms var(--ease-out-strong);
+  }
+  .group:hover .card-lift {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(26, 26, 26, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+  .reveal,
+  .reveal:not([data-visible]) .contrib-cell {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .reveal[data-visible] .contrib-cell {
+    animation: none;
+  }
+  .card-lift {
+    transition: none;
+  }
+  .group:hover .card-lift {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
 ::selection {

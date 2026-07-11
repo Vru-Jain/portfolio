@@ -15,7 +15,7 @@ describe("Hero", () => {
   it("renders the byline and the four links", () => {
     render(<Hero />);
     expect(
-      screen.getByText(/Vrushabh Jain — AI Engineer, Mumbai/),
+      screen.getByText(/Vrushabh Jain\. AI & Quant Developer, Mumbai/),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /GitHub/i })).toHaveAttribute(
       "href",
@@ -57,7 +57,7 @@ describe("SelectedWork", () => {
 describe("About", () => {
   it("shows the three curated certifications", () => {
     render(<About />);
-    expect(screen.getByText(/Financial Markets — with honors/)).toBeInTheDocument();
+    expect(screen.getByText(/Financial Markets \(with honors\)/)).toBeInTheDocument();
     expect(screen.getByText(/Career Essentials in Data Analysis/)).toBeInTheDocument();
     expect(screen.getByText(/Robotic Process Automation/)).toBeInTheDocument();
   });

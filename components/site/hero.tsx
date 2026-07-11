@@ -7,15 +7,18 @@ export function Hero() {
   const [before, after] = site.thesis.split(site.thesisEmphasis);
   return (
     <section className="mx-auto max-w-column px-6 pb-20 pt-14 md:pt-20">
-      <p className="text-ink-muted">
-        {site.name} — {site.role}, {site.location}.
+      <p className="rise-in text-ink-muted">
+        {site.name}. {site.role}, {site.location}.
       </p>
-      <h1 className="mt-6 text-[clamp(2rem,5.5vw,3rem)] font-normal leading-[1.2]">
+      <h1
+        className="rise-in mt-6 text-[clamp(2rem,5.5vw,3rem)] font-normal leading-[1.2]"
+        style={{ animationDelay: "80ms" }}
+      >
         {before}
         <em>{site.thesisEmphasis}</em>
         {after}
       </h1>
-      <p className="mt-8 text-ink-muted">
+      <p className="rise-in mt-8 text-ink-muted" style={{ animationDelay: "160ms" }}>
         Find me on{" "}
         <a href={site.links[0].href} target="_blank" rel="noreferrer" className={link}>
           GitHub

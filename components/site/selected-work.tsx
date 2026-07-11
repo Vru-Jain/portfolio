@@ -10,10 +10,10 @@ export function SelectedWork() {
         {flagships.map((f) => (
           <Link key={f.slug} href={`/work/${f.slug}`} className="group block">
             {f.cover ? (
-              <span className="block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]">
+              <span className="card-lift block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]">
                 <Image
                   src={f.cover.src}
-                  alt={`${f.name} — interface`}
+                  alt={`${f.name} interface`}
                   width={f.cover.width}
                   height={f.cover.height}
                   className="h-auto w-full"

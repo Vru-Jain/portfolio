@@ -4,16 +4,27 @@ import { Contributions } from "@/components/site/contributions";
 import { AlsoBuilt } from "@/components/site/also-built";
 import { PullQuote } from "@/components/site/pull-quote";
 import { About } from "@/components/site/about";
+import { Reveal } from "@/components/reveal";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <SelectedWork />
-      <Contributions />
-      <AlsoBuilt />
-      <PullQuote />
-      <About />
+      <Reveal>
+        <SelectedWork />
+      </Reveal>
+      <Reveal>
+        <Contributions />
+      </Reveal>
+      <Reveal>
+        <AlsoBuilt />
+      </Reveal>
+      <Reveal>
+        <PullQuote />
+      </Reveal>
+      <Reveal>
+        <About />
+      </Reveal>
     </>
   );
 }

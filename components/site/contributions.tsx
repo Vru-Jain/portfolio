@@ -32,6 +32,8 @@ export function Contributions() {
           week.map((day) => (
             <rect
               key={day.date}
+              className="contrib-cell"
+              style={{ animationDelay: `${x * 8}ms` }}
               x={x * (CELL + GAP)}
               y={new Date(day.date).getUTCDay() * (CELL + GAP)}
               width={CELL}
