@@ -4,24 +4,17 @@
   --color-paper: #fafaf8;
   --color-ink: #1a1a1a;
   --color-ink-muted: #55524c;
-  --color-navy: #1b3a5b;
   --color-hairline: #e4e2dc;
 
   --font-serif: var(--font-charter), "Bitstream Charter", Georgia, serif;
   --font-data: var(--font-iosevka), ui-monospace, monospace;
-
-  /* Transition aliases — every pre-v2 component keeps working while it
-     awaits its rewrite. Removed in the cleanup task. */
-  --font-display: var(--font-serif);
-  --font-sans: var(--font-serif);
-  --font-mono: var(--font-data);
 
   --container-content: 68.75rem; /* 1100px */
   --container-column: 42.5rem; /* 680px — the home measure */
 }
 
 ::selection {
-  background: var(--color-navy);
+  background: var(--color-ink);
   color: var(--color-paper);
 }
 
@@ -45,7 +38,7 @@ a { text-underline-offset: 4px; }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-navy);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 
