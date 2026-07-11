@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Sidebar } from "@/components/case-study/sidebar";
 import { flagships } from "@/content/data";
+
+const link =
+  "underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
 
 export function CaseStudyShell({
   slug,
@@ -11,33 +13,44 @@ export function CaseStudyShell({
 }) {
   const project = flagships.find((f) => f.slug === slug);
   if (!project) throw new Error(`Unknown case study slug: ${slug}`);
-  const index = flagships.indexOf(project) + 1;
 
   return (
-    <div className="mx-auto max-w-content px-6 py-16">
-      <Link
-        href="/#work"
-        className="font-mono text-xs text-ink-muted underline decoration-hairline underline-offset-4 hover:text-navy"
-      >
+    <div className="mx-auto max-w-content px-6 py-14">
+      <Link href="/#work" className={`text-sm text-ink-muted ${link}`}>
         ← Index
       </Link>
-      <header className="mt-10 border-b border-hairline pb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-          Case study — {String(index).padStart(2, "0")}
-        </p>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,5vw,3.75rem)] leading-tight">
+      <header className="mt-8 border-b border-hairline pb-8">
+        <h1 className="text-[clamp(2rem,4vw,2.75rem)] font-bold leading-tight">
           {project.name}
         </h1>
-        <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-muted">
+        <p className="mt-3 max-w-[58ch] text-lg leading-relaxed text-ink-muted">
           {project.dek}
         </p>
+        <dl className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-2 font-data text-sm">
+          <div className="flex gap-2">
+            <dt className="text-ink-muted">role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt className="text-ink-muted">timeline</dt>
+            <dd>{project.timeline}</dd>
+          </div>
+          {project.stack.length > 0 ? (
+            <div className="flex gap-2">
+              <dt className="text-ink-muted">stack</dt>
+              <dd>{project.stack.join(" · ")}</dd>
+            </div>
+          ) : null}
+          {project.links.map((l) => (
+            <div key={l.label}>
+              <a href={l.href} target="_blank" rel="noreferrer" className={link}>
+                {l.label} ↗
+              </a>
+            </div>
+          ))}
+        </dl>
       </header>
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16">
-        <article className="case-prose pt-10">{children}</article>
-        <div className="pt-10">
-          <Sidebar project={project} />
-        </div>
-      </div>
+      <article className="case-prose pt-8">{children}</article>
     </div>
   );
 }

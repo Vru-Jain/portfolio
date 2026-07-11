@@ -1,4 +1,3 @@
-import { NumberTicker } from "@/components/fx/number-ticker";
 import type { Metric as MetricType } from "@/content/data";
 
 export function MetricRow({ children }: { children: React.ReactNode }) {
@@ -12,16 +11,16 @@ export function MetricRow({ children }: { children: React.ReactNode }) {
 export function Metric({ before, value, suffix, decimals = 0, label }: MetricType) {
   return (
     <div>
-      <div className="font-mono text-2xl">
+      <div className="font-data text-xl">
         {before ? (
           <span className="mr-2 text-ink-muted">
             {before} <span aria-hidden="true">→</span>
           </span>
         ) : null}
-        <NumberTicker value={value} decimals={decimals} />
+        {value.toFixed(decimals)}
         {suffix}
       </div>
-      <div className="mt-2 font-mono text-xs leading-5 text-ink-muted">{label}</div>
+      <div className="mt-2 text-sm leading-5 text-ink-muted">{label}</div>
     </div>
   );
 }
