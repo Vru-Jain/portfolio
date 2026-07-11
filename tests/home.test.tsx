@@ -52,6 +52,12 @@ describe("SelectedWork", () => {
     render(<SelectedWork />);
     expect(screen.getByText("22 min → 40 sec per document")).toBeInTheDocument();
   });
+
+  it("marks up the cards as a real list for assistive tech", () => {
+    render(<SelectedWork />);
+    expect(screen.getByRole("list")).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+  });
 });
 
 describe("About", () => {

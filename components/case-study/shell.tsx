@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { flagships } from "@/content/data";
+import { ExternalLinkHint } from "@/components/external-link-hint";
 
 const link =
   "underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
@@ -45,6 +46,7 @@ export function CaseStudyShell({
             <div key={l.label}>
               <a href={l.href} target="_blank" rel="noreferrer" className={link}>
                 {l.label} ↗
+                <ExternalLinkHint />
               </a>
             </div>
           ))}

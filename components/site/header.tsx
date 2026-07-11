@@ -9,19 +9,19 @@ export function Header() {
       <nav aria-label="Main" className="flex gap-6 text-sm">
         <Link
           href="/#work"
-          className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
+          className="-my-1 py-1 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
         >
           Work
         </Link>
         <Link
           href="/#about"
-          className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
+          className="-my-1 py-1 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
         >
           About
         </Link>
         <a
           href="/cv.pdf"
-          className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
+          className="-my-1 py-1 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
         >
           CV
         </a>
