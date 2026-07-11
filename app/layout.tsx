@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Fraunces, Inter, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -8,13 +8,24 @@ import { StickyFooterReveal } from "@/components/fx/sticky-footer";
 import { SITE_URL } from "@/lib/site";
 import { site } from "@/content/data";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["opsz"],
+const charter = localFont({
+  src: [
+    { path: "./fonts/charter_regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/charter_italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/charter_bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/charter_bold_italic.woff2", weight: "700", style: "italic" },
+  ],
+  variable: "--font-charter",
+  display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const iosevka = localFont({
+  src: [
+    { path: "./fonts/iosevka-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/iosevka-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-iosevka",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,10 +49,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${geistMono.variable}`}
-    >
+    <html lang="en" className={`${charter.variable} ${iosevka.variable}`}>
       <body className="bg-paper text-ink font-sans antialiased">
         <a
           href="#main"
