@@ -9,6 +9,8 @@ export type Metric = {
 export type Flagship = {
   slug: "nautos" | "cgpo" | "parsel";
   name: string;
+  /** Home-card hover preview image (public/ path); card renders without it. */
+  cover?: string;
   role: string;
   timeline: string;
   tagline: string;
@@ -56,6 +58,7 @@ export const flagships: Flagship[] = [
   {
     slug: "cgpo",
     name: "CGPO",
+    cover: "/work/cgpo-landing-800.webp",
     role: "Research & full-stack", // INTERVIEW: confirm
     timeline: "Dec 2025 — 2026", // INTERVIEW: confirm
     tagline:
@@ -117,14 +120,6 @@ export const alsoBuilt: { name: string; description: string; href?: string }[] =
       "Community health & air-quality dashboard (Next.js + FastAPI) with survey analytics and ML respiratory-risk prediction.",
     href: "https://aqi-dashboard-eight.vercel.app",
   },
-  {
-    name: "Sana & Co",
-    description: "Invoice app a Mumbai logistics firm uses every day.",
-  },
-  {
-    name: "Mahalaxmi Jewellers",
-    description: "Website for a jewellers in Kalyan.",
-  },
 ];
 
 export const certifications: { name: string; issuer: string; year: number; href?: string }[] = [
@@ -150,7 +145,7 @@ export const about = {
   bio: [
     "I'm Vrushabh — an AI engineer in Mumbai. At Martech Systems I'm the solo developer behind NAUTOS, a document-intelligence platform that maritime operations teams use in production every day.",
     "Around it: a GNN-plus-RL portfolio optimizer with an accompanying research paper, a deterministic PDF extraction engine that beat its ML alternative byte-for-byte, and an air-quality dashboard. I presented at the UK-India Advanced AI Bootcamp — a pre-summit event of the AI Impact Summit, run by Network Science with the UK Government.",
-    "The shops near me run my software too: an invoice app a Mumbai logistics firm uses daily, and a website for a jewellers in Kalyan. I completed the British Council's Climate Skills — Seeds for Transition India programme in 2025.",
+    "I completed the British Council's Climate Skills — Seeds for Transition India programme in 2025.",
   ],
   education: "", // INTERVIEW: pending — never invent a degree, institution, or year
   photoCaption:
