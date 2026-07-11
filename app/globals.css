@@ -17,6 +17,7 @@
   --font-mono: var(--font-data);
 
   --container-content: 68.75rem; /* 1100px */
+  --container-column: 42.5rem; /* 680px — the home measure */
 }
 
 ::selection {

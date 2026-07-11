@@ -93,6 +93,10 @@ describe("content integrity", () => {
     expect(about.bio.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("thesis contains the emphasis phrase verbatim", () => {
+    expect(site.thesis).toContain(site.thesisEmphasis);
+  });
+
   it.skip("education line pending interview", () => {
     expect(about.education.length).toBeGreaterThan(10);
   });

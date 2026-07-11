@@ -26,6 +26,8 @@ export const site = {
   location: "Mumbai",
   thesis:
     "I build AI systems that read documents, model markets, and run in production — for maritime, finance, and agriculture.",
+  /** Phrase inside `thesis` set in italic (title-page emphasis). */
+  thesisEmphasis: "run in production",
   email: "vrushabhjain2016@gmail.com",
   statusLine: "building NAUTOS at Martech · training A2C agents on rented GPUs",
   links: [

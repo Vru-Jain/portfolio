@@ -5,10 +5,18 @@ import { SelectedWork } from "@/components/site/selected-work";
 import { About } from "@/components/site/about";
 
 describe("Hero", () => {
-  it("renders name, role, and the four hero links", () => {
+  it("sets the thesis as the h1 with italic emphasis", () => {
     render(<Hero />);
-    expect(screen.getByLabelText("Vrushabh Jain")).toBeInTheDocument();
-    expect(screen.getByText(/AI Engineer · Mumbai/i)).toBeInTheDocument();
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.textContent).toContain("run in production");
+    expect(h1.querySelector("em")?.textContent).toBe("run in production");
+  });
+
+  it("renders the byline and the four links", () => {
+    render(<Hero />);
+    expect(
+      screen.getByText(/Vrushabh Jain — AI Engineer, Mumbai/),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /GitHub/i })).toHaveAttribute(
       "href",
       "https://github.com/Vru-Jain",
@@ -21,7 +29,7 @@ describe("Hero", () => {
       "href",
       "/cv.pdf",
     );
-    expect(screen.getByRole("link", { name: /Email/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /email me/i })).toHaveAttribute(
       "href",
       "mailto:vrushabhjain2016@gmail.com",
     );

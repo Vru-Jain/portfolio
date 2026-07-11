@@ -1,23 +1,29 @@
 import Link from "next/link";
-import { LetterSwapHover } from "@/components/fx/letter-swap-hover";
-import { site } from "@/content/data";
 
 export function Header() {
   return (
-    <header className="mx-auto flex max-w-content items-baseline justify-between px-6 py-6">
-      <Link href="/" className="font-mono text-sm tracking-wide">
-        <LetterSwapHover text="vrushabh jain" />
+    <header className="mx-auto flex max-w-column items-baseline justify-between px-6 py-8">
+      <Link href="/" className="font-bold">
+        Vrushabh Jain
       </Link>
-      <nav className="flex gap-6 font-mono text-sm" aria-label="Main">
-        <Link href="/#work"><LetterSwapHover text="work" /></Link>
-        <Link href="/#about"><LetterSwapHover text="about" /></Link>
-        <a href={`mailto:${site.email}`}><LetterSwapHover text="contact" /></a>
-        <a
-          href={site.links[0].href}
-          target="_blank"
-          rel="noreferrer"
+      <nav aria-label="Main" className="flex gap-6 text-sm">
+        <Link
+          href="/#work"
+          className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
         >
-          <LetterSwapHover text="github ↗" />
+          Work
+        </Link>
+        <Link
+          href="/#about"
+          className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
+        >
+          About
+        </Link>
+        <a
+          href="/cv.pdf"
+          className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
+        >
+          CV
         </a>
       </nav>
     </header>
