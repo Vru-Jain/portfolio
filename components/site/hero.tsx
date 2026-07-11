@@ -1,4 +1,6 @@
 import { site } from "@/content/data";
+import { ExternalLinkHint } from "@/components/external-link-hint";
+import { EmailLink } from "@/components/email-link";
 
 const link =
   "underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
@@ -22,19 +24,21 @@ export function Hero() {
         Find me on{" "}
         <a href={site.links[0].href} target="_blank" rel="noreferrer" className={link}>
           GitHub
+          <ExternalLinkHint />
         </a>{" "}
         or{" "}
         <a href={site.links[1].href} target="_blank" rel="noreferrer" className={link}>
           LinkedIn
+          <ExternalLinkHint />
         </a>
         , read my{" "}
         <a href="/cv.pdf" className={link}>
           CV
         </a>
         , or{" "}
-        <a href={`mailto:${site.email}`} className={link}>
+        <EmailLink email={site.email} className={link}>
           email me
-        </a>
+        </EmailLink>
         .
       </p>
     </section>
