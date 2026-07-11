@@ -3,8 +3,8 @@ import { alsoBuilt } from "@/content/data";
 
 export function AlsoBuilt() {
   return (
-    <Section number="02" title="Also Built" id="also-built">
-      <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    <Section title="Also built" id="also-built">
+      <ul className="space-y-8">
         {alsoBuilt.map((p) => (
           <li key={p.name}>
             {p.href ? (
@@ -12,14 +12,14 @@ export function AlsoBuilt() {
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium underline decoration-hairline underline-offset-4 transition-colors hover:text-navy hover:decoration-navy"
+                className="font-bold underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
               >
                 {p.name} ↗
               </a>
             ) : (
-              <span className="font-medium">{p.name}</span>
+              <span className="font-bold">{p.name}</span>
             )}
-            <p className="mt-2 text-sm leading-6 text-ink-muted">{p.description}</p>
+            <p className="mt-1 text-ink-muted">{p.description}</p>
           </li>
         ))}
       </ul>

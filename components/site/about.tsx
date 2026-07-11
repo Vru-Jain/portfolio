@@ -4,7 +4,7 @@ import { about, certifications } from "@/content/data";
 
 export function About() {
   return (
-    <Section number="03" title="About" id="about">
+    <Section title="About" id="about">
       <div className="grid gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="max-w-[62ch] space-y-5 leading-7">
           {about.bio.map((para, i) => (

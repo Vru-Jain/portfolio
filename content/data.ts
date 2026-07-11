@@ -9,8 +9,10 @@ export type Metric = {
 export type Flagship = {
   slug: "nautos" | "cgpo" | "parsel";
   name: string;
-  /** Home-card hover preview image (public/ path); card renders without it. */
-  cover?: string;
+  /** Home-card screenshot (public/ path + intrinsic size); card renders without it. */
+  cover?: { src: string; width: number; height: number };
+  /** The card's single Iosevka data line, e.g. "22 min → 40 sec per document". */
+  dataLine: string;
   role: string;
   timeline: string;
   tagline: string;
@@ -43,6 +45,7 @@ export const flagships: Flagship[] = [
     name: "NAUTOS",
     role: "Solo developer",
     timeline: "2025 - present",
+    dataLine: "22 min → 40 sec per document",
     tagline:
       "Maritime document intelligence, in production at Martech Systems. A multi-tenant SaaS that turns vessel paperwork into structured data — built and operated by one engineer.",
     dek: "Maritime document intelligence in production at Martech Systems — a multi-tenant SaaS built and run by one engineer.",
@@ -60,7 +63,8 @@ export const flagships: Flagship[] = [
   {
     slug: "cgpo",
     name: "CGPO",
-    cover: "/work/cgpo-landing-800.webp",
+    cover: { src: "/work/cgpo-landing-800.webp", width: 800, height: 500 },
+    dataLine: "GNN + A2C · T4 GPU · scale-to-zero backend",
     role: "Research & full-stack", // INTERVIEW: confirm
     timeline: "Dec 2025 — 2026", // INTERVIEW: confirm
     tagline:
@@ -90,6 +94,7 @@ export const flagships: Flagship[] = [
     name: "Parsel",
     role: "Design & build", // INTERVIEW: confirm
     timeline: "2026", // INTERVIEW: confirm
+    dataLine: "13 min → 0.2 s to open a 492-page manual",
     tagline:
       "A deterministic table-extraction engine for spare-parts manuals — fully offline, rule-based, and faster than the ML tier it replaced. No models where rules win.",
     dek: "A deterministic PDF table-extraction engine for spare-parts manuals — offline, rule-based, and faster than the ML alternative it replaced.",

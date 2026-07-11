@@ -47,6 +47,11 @@ describe("SelectedWork", () => {
       ).toBe(true);
     }
   });
+
+  it("shows each flagship's data line", () => {
+    render(<SelectedWork />);
+    expect(screen.getByText("22 min → 40 sec per document")).toBeInTheDocument();
+  });
 });
 
 describe("About", () => {

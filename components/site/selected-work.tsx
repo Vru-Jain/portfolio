@@ -1,37 +1,33 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Section } from "@/components/section";
-import { BlurFade } from "@/components/fx/blur-fade";
 import { flagships } from "@/content/data";
 
 export function SelectedWork() {
   return (
-    <Section number="01" title="Selected Work" id="work">
-      <div>
-        {flagships.map((f, i) => (
-          <BlurFade key={f.slug} delay={i * 0.05}>
-            <Link
-              href={`/work/${f.slug}`}
-              className="group grid gap-6 border-t border-hairline py-14 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-12"
-            >
-              <div>
-                <span className="font-mono text-xs text-ink-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-display text-4xl transition-colors group-hover:text-navy md:text-5xl">
-                  {f.name}
-                </h3>
-                <p className="mt-3 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted">
-                  {f.role} · {f.timeline}
-                </p>
-              </div>
-              <div className="flex flex-col justify-between gap-6">
-                <p className="leading-7 text-ink-muted">{f.tagline}</p>
-                <span className="font-mono text-sm underline decoration-hairline underline-offset-4 transition-colors group-hover:text-navy group-hover:decoration-navy">
-                  Read the case study →
-                </span>
-              </div>
-            </Link>
-          </BlurFade>
+    <Section title="Selected work" id="work">
+      <div className="space-y-14">
+        {flagships.map((f) => (
+          <Link key={f.slug} href={`/work/${f.slug}`} className="group block">
+            {f.cover ? (
+              <span className="block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]">
+                <Image
+                  src={f.cover.src}
+                  alt={`${f.name} — interface`}
+                  width={f.cover.width}
+                  height={f.cover.height}
+                  className="h-auto w-full"
+                />
+              </span>
+            ) : null}
+            <span className="mt-4 block font-bold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ink">
+              {f.name}
+            </span>
+            <span className="mt-1 block text-ink-muted">{f.dek}</span>
+            <span className="mt-2 block font-data text-sm text-ink-muted">
+              {f.dataLine}
+            </span>
+          </Link>
         ))}
       </div>
     </Section>

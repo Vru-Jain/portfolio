@@ -93,6 +93,12 @@ describe("content integrity", () => {
     expect(about.bio.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("every flagship has a data line", () => {
+    for (const f of flagships) {
+      expect(f.dataLine.length).toBeGreaterThan(5);
+    }
+  });
+
   it("thesis contains the emphasis phrase verbatim", () => {
     expect(site.thesis).toContain(site.thesisEmphasis);
   });
