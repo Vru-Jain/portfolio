@@ -30,17 +30,29 @@
   animation: rise-in 500ms var(--ease-out-strong) both;
 }
 
-/* Scroll reveal: home sections fade up the first time they enter view. */
+/* Scroll reveal: home sections fade up the first time they enter view.
+   Visible by default (no [data-armed] yet) — only an armed-but-not-yet-
+   visible section is hidden, so content never depends on JS to show up. */
 .reveal {
-  opacity: 0;
-  transform: translateY(12px);
   transition:
     opacity 500ms var(--ease-out-strong),
     transform 500ms var(--ease-out-strong);
 }
-.reveal[data-visible] {
-  opacity: 1;
-  transform: none;
+.reveal[data-armed]:not([data-visible]) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* Stagger variant: the wrapper stays visible; each .reveal-item animates
+   on its own transition-delay (set inline per item) instead. */
+.reveal-stagger .reveal-item {
+  transition:
+    opacity 500ms var(--ease-out-strong),
+    transform 500ms var(--ease-out-strong);
+}
+.reveal-stagger[data-armed]:not([data-visible]) .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 /* Contribution graph: cells sweep in left to right once revealed. */
@@ -52,7 +64,7 @@
     opacity: 1;
   }
 }
-.reveal:not([data-visible]) .contrib-cell {
+.reveal[data-armed]:not([data-visible]) .contrib-cell {
   opacity: 0;
 }
 .reveal[data-visible] .contrib-cell {
@@ -76,8 +88,9 @@
   .rise-in {
     animation: none;
   }
-  .reveal,
-  .reveal:not([data-visible]) .contrib-cell {
+  .reveal[data-armed]:not([data-visible]),
+  .reveal[data-armed]:not([data-visible]) .contrib-cell,
+  .reveal-stagger[data-armed]:not([data-visible]) .reveal-item {
     opacity: 1;
     transform: none;
     transition: none;

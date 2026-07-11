@@ -12,6 +12,10 @@ const photoJobs = [
     src: "images/1G2A9557.JPG",
     out: "public/photos/bootcamp",
     widths: [1600, 800],
+    // Crops out a second presenter + a third person's hair visible at the
+    // right edge of the original frame (decided 2026-07-11). Coordinates
+    // are in the original 6000x4000 image, post EXIF-rotation.
+    crop: { left: 1290, top: 0, width: 3210, height: 4000 },
   },
   {
     src: "images/WhatsApp Image 2024-07-02 at 16.41.53_8b0f63ea.jpg",
@@ -20,15 +24,16 @@ const photoJobs = [
   },
 ];
 
-async function convert(src, outBase, widths) {
+async function convert(src, outBase, widths, crop) {
   for (const width of widths) {
     const dest = `${outBase}-${width}.webp`;
-    await sharp(src)
-      .rotate() // respect EXIF orientation
+    let pipeline = sharp(src).rotate(); // respect EXIF orientation
+    if (crop) pipeline = pipeline.extract(crop);
+    const info = await pipeline
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: QUALITY })
       .toFile(dest);
-    console.log(`wrote ${dest}`);
+    console.log(`wrote ${dest} (${info.width}x${info.height})`);
   }
 }
 
@@ -38,7 +43,7 @@ for (const job of photoJobs) {
     console.warn(`SKIP missing ${job.src}`);
     continue;
   }
-  await convert(job.src, job.out, job.widths);
+  await convert(job.src, job.out, job.widths, job.crop);
 }
 
 // Everything in images/work/ → public/work at case-study widths

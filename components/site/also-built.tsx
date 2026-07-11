@@ -1,12 +1,13 @@
 import { Section } from "@/components/section";
 import { alsoBuilt } from "@/content/data";
+import { ExternalLinkHint } from "@/components/external-link-hint";
 
 export function AlsoBuilt() {
   return (
     <Section title="Also built" id="also-built">
       <ul className="space-y-8">
-        {alsoBuilt.map((p) => (
-          <li key={p.name}>
+        {alsoBuilt.map((p, i) => (
+          <li key={p.name} className="reveal-item" style={{ transitionDelay: `${i * 80}ms` }}>
             {p.href ? (
               <a
                 href={p.href}
@@ -15,6 +16,7 @@ export function AlsoBuilt() {
                 className="font-bold underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
               >
                 {p.name} ↗
+                <ExternalLinkHint />
               </a>
             ) : (
               <span className="font-bold">{p.name}</span>
