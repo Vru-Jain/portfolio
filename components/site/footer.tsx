@@ -1,40 +1,48 @@
 import { ISTClock } from "@/components/site/ist-clock";
 import { site } from "@/content/data";
 
+const link =
+  "underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
+
 export function Footer() {
   return (
-    <footer className="flex h-full flex-col justify-between bg-ink text-paper">
-      <div className="mx-auto w-full max-w-content px-6 pt-16">
-        <p className="font-display text-4xl md:text-5xl">Let’s talk.</p>
+    <footer className="mx-auto max-w-column border-t border-hairline px-6 py-12">
+      <p>
+        Set in{" "}
         <a
-          href={`mailto:${site.email}`}
-          className="mt-4 inline-block font-mono text-sm underline underline-offset-4 hover:text-paper/70"
+          href="https://practicaltypography.com/charter.html"
+          target="_blank"
+          rel="noreferrer"
+          className={link}
         >
-          {site.email}
+          Charter
+        </a>{" "}
+        &{" "}
+        <a href="https://typeof.net/Iosevka/" target="_blank" rel="noreferrer" className={link}>
+          Iosevka
         </a>
-      </div>
-      <div className="mx-auto w-full max-w-content px-6 pb-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-paper/20 pt-6 font-mono text-xs text-paper/70">
-          <span>now: {site.statusLine}</span>
-          <span>
-            <ISTClock /> · {site.location}
-          </span>
-          <span className="flex gap-5">
-            {site.links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-4 hover:text-paper"
-              >
-                {l.label}
-              </a>
-            ))}
-          </span>
-          <span>© 2026 {site.name}</span>
-        </div>
-      </div>
+        . Built in Mumbai.
+      </p>
+      <p className="mt-4 flex items-center gap-2 font-data text-sm text-ink-muted">
+        <span
+          className="inline-block h-2 w-2 rounded-full bg-[#40C463]"
+          aria-hidden="true"
+        />
+        <span>
+          now: {site.statusLine} · <ISTClock />
+        </span>
+      </p>
+      <p className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {site.links.map((l) => (
+          <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={link}>
+            {l.label}
+          </a>
+        ))}
+        <a href={`mailto:${site.email}`} className={link}>
+          Email
+        </a>
+      </p>
+      <p className="mt-8 text-sm text-ink-muted">© 2026 {site.name}</p>
     </footer>
   );
 }
