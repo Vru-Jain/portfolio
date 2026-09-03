@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Section } from "@/components/section";
+import { WorkSequence } from "@/components/work-sequence";
+import { WorkPipeline } from "@/components/work-pipeline";
 import { flagships } from "@/content/data";
 
 export function SelectedWork() {
@@ -10,17 +11,8 @@ export function SelectedWork() {
         {flagships.map((f, i) => (
           <li key={f.slug} className="reveal-item" style={{ transitionDelay: `${i * 80}ms` }}>
             <Link href={`/work/${f.slug}`} className="group block">
-              {f.cover ? (
-                <span className="card-lift block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]">
-                  <Image
-                    src={f.cover.src}
-                    alt={`${f.name} interface`}
-                    width={f.cover.width}
-                    height={f.cover.height}
-                    className="h-auto w-full"
-                  />
-                </span>
-              ) : null}
+              {f.sequence ? <WorkSequence frames={f.sequence} name={f.name} /> : null}
+              {f.pipeline ? <WorkPipeline stages={f.pipeline} /> : null}
               <span className="mt-4 block font-bold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ink">
                 {f.name}
               </span>

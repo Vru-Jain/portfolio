@@ -6,11 +6,37 @@ export type Metric = {
   label: string;
 };
 
+/**
+ * One state of a work card's scroll-stepped sequence. Frame 0 is the poster:
+ * it is server-rendered and always visible, so no-JS, a failed hydration, a
+ * crawler, or `prefers-reduced-motion` all still see a real screenshot.
+ */
+export type Frame = {
+  src: string;
+  width: number;
+  height: number;
+  /** Iosevka line naming this state. Site copy, so the voice rules apply. */
+  caption: string;
+};
+
+/** One stage of a card that draws a real pipeline instead of screenshotting it. */
+export type PipelineStage = {
+  /** Short Iosevka token, e.g. "fingerprint". */
+  label: string;
+  /** What actually happens at this stage. */
+  detail: string;
+};
+
 export type Flagship = {
   slug: "nautos" | "cgpo" | "parsel";
   name: string;
-  /** Home-card screenshot (public/ path + intrinsic size); card renders without it. */
-  cover?: { src: string; width: number; height: number };
+  /**
+   * Card visual. A flagship has exactly one of these (asserted in tests):
+   * `sequence` for products with a publishable UI, `pipeline` for Parsel,
+   * whose dashboard only ever runs against client documents.
+   */
+  sequence?: Frame[];
+  pipeline?: PipelineStage[];
   /** The card's single Iosevka data line, e.g. "22 min → 40 sec per document". */
   dataLine: string;
   role: string;
@@ -43,6 +69,29 @@ export const flagships: Flagship[] = [
   {
     slug: "nautos",
     name: "NAUTOS",
+    // Captured from the public marketing site (nautos.ai), never from the
+    // application behind its login: the product runs on client vessel
+    // documentation and none of that is publishable.
+    sequence: [
+      {
+        src: "/work/nautos-1-asks-1600.webp",
+        width: 1600,
+        height: 760,
+        caption: "a chief engineer asks",
+      },
+      {
+        src: "/work/nautos-2-searching-1600.webp",
+        width: 1600,
+        height: 760,
+        caption: "searching 1,412 indexed pages",
+      },
+      {
+        src: "/work/nautos-3-cited-1600.webp",
+        width: 1600,
+        height: 760,
+        caption: "answered, cited to revision and page",
+      },
+    ],
     role: "Solo developer",
     timeline: "2025 - present",
     dataLine: "22 min → 40 sec per document",
@@ -63,7 +112,27 @@ export const flagships: Flagship[] = [
   {
     slug: "cgpo",
     name: "CGPO",
-    cover: { src: "/work/cgpo-landing-800.webp", width: 800, height: 500 },
+    // Captured from the live deployment; every figure below is on that page.
+    sequence: [
+      {
+        src: "/work/cgpo-1-allocation-1600.webp",
+        width: 1600,
+        height: 760,
+        caption: "six positions, weighted live",
+      },
+      {
+        src: "/work/cgpo-2-pipeline-1600.webp",
+        width: 1600,
+        height: 760,
+        caption: "market graph, GNN inference, A2C agent",
+      },
+      {
+        src: "/work/cgpo-3-results-1600.webp",
+        width: 1600,
+        height: 760,
+        caption: "Sharpe 1.34 against 0.81 for the S&P 500",
+      },
+    ],
     dataLine: "GNN + A2C · T4 GPU · scale-to-zero backend",
     role: "Research & full-stack", // INTERVIEW: confirm
     timeline: "Dec 2025 - 2026", // INTERVIEW: confirm
@@ -92,6 +161,17 @@ export const flagships: Flagship[] = [
   {
     slug: "parsel",
     name: "Parsel",
+    // No screenshot: the dashboard only ever runs against client manuals, so
+    // the card draws the real pipeline instead. Stages match engine/ and the
+    // repo README, in execution order.
+    pipeline: [
+      { label: "PDF", detail: "scanned or digital, OCR if no text layer" },
+      { label: "extract", detail: "PyMuPDF blocks, scored by header quality" },
+      { label: "map", detail: "exact alias match, then fuzzy" },
+      { label: "fingerprint", detail: "a cache hit reuses it, a miss calls the LLM once" },
+      { label: "QC", detail: "15 columns, rows missing key fields flagged" },
+      { label: "Excel", detail: "one file per document" },
+    ],
     role: "Design & build", // INTERVIEW: confirm
     timeline: "2026", // INTERVIEW: confirm
     dataLine: "13 min → 0.2 s to open a 492-page manual",

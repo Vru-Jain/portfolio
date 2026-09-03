@@ -3,6 +3,7 @@
 Vrushabh Jain's portfolio site. Editorial-minimal, light mode only.
 
 - Spec (all design decisions): docs/superpowers/specs/2026-07-06-portfolio-design.md (§13 = current visual system)
+- Work cards & motion: docs/superpowers/specs/2026-09-03-show-not-tell-work-cards-design.md (§5 = why Parsel has no screenshot; do not undo)
 - Plans: docs/superpowers/plans/2026-07-07-portfolio-site.md (v1 build), docs/superpowers/plans/2026-07-10-v2-monograph-redesign.md (v2 reskin)
 
 ## Commands

@@ -26,8 +26,14 @@ export function About() {
       <h3 className="mt-14 font-bold">Certifications</h3>
       <ul className="mt-6 grid gap-8 sm:grid-cols-3">
         {certifications.map((c, i) => {
+          // Each scan settles from a slightly different angle, the way three
+          // sheets of paper actually land on a desk.
+          const tilt = ["-0.7deg", "0.5deg", "-0.4deg"][i % 3];
           const scan = (
-            <span className="block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]">
+            <span
+              className="cert-settle block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]"
+              style={{ ["--tilt" as string]: tilt }}
+            >
               <Image
                 src={c.image.src}
                 alt={`${c.name} certificate, ${c.issuer}`}

@@ -110,4 +110,52 @@ describe("content integrity", () => {
   it("education line is set (from CV, 2026-07)", () => {
     expect(about.education.length).toBeGreaterThan(10);
   });
+
+  it("every flagship has exactly one card visual", () => {
+    // A card is either a screenshot sequence or a drawn pipeline, never both
+    // and never neither, or SelectedWork renders an empty or doubled slot.
+    for (const f of flagships) {
+      const visuals = [f.sequence, f.pipeline].filter(Boolean);
+      expect(visuals, `${f.slug} card visual`).toHaveLength(1);
+    }
+  });
+
+  it("every sequence frame is complete and captioned", () => {
+    for (const f of flagships) {
+      if (!f.sequence) continue;
+      // Fewer than two frames means useScrollStage never arms and the card is
+      // just a static image wearing a sequence's clothes.
+      expect(f.sequence.length, `${f.slug} frames`).toBeGreaterThanOrEqual(2);
+      for (const frame of f.sequence) {
+        expect(frame.src).toMatch(/^\/work\/.+\.webp$/);
+        expect(frame.width).toBeGreaterThan(0);
+        expect(frame.height).toBeGreaterThan(0);
+        expect(frame.caption.length).toBeGreaterThan(5);
+      }
+      // Frames cross-fade in one box, so they must share a shape.
+      const shapes = new Set(f.sequence.map((x) => `${x.width}x${x.height}`));
+      expect(shapes.size, `${f.slug} frame dimensions`).toBe(1);
+    }
+  });
+
+  it("every pipeline stage is labelled and explained", () => {
+    for (const f of flagships) {
+      if (!f.pipeline) continue;
+      expect(f.pipeline.length).toBeGreaterThanOrEqual(2);
+      for (const stage of f.pipeline) {
+        expect(stage.label.length).toBeGreaterThan(1);
+        expect(stage.detail.length).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it("NAUTOS shows only its public marketing site", () => {
+    // The product itself runs on client vessel documentation. If a frame ever
+    // points somewhere other than a nautos-* capture, someone has screenshotted
+    // the application behind the login.
+    const nautos = flagships.find((f) => f.slug === "nautos");
+    for (const frame of nautos?.sequence ?? []) {
+      expect(frame.src).toMatch(/^\/work\/nautos-/);
+    }
+  });
 });
