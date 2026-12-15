@@ -1,4 +1,11 @@
-import type { Metric as MetricType } from "@/content/data";
+/** A case-study figure, optionally with the value it improved on. */
+type MetricType = {
+  before?: string;
+  value: number;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+};
 
 export function MetricRow({ children }: { children: React.ReactNode }) {
   return (

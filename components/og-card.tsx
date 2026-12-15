@@ -4,11 +4,10 @@ import path from "node:path";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
+// Share cards wear the home page's band: tag yellow, ink, Archivo wide bold.
 export async function ogCard(kicker: string, title: string) {
-  // Satori cannot parse woff2; this TTF exists solely for OG rendering.
-  const charter = await readFile(
-    path.join(process.cwd(), "app/fonts/charter-regular-og.ttf"),
-  );
+  // Satori cannot parse woff2 or variable axes; this static TTF exists for OG only.
+  const archivo = await readFile(path.join(process.cwd(), "app/fonts/archivo-wide-bold-og.ttf"));
   return new ImageResponse(
     (
       <div
@@ -18,25 +17,22 @@ export async function ogCard(kicker: string, title: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#FAFAF8",
-          color: "#1A1A1A",
+          background: "#F2ED2B",
+          color: "#19190E",
           padding: 72,
-          fontFamily: "Charter",
+          fontFamily: "Archivo",
         }}
       >
-        <div style={{ fontSize: 28, color: "#55524C" }}>{kicker}</div>
-        <div style={{ fontSize: 80, lineHeight: 1.1, maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div style={{ height: 1, width: 160, background: "#E4E2DC" }} />
-          <div style={{ fontSize: 24, color: "#55524C" }}>
-            Vrushabh Jain · AI & Quant Developer, Mumbai
-          </div>
+        <div style={{ fontSize: 28, color: "#504F2E" }}>{kicker}</div>
+        <div style={{ fontSize: 68, lineHeight: 1.05, maxWidth: 1040 }}>{title}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 24, color: "#504F2E" }}>
+          Vrushabh Jain · AI/ML Engineer, Mumbai
         </div>
       </div>
     ),
     {
       ...OG_SIZE,
-      fonts: [{ name: "Charter", data: charter, weight: 400, style: "normal" as const }],
+      fonts: [{ name: "Archivo", data: archivo, weight: 700, style: "normal" as const }],
     },
   );
 }

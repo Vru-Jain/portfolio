@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { flagships } from "@/content/data";
+import { projects } from "@/content/data";
 import { ExternalLinkHint } from "@/components/external-link-hint";
 
 const link =
@@ -9,19 +9,20 @@ export function CaseStudyShell({
   slug,
   children,
 }: {
-  slug: "nautos" | "cgpo" | "parsel";
+  slug: "cgpo" | "parsel";
   children: React.ReactNode;
 }) {
-  const project = flagships.find((f) => f.slug === slug);
-  if (!project) throw new Error(`Unknown case study slug: ${slug}`);
+  const found = projects.find((p) => p.slug === slug);
+  if (!found?.caseStudy) throw new Error(`No case study for slug: ${slug}`);
+  const project = { ...found, ...found.caseStudy };
 
   return (
     <div className="mx-auto max-w-content px-6 py-14">
-      <Link href="/#work" className={`text-sm text-ink-muted ${link}`}>
-        ← Index
+      <Link href={`/#${slug}`} className={`text-sm text-ink-muted ${link}`}>
+        ← Back to results
       </Link>
       <header className="mt-8 border-b border-hairline pb-8">
-        <h1 className="text-[clamp(2rem,4vw,2.75rem)] font-bold leading-tight">
+        <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-tight [font-stretch:112%]">
           {project.name}
         </h1>
         <p className="mt-3 max-w-[58ch] text-lg leading-relaxed text-ink-muted">
@@ -42,7 +43,7 @@ export function CaseStudyShell({
               <dd>{project.stack.join(" · ")}</dd>
             </div>
           ) : null}
-          {project.links.map((l) => (
+          {project.links.filter((l) => l.href.startsWith("https://")).map((l) => (
             <div key={l.label}>
               <a href={l.href} target="_blank" rel="noreferrer" className={link}>
                 {l.label} ↗
