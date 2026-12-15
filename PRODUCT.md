@@ -6,28 +6,28 @@ brand
 
 ## Users
 
-Primary: recruiters and hiring managers at banks/big tech/AI teams, skimming for about 45 seconds to decide whether to move Vrushabh forward. Secondary: freelance/consulting clients. Tertiary: dev community and GitHub visitors. They arrive from a resume link, LinkedIn, or GitHub profile, so the site has to reconcile "AI Engineer" and "Quant Developer" framings rather than pick one.
+Primary: AI-safety fellowship reviewers (GovAI, MATS and similar) and AI or quant hiring managers, skimming for under a minute after clicking through from his CV, LinkedIn or GitHub. Secondary: consulting clients and the open-source people he works with.
 
 ## Product Purpose
 
-A personal portfolio: "an engineer's monograph." It presents three shipped, in-production projects (NAUTOS, CGPO, Parsel) as real work built for people who depend on it, not a demo reel. Success is a recruiter reading the thesis, skimming three case-study cards, and clicking through to a real GitHub repo or live deploy within the first screen.
+Show, in the first screen, that he builds AI systems a person can check, and get the visitor to one of the four results (injection-resistant agent, lean-audit, Parsel, CGPO) or the CV. Each project leads with its real result drawn as data, with what failed stated beside it.
 
 ## Brand Personality
 
-Restrained, editorial, still. Three words: quiet, precise, unhurried. Voice is factual and first-person, never "passionate about crafting scalable solutions" filler. The signature idea is "stillness is the signature": the whole site earns its calm by having real production numbers and real screenshots instead of decoration. Typography and real data carry the design; color and motion are rationed, not absent.
+Measured, checkable, physical. The site borrows the reel-era sites he admires (Lusion's page-and-stage, igloo's particles, Shopify Editions' flythrough) but every effect stands for something in the work. Voice is factual and first-person.
 
 ## Anti-references
 
-The full AI-portfolio fingerprint kit is explicitly banned: Fraunces/Inter/Geist Mono as the identity stack, purple/teal gradient meshes, glassmorphism, emoji section headers, icon+title+blurb 3-col feature grids, mono `01 02 03` numbered sections, uppercase letterspaced mono kickers as decoration, floating macOS-style docks, cursor-chasing image previews, sticky-footer reveals, scramble/blur-fade/cut-reveal motion kits sprinkled everywhere, rubric-red or default-navy "safe" accents, fake metrics, and placeholder testimonials. The v1 build shipped several of these (Fraunces, a navy accent, a floating dock, scramble hovers) and they were deliberately torn out in the v2 "monograph" redesign.
+The AI-portfolio fingerprint kit stays banned: Fraunces/Inter/Geist identity stacks, gradient meshes, glassmorphism, emoji headers, icon+title+blurb grids, numbered section kickers, uppercase tracked mono labels, docks, cursor-chasing previews, scramble/blur-fade kits, fake metrics, placeholder testimonials. Effects that would only be decoration (genie scroll, hyperspace tunnel, cylinder carousel) are left out on purpose.
 
 ## Design Principles
 
-- Real data over decoration: live GitHub contribution graph, real certificate scans, real project numbers, never invented metrics.
-- Color is reserved for live data (contribution-graph greens, one status dot), not for branding or emphasis.
-- One signature moment, not a kit: spend the whole motion budget deliberately rather than animating every section identically.
-- "Would a human who actually did this work have made this?" is the test for every element.
+- Results first, drawn as data; the server render of every chart is the result.
+- Colour carries meaning: cobalt = checked, red = hostile or failed. Nothing else is chromatic.
+- Each effect maps to an idea in the work (the semantic map in the spec), never decoration.
+- State what did not work beside what did (the missed pass bar, no Sharpe claim).
 - The word "student" never appears; he is a graduated, employed engineer.
 
 ## Accessibility & Inclusion
 
-WCAG AA target, full keyboard navigation, every animation respects `prefers-reduced-motion` (degrades to instant/static, never removed content). Light mode only by deliberate choice (v1 decision, still true).
+WCAG AA. Every control is a real link or button, reachable by keyboard, with a visible focus ring on both paper and stage. Every animation has a `prefers-reduced-motion` path that shows the final state; the 3D map falls back to the SVG map without WebGL, without motion, or below 640px. Light mode only.
