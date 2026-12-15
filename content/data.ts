@@ -108,15 +108,16 @@ export const projects: Project[] = [
     name: "lean-audit",
     sentence:
       "Shows mathematicians what an AI-written Lean proof actually proves, and what is still theirs to read. No language model involved.",
-    // README hero alt text: 64 of 70 statements matched on vp-vnp, ~73,000 lines.
-    dataLine: "64 of 70 paper statements matched · 73,000 lines of Lean",
+    // Rechecked 2026-12-16 against the tool's own vp-vnp audit.json: 64 of the
+    // 70 non-display statements aligned; 72,932 lines across 324 .lean files.
+    dataLine: "64 of 70 paper statements matched · about 73,000 lines of Lean",
     topics: ["Verification", "AI safety"],
     links: [{ label: "Code and sample report", href: gh("lean-audit") }],
     result: {
       kind: "units",
       total: 70,
       filled: 64,
-      label: "paper statements matched to the Lean, on Anthropic's AI-written VP ≠ VNP formalization",
+      label: "paper statements matched to the Lean",
     },
   },
   {
@@ -238,7 +239,7 @@ export const moreWork: {
   {
     slug: "reana",
     name: "CERN REANA",
-    sentence: "Three fixes merged into CERN's platform for reproducible analyses: request limits, token refresh, API spec.",
+    sentence: "Request limits, token refresh and an API-spec fix, merged into CERN's REANA.",
     dataLine: "3 pull requests merged · Dec 2026",
     topics: ["Open source"],
     href: "#open-source",
@@ -248,8 +249,9 @@ export const moreWork: {
     slug: "orderbook-engine",
     name: "orderbook-engine",
     sentence: "A C++17 limit order book with price-time matching and O(1) cancels.",
-    // `orderbook_bench 1000000`, three runs under WSL on his laptop, 2026-12-16.
-    dataLine: "3.3M to 3.9M orders/s, three runs on a laptop",
+    // `orderbook_bench 1000000` under WSL on his laptop, six runs on 2026-12-16:
+    // 3.3M to 3.9M in the first three, 3.8M to 4.2M in the rerun.
+    dataLine: "3.3M to 4.2M orders/s on a laptop",
     topics: ["Quant"],
     href: gh("orderbook-engine"),
   },
@@ -290,7 +292,8 @@ export const recognition: {
   date?: string;
   kind: "Certification" | "Course badge" | "Certificate" | "Hackathon" | "Talk";
   href?: string;
-  image?: { src: string; width: number; height: number };
+  /** cover: photos fill the tile; badges and certificates keep their whole shape. */
+  image?: { src: string; width: number; height: number; cover?: boolean };
 }[] = [
   {
     name: "Getting Started with Rust (LFEL1002)",
@@ -322,11 +325,14 @@ export const recognition: {
     date: "Nov 2026",
     kind: "Hackathon",
     href: gh("injection-resistant-agent"),
+    // The entry itself: the injection-resistant agent's collage.
+    image: { src: "/collages/injection.webp", width: 1016, height: 700, cover: true },
   },
   {
     name: "Presented at the UK-India Advanced AI Bootcamp",
     issuer: "Network Science × UK Government",
     kind: "Talk", // INTERVIEW: date of the talk not confirmed
+    image: { src: "/photos/bootcamp-1600.webp", width: 1600, height: 1994, cover: true },
   },
   {
     name: "Financial Markets (with honors)",
@@ -340,8 +346,7 @@ export const recognition: {
 
 export const about = {
   bio: [
-    "I'm Vrushabh, an AI/ML engineer in Mumbai. At Martech Systems I build the document and retrieval systems that maritime operations teams use every day.",
-    "Outside work I build AI systems whose output a person can check, and I contribute fixes to CERN's REANA. I presented at the UK-India Advanced AI Bootcamp, a pre-summit event of the AI Impact Summit run by Network Science with the UK Government.",
+    "At Martech Systems I build the document and retrieval systems that maritime operations teams use every day. Outside work I build AI systems whose output a person can check.",
   ],
   // From the CV source (build_resume.py KC_COLLEGE and SFU), 2026-12-16.
   education:

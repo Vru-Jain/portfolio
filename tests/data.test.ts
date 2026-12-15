@@ -115,4 +115,13 @@ describe("content integrity", () => {
     expect(about.education).toContain("2026");
     expect(about.education).not.toContain("expected");
   });
+
+  it("states the orderbook range from all six benchmark runs", () => {
+    const ob = moreWork.find((m) => m.slug === "orderbook-engine")!;
+    expect(ob.dataLine).toContain("3.3M to 4.2M");
+  });
+
+  it("gives every recognition item a real image, never a placeholder word", () => {
+    for (const r of recognition) expect(r.image?.src).toMatch(/^\/(badges|certificates|collages|photos)\//);
+  });
 });

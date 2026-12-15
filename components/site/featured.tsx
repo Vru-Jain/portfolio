@@ -46,12 +46,9 @@ export function Featured() {
   return (
     <section id="work" aria-labelledby="work-title" className="mx-auto max-w-content scroll-mt-6 px-6 pt-20 md:pt-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h2 id="work-title" className="font-display text-[2rem] font-medium leading-tight">
-            Featured work
-          </h2>
-          <p className="mt-2 max-w-[52ch] text-ink-muted">AI safety evaluations, verification tools, and the systems around them.</p>
-        </div>
+        <h2 id="work-title" className="font-display text-[2rem] font-medium leading-tight">
+          Featured work
+        </h2>
         <div role="group" aria-label="Filter work by topic" className="flex flex-wrap gap-2">
           {(["All", ...topics] as const).map((t) => (
             <button key={t} type="button" aria-pressed={topic === t} onClick={() => choose(t)} className={pill(topic === t)}>

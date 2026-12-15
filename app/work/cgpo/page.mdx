@@ -1,12 +1,11 @@
 import { CaseStudyShell } from "@/components/case-study/shell";
 import { MetricRow, Metric } from "@/components/case-study/metric";
-import { MarginNote } from "@/components/case-study/margin-note";
 import { FramedImage } from "@/components/framed-image";
 
 export const metadata = {
   title: "CGPO: Cognitive Graph Portfolio Optimizer",
   description:
-    "A GNN + reinforcement-learning portfolio optimizer over a live market graph, with a research paper and a GPU backend that scales to zero.",
+    "A GNN + reinforcement-learning portfolio optimizer over a live market graph, with a GPU backend that scales to zero.",
 };
 
 <CaseStudyShell slug="cgpo">
@@ -51,20 +50,13 @@ so the model survives the backend scaling to zero.
 - **Persist the model, not the session.** Cold starts reload weights from the
   Volume: restarts are invisible to users, and a trained model is never lost.
 
-<MarginNote>
-  The landing page took three redesigns. The first two were rejected for
-  changing colors instead of structure.
-</MarginNote>
-
 ## Outcomes
 
 A live system anyone can sign into: pick a universe (Tech Giants, Finance,
 Healthcare, India Bluechips, or custom tickers), run inference, trigger a
 training run with live progress, and chart the portfolio against the S&P 500,
-Nasdaq 100, Dow Jones, Nifty 50, or Sensex across multiple time windows,
-with expected return, volatility, and Sharpe ratio surfaced next to
-plain-language reasoning for every allocation. The approach and results are
-written up in the accompanying research paper.
+Nasdaq Composite, Dow Jones, Nifty 50, or Sensex across multiple time
+windows, with plain-language reasoning for every allocation.
 
 <FramedImage
   src="/work/cgpo-2-pipeline-1600.webp"

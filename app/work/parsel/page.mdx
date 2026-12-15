@@ -51,8 +51,7 @@ a pending template for an admin to approve.
 
 <MarginNote>
   The set of real layouts a company handles is small and finite, so the LLM
-  runs rarely and the cache does the heavy lifting. If Ollama is unreachable,
-  the file is parked and the job finishes its other files unharmed.
+  runs rarely and the cache does the heavy lifting.
 </MarginNote>
 
 ## Decisions
@@ -65,13 +64,6 @@ a pending template for an admin to approve.
 | Self-hosted Ollama with propose-then-verify, not a cloud API | Runs entirely on-premises. Rather than one zero-shot call, the resolver retrieves approved templates as few-shot examples and self-verifies against real sample rows. Bounded, so it fails safe instead of crashing a run. |
 | FastAPI + SQLite + a thread pool, not Postgres/Redis/Celery | A small internal team on a VPN doesn't justify the operational cost of a heavier stack. |
 
-<MarginNote>
-  The embedding experiment is the whole thesis in one line: measure the ML
-  tier against the rules, and keep whichever earns it. The rules won, byte
-  for byte. When a genuinely new layout appears, the LLM earns exactly one
-  call; the cache takes it from there.
-</MarginNote>
-
 ## Outcomes
 
 <MetricRow>
@@ -82,21 +74,18 @@ a pending template for an admin to approve.
     suffix=" s"
     label="to open a 492-page manual, PyMuPDF vs pdfplumber"
   />
-  <Metric value={117} label="tests in the engine suite" />
+  {/* pytest, 2026-12-16: 139 collected, 131 pass; 8 need the private demo manuals. */}
+  <Metric value={139} label="tests in the engine suite" />
+  {/* server/jobs/runner.py: one proposal call, one verification call. */}
   <Metric
-    value={1}
-    label="local-LLM call per new layout; every repeat resolves from the fingerprint cache"
+    value={2}
+    label="local-LLM calls per new layout, propose then verify; repeats resolve from the fingerprint cache"
   />
 </MetricRow>
 
 Employees upload a folder of PDFs and download validated Excel, with QC
-failures flagged on their own sheet. Admins manage accounts and curate the
-layout-template store, reviewing LLM-resolved templates before other users'
-documents reuse them. The dashboard's landing page is a self-hosted chat over
-your own uploaded documents: answers cite the source filename and page, and a
-parts manual routed through the same deterministic engine links straight to
-its generated Excel. The original desktop app still works, but the dashboard
-is now the supported way to run Parsel.
+failures flagged on their own sheet. Admins review every LLM-resolved template
+before other users' documents reuse it.
 
 {/* TODO(screenshots): parsel-dashboard */}
 

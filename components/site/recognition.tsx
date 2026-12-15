@@ -13,12 +13,15 @@ export function Recognition() {
             <>
               <span className="flex h-16 w-24 flex-none items-center justify-center overflow-hidden rounded-md bg-paper">
                 {r.image ? (
-                  <Image src={r.image.src} alt="" width={r.image.width} height={r.image.height} sizes="96px" className="h-full w-full object-contain" />
-                ) : (
-                  <span aria-hidden="true" className="font-data text-[0.7rem] text-ink-muted">
-                    {r.kind}
-                  </span>
-                )}
+                  <Image
+                    src={r.image.src}
+                    alt=""
+                    width={r.image.width}
+                    height={r.image.height}
+                    sizes="96px"
+                    className={`h-full w-full ${r.image.cover ? "object-cover" : "object-contain"}`}
+                  />
+                ) : null}
               </span>
               <span className="min-w-0">
                 <span className="block font-medium leading-snug">{r.name}</span>

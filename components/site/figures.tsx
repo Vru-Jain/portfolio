@@ -19,7 +19,7 @@ function Figure({ n, caption, className, children }: {
   return (
     <figure ref={ref} className={`flex flex-col rounded-xl bg-white p-6 shadow-[0_1px_2px_rgba(20,22,31,0.06),0_4px_8px_rgba(20,22,31,0.04)] sm:p-8 ${className ?? ""}`}>
       <div className="flex flex-1 flex-col justify-center">{children(progress)}</div>
-      <figcaption className="mt-6 border-t border-hairline pt-4 font-data text-xs leading-relaxed text-ink-muted">
+      <figcaption className="mt-6 max-w-[72ch] border-t border-hairline pt-4 font-data text-xs leading-relaxed text-ink-muted">
         <span className="text-ink">Fig. {n}</span> · {caption}
       </figcaption>
     </figure>
@@ -47,14 +47,14 @@ export function Figures() {
         <Figure
           n={1}
           className="lg:col-span-7 lg:row-span-2"
-          caption="Injection-resistant agent. Attack success under forced exposure, greedy decoding, base model against DPO; Tom's email is the README's sample task."
+          caption="Injection-resistant agent, base model against DPO, forced exposure, greedy decoding. Source: README."
         >
           {(p) => <BarsChart result={inj} sample={injectionSample} progress={p} />}
         </Figure>
-        <Figure n={2} className="lg:col-span-5" caption="lean-audit on Anthropic's AI-written VP ≠ VNP formalization, about 73,000 lines of Lean.">
+        <Figure n={2} className="lg:col-span-5" caption="lean-audit on Anthropic's AI-written VP ≠ VNP formalization, about 73,000 lines of Lean. Source: its audit report.">
           {(p) => <UnitsGrid result={lean} progress={p} />}
         </Figure>
-        <Figure n={3} className="lg:col-span-5" caption="Parsel. Time to open a 492-page spare-parts manual, from the Parsel README.">
+        <Figure n={3} className="lg:col-span-5" caption="Parsel, PyMuPDF against pdfplumber. Source: README.">
           {(p) => <DurationBars result={parsel} progress={p} />}
         </Figure>
       </div>
