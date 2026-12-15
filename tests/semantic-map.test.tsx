@@ -8,7 +8,7 @@ describe("Hero", () => {
   it("sets the headline as the only h1", () => {
     render(<Hero />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(site.headline);
+    expect(screen.getByRole("heading", { level: 1 }).textContent!.replace(/\u00a0/g, " ")).toBe(site.headline);
   });
 
   it("offers one action: the CV", () => {

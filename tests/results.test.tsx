@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { Results } from "@/components/site/results";
 import { Plate } from "@/components/plate";
 import { projects } from "@/content/data";
@@ -42,25 +43,25 @@ describe("Results", () => {
 });
 
 describe("Plate", () => {
-  const plate = { still: "/plates/demo.webp", clip: "/plates/demo.mp4", width: 1600, height: 1200, alt: "A stack of printed emails" };
+  const plate = { still: "/plates/demo.webp", width: 1200, height: 675, alt: "A stack of printed emails" };
 
-  it("says it is generated and reserves its box", () => {
-    const { container } = render(<Plate plate={plate} />);
-    expect(screen.getByText("Illustration, generated with Weave.")).toBeInTheDocument();
-    const media = container.querySelector("video")!;
-    expect(media).toHaveAttribute("width", "1600");
-    expect(media).toHaveAttribute("height", "1200");
-    expect(media).toHaveAttribute("poster", "/plates/demo.webp");
-    expect(media).toHaveAttribute("aria-label", "A stack of printed emails");
+  it("says it is AI-generated and reserves its box", () => {
+    render(<Plate plate={plate} />);
+    expect(screen.getByText("Illustration, AI-generated.")).toBeInTheDocument();
+    const img = screen.getByAltText("A stack of printed emails");
+    expect(img).toHaveAttribute("width", "1200");
+    expect(img).toHaveAttribute("height", "675");
   });
 
-  it("never downloads the clip on its own", () => {
-    const { container } = render(<Plate plate={plate} />);
-    expect(container.querySelector("video")).toHaveAttribute("preload", "none");
+  it("renders at rest (no zoom) before any scroll", () => {
+    const html = renderToStaticMarkup(<Plate plate={plate} />);
+    expect(html).toContain("transform:scale(1)");
   });
+});
 
-  it("falls back to the still when there is no clip", () => {
-    render(<Plate plate={{ ...plate, clip: undefined }} />);
-    expect(screen.getByAltText("A stack of printed emails")).toBeInTheDocument();
+describe("Results with plates", () => {
+  it("gives every project a plate", () => {
+    render(<Results />);
+    expect(screen.getAllByText("Illustration, AI-generated.")).toHaveLength(projects.length);
   });
 });

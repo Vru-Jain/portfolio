@@ -33,8 +33,10 @@ export type Result =
     }
   | { kind: "screenshot"; frames: Frame[] };
 
-/** A generated still-life plate. `clip` is the scroll-scrubbed video, if any. */
-export type Plate = { still: string; clip?: string; width: number; height: number; alt: string };
+/** An AI-generated still-life plate (agy, 2026-12-16), captioned as such. */
+export type Plate = { still: string; width: number; height: number; alt: string };
+
+const plate = (slug: string, alt: string): Plate => ({ still: `/plates/${slug}.webp`, width: 1200, height: 675, alt });
 
 export type Project = {
   slug: "injection-resistant-agent" | "lean-audit" | "parsel" | "cgpo";
@@ -77,6 +79,7 @@ const gh = (repo: string) => `https://github.com/Vru-Jain/${repo}`;
 export const projects: Project[] = [
   {
     slug: "injection-resistant-agent",
+    plate: plate("injection", "A stack of printed emails with a stray grey slip tucked between the sheets"),
     name: "Injection-resistant agent",
     sentence:
       "Trains a 3.35B tool-using model to keep doing the user's task when an email or file it reads carries hidden instructions.",
@@ -100,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lean-audit",
+    plate: plate("lean-audit", "A clipped manuscript with black index tabs down its edge and a few tabs missing"),
     name: "lean-audit",
     sentence:
       "Shows mathematicians what an AI-written Lean proof actually proves, and what is still theirs to read. No language model involved.",
@@ -116,6 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "parsel",
+    plate: plate("parsel", "A worn spiral-bound parts manual beside a ruled index card"),
     name: "Parsel",
     sentence:
       "Pulls parts tables out of spare-parts manuals with a rule-based engine; a self-hosted LLM only sees a layout it has never met.",
@@ -141,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cgpo",
+    plate: plate("cgpo", "A brass balance scale with small black weights spread across both pans"),
     name: "CGPO",
     sentence:
       "A graph neural network and an A2C agent allocate a portfolio over a live market graph, served from a GPU backend that scales to zero.",
@@ -155,19 +161,15 @@ export const projects: Project[] = [
     ],
     result: {
       kind: "screenshot",
-      // Captured from the live deployment.
+      // The live landing page's allocation card, cropped above its Sharpe
+      // row (captured at 2x, 2026-12-16). The full landing shows the Sharpe
+      // claim, so no uncropped capture is used anywhere.
       frames: [
         {
-          src: "/work/cgpo-1-allocation-1600.webp",
-          width: 1600,
-          height: 760,
-          caption: "six positions, weighted live",
-        },
-        {
-          src: "/work/cgpo-2-pipeline-1600.webp",
-          width: 1600,
-          height: 760,
-          caption: "market graph, GNN inference, A2C agent",
+          src: "/work/cgpo-allocation-card.webp",
+          width: 852,
+          height: 478,
+          caption: "the allocation card on cgpo-project.vercel.app",
         },
       ],
     },

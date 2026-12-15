@@ -17,24 +17,24 @@ type Layout = {
 // break the reader's sense of place, and these few points are easy to tune.
 const LAYOUTS: Record<"wide" | "narrow", Layout> = {
   wide: {
-    w: 640,
-    h: 440,
+    w: 760,
+    h: 380,
     font: 13,
     ideas: {
-      "hostile-input": { x: 24, y: 150 },
-      "checkable-output": { x: 300, y: 64 },
-      "deterministic-core": { x: 236, y: 300 },
-      "market-data": { x: 470, y: 236 },
+      "hostile-input": { x: 20, y: 120 },
+      "checkable-output": { x: 300, y: 40 },
+      "deterministic-core": { x: 250, y: 260 },
+      "market-data": { x: 560, y: 170 },
     },
     nodes: {
-      "injection-resistant-agent": { x: 176, y: 108 },
-      reana: { x: 40, y: 262 },
-      "lean-audit": { x: 372, y: 176 },
-      "options-pricing-lib": { x: 600, y: 134, anchor: "end" },
-      "backtest-engine": { x: 460, y: 330 },
-      parsel: { x: 120, y: 388 },
-      "orderbook-engine": { x: 380, y: 410 },
-      cgpo: { x: 612, y: 372, anchor: "end" },
+      "injection-resistant-agent": { x: 150, y: 80 },
+      reana: { x: 60, y: 220 },
+      "lean-audit": { x: 330, y: 150 },
+      "options-pricing-lib": { x: 720, y: 72, anchor: "end" },
+      "backtest-engine": { x: 560, y: 300 },
+      parsel: { x: 120, y: 330 },
+      "orderbook-engine": { x: 400, y: 352 },
+      cgpo: { x: 740, y: 296, anchor: "end" },
     },
   },
   // Phones: work on the left as a list with 52px rows (44px targets), ideas

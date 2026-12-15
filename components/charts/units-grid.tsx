@@ -20,7 +20,7 @@ export function UnitsGrid({ result }: { result: Units }) {
         {result.filled} of {result.total}
       </p>
       <p className="mt-2 max-w-[44ch] text-sm text-ink-2">{result.label}</p>
-      <div className="mt-6 grid grid-cols-10 gap-1.5 sm:gap-2" aria-hidden="true">
+      <div className="mt-6 grid max-w-[22rem] grid-cols-10 gap-1.5" aria-hidden="true">
         {Array.from({ length: result.total }, (_, i) => {
           const filled = i < lit;
           return (
