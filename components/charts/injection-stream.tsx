@@ -5,6 +5,55 @@ import { injectionSample as Sample } from "@/content/data";
 
 type Particle = { x: number; y: number; vx: number; vy: number; delay: number };
 
+/**
+ * Sample the line's glyphs, word by word at their laid-out positions, so the
+ * particles take the shape of the text however it wrapped. Returns null while
+ * the line has no size (the hidden phone or desktop copy): there is nothing
+ * to sample, and a 0-wide canvas makes getImageData throw.
+ */
+function sampleGlyphs(el: HTMLElement): Particle[] | null {
+  const box = el.getBoundingClientRect();
+  const w = Math.ceil(box.width);
+  const h = Math.ceil(box.height);
+  const node = el.firstChild;
+  if (w === 0 || h === 0 || !node || node.nodeType !== Node.TEXT_NODE) return null;
+  const off = document.createElement("canvas");
+  off.width = w;
+  off.height = h;
+  const ctx = off.getContext("2d");
+  if (!ctx) return null;
+  const style = getComputedStyle(el);
+  ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#000";
+  const text = node.textContent ?? "";
+  const range = document.createRange();
+  let i = 0;
+  for (const word of text.split(" ")) {
+    range.setStart(node, i);
+    range.setEnd(node, i + word.length);
+    const r = range.getBoundingClientRect();
+    ctx.fillText(word, r.left - box.left, r.top - box.top + r.height / 2);
+    i += word.length + 1;
+  }
+  const data = ctx.getImageData(0, 0, w, h).data;
+  const out: Particle[] = [];
+  for (let y = 0; y < h; y += 2) {
+    for (let x = 0; x < w; x += 2) {
+      if (data[(y * w + x) * 4 + 3] < 110) continue;
+      out.push({
+        x,
+        y,
+        vx: 60 + Math.random() * 160,
+        vy: -30 - Math.random() * 90,
+        // The break-up sweeps left to right along the line.
+        delay: (x / w) * 0.55 + Math.random() * 0.1,
+      });
+    }
+  }
+  return out;
+}
+
 /** Dissolve window: the line breaks up between these points of the chart's progress. */
 const FROM = 0.45;
 const TO = 0.85;
@@ -23,58 +72,17 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
   const canvas = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[] | null>(null);
 
-  // Sample the line's glyphs once, word by word at their laid-out positions,
-  // so the particles take the shape of the text however it wrapped.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = line.current;
-    const cv = canvas.current;
-    if (!el || !cv) return;
-    const box = el.getBoundingClientRect();
-    const off = document.createElement("canvas");
-    off.width = Math.ceil(box.width);
-    off.height = Math.ceil(box.height);
-    const ctx = off.getContext("2d");
-    if (!ctx) return;
-    const style = getComputedStyle(el);
-    ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#000";
-    const node = el.firstChild;
-    if (!node || node.nodeType !== Node.TEXT_NODE) return;
-    const text = node.textContent ?? "";
-    const range = document.createRange();
-    let i = 0;
-    for (const word of text.split(" ")) {
-      range.setStart(node, i);
-      range.setEnd(node, i + word.length);
-      const r = range.getBoundingClientRect();
-      ctx.fillText(word, r.left - box.left, r.top - box.top + r.height / 2);
-      i += word.length + 1;
-    }
-    const data = ctx.getImageData(0, 0, off.width, off.height).data;
-    const out: Particle[] = [];
-    for (let y = 0; y < off.height; y += 2) {
-      for (let x = 0; x < off.width; x += 2) {
-        if (data[(y * off.width + x) * 4 + 3] < 110) continue;
-        out.push({
-          x,
-          y,
-          vx: 60 + Math.random() * 160,
-          vy: -30 - Math.random() * 90,
-          // The break-up sweeps left to right along the line.
-          delay: (x / off.width) * 0.55 + Math.random() * 0.1,
-        });
-      }
-    }
-    particles.current = out;
-  }, []);
-
   useEffect(() => {
     const cv = canvas.current;
     const el = line.current;
+    if (!cv || !el) return;
+    const t = (progress - FROM) / (TO - FROM);
+    const dissolving = t > 0 && t < 1;
+    if (dissolving && !particles.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      particles.current = sampleGlyphs(el);
+    }
     const ps = particles.current;
-    if (!cv || !el || !ps) return;
+    if (!ps) return;
     const dpr = Math.min(window.devicePixelRatio, 2);
     const pad = 160;
     const w = el.offsetWidth + pad;
@@ -88,8 +96,7 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
     const ctx = cv.getContext("2d")!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    const t = (progress - FROM) / (TO - FROM);
-    if (t <= 0 || t >= 1) return;
+    if (!dissolving) return;
     ctx.fillStyle = "#FF6B5E";
     for (const p of ps) {
       const tau = Math.min(1, Math.max(0, (t - p.delay) / 0.35));
