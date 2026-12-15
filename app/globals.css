@@ -279,3 +279,8 @@ button:focus-visible {
 .map-tag[data-dim="true"] {
   opacity: 0.3;
 }
+/* The 3D scene and its labels stay hidden until the first frame renders;
+   until then (or if WebGL never starts) the SVG map is what shows. */
+.map-scene:not([data-live]) {
+  visibility: hidden;
+}

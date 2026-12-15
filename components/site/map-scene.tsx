@@ -41,7 +41,14 @@ export default function MapScene({
 
   useEffect(() => {
     const el = wrap.current!;
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas.current!, antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas.current!, antialias: true, alpha: true });
+    } catch {
+      // No WebGL after all (blocklisted GPU, lost context): onReady never
+      // fires, so the hero keeps showing the SVG map.
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -171,6 +178,7 @@ export default function MapScene({
       renderer.render(scene, camera);
       if (!readyFired) {
         readyFired = true;
+        el.dataset.live = "";
         onReady();
       }
       still = energy < 1e-4 ? still + 1 : 0;
