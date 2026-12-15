@@ -88,113 +88,6 @@
   opacity: 0;
 }
 
-/* The document being read: rows of cells that start few and ragged (text
-   blocks off a page) and square up into a full, inked table as the mapping
-   resolves. Width and opacity are driven per cell from the current stage. */
-.pipe-sheet {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 5.5rem;
-}
-.pipe-row {
-  display: flex;
-  gap: 0.55rem;
-}
-.pipe-cell {
-  display: block;
-  flex: 1 1 0;
-  height: 5px;
-  border-radius: 1px;
-  background: var(--color-ink);
-  transform-origin: left center;
-  transition:
-    transform 420ms var(--ease-out-strong),
-    opacity 420ms var(--ease-out-strong);
-}
-
-/* Parsel's card: the engine's pipeline, advancing a stage at a time. Vertical
-   on small screens, where six labels will not fit across a phone. */
-.pipe {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-.pipe-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-/* Each stage draws the rail segment arriving from the previous one, so the
-   line fills as the document advances and adapts to any number of stages. */
-.pipe-stage::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: -1.15rem;
-  width: 1px;
-  height: 1.15rem;
-  background: var(--color-hairline);
-  transition: background 320ms var(--ease-out-strong);
-}
-.pipe-stage:first-child::before {
-  display: none;
-}
-.pipe-stage[data-on]::before {
-  background: var(--color-ink);
-}
-.pipe-node {
-  flex: none;
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 2px;
-  background: var(--color-ground);
-  transition:
-    background 320ms var(--ease-out-strong),
-    border-color 320ms var(--ease-out-strong);
-}
-.pipe-stage[data-on] .pipe-node {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-}
-.pipe-label {
-  font-size: 0.8125rem;
-  color: var(--color-ink-muted);
-  transition: color 320ms var(--ease-out-strong);
-}
-.pipe-stage[data-on] .pipe-label {
-  color: var(--color-ink);
-}
-
-@media (min-width: 640px) {
-  .pipe {
-    flex-direction: row;
-    gap: 0.5rem;
-  }
-  .pipe-stage {
-    flex: 1 1 0;
-    min-width: 0;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .pipe-stage::before {
-    left: -50%;
-    right: 50%;
-    top: 5px;
-    width: auto;
-    height: 1px;
-  }
-  .pipe-label {
-    font-size: 0.75rem;
-    text-align: center;
-  }
-}
-
 /* Certificates are scans of physical paper, so they settle flat rather than
    fading in: each starts fractionally rotated and squares up on reveal. */
 .cert-settle {
@@ -249,10 +142,6 @@
      transitions are dropped here. The opacity rule that hides later frames
      must survive, or every frame would stack on screen at once. */
   .seq-frame,
-  .pipe-cell,
-  .pipe-stage::before,
-  .pipe-node,
-  .pipe-label,
   .cert-settle {
     transition: none;
   }
