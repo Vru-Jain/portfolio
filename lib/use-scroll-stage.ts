@@ -2,33 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Card centre travels between these two fractions of viewport height. */
-const ENTER = 0.72;
-const EXIT = 0.32;
-
 /**
- * Maps an element's travel through the viewport onto a discrete stage index.
+ * Reports an element's travel through the viewport as 0..1: 0 while its
+ * centre sits at `enter` (a fraction of viewport height from the top), 1 once
+ * it has risen to `exit`.
  *
- * The contract mirrors components/reveal.tsx: `armed` stays false until an
+ * The contract mirrors components/reveal.tsx: nothing is armed until an
  * observer is genuinely watching, so server-rendered output, a failed
- * hydration, a crawler, and `prefers-reduced-motion` all sit on stage 0 with
- * the real content on screen. Nothing here is ever the reason a screenshot or
- * a caption fails to appear.
- *
- * Progress is bound to scroll position rather than a timer, so the sequence is
- * reversible: scrolling back up runs it backwards. The scroll listener only
- * exists while the element is actually on screen, and reads are throttled to
- * one per animation frame.
+ * hydration, a crawler and `prefers-reduced-motion` never see a moving state.
+ * Progress is bound to scroll position rather than a timer, so it runs
+ * backwards when the reader scrolls up. The scroll listener only exists while
+ * the element is on screen, and reads are throttled to one per frame.
  */
-export function useScrollStage<T extends HTMLElement = HTMLDivElement>(count: number) {
-  const ref = useRef<T>(null);
-  const [stage, setStage] = useState(0);
-
+function useViewportTravel(
+  ref: React.RefObject<HTMLElement | null>,
+  enter: number,
+  exit: number,
+  onProgress: (p: number) => void,
+) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || count < 2) return;
-    // Under reduced motion no listener is ever attached, so stage stays 0 and
-    // the card renders as a plain first frame. Nothing else needs to know.
+    if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
@@ -39,10 +33,8 @@ export function useScrollStage<T extends HTMLElement = HTMLDivElement>(count: nu
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const centre = rect.top + rect.height / 2;
-      // 0 when the card sits low on screen, 1 once it has risen past EXIT.
-      const raw = (ENTER * vh - centre) / ((ENTER - EXIT) * vh);
-      const progress = Math.min(1, Math.max(0, raw));
-      setStage(Math.min(count - 1, Math.floor(progress * count)));
+      const raw = (enter * vh - centre) / ((enter - exit) * vh);
+      onProgress(Math.min(1, Math.max(0, raw)));
     };
 
     const onScroll = () => {
@@ -73,7 +65,32 @@ export function useScrollStage<T extends HTMLElement = HTMLDivElement>(count: nu
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [count]);
+    // onProgress is a state setter wrapper; enter/exit are constants per caller.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, enter, exit]);
+}
 
+/**
+ * Continuous progress for charts that move from a starting value to a result.
+ * Starts at 1, the result, so anything that never arms shows the truth. The
+ * window ends just below mid-screen, so a chart the reader stops on is done.
+ */
+export function useScrollProgress<T extends HTMLElement = HTMLDivElement>(enter = 0.9, exit = 0.55) {
+  const ref = useRef<T>(null);
+  const [progress, setProgress] = useState(1);
+  useViewportTravel(ref, enter, exit, setProgress);
+  return { ref, progress };
+}
+
+/**
+ * Discrete stage for screenshot sequences. Starts at 0, the poster frame,
+ * which is always a real screenshot.
+ */
+export function useScrollStage<T extends HTMLElement = HTMLDivElement>(count: number) {
+  const ref = useRef<T>(null);
+  const [stage, setStage] = useState(0);
+  useViewportTravel(ref, 0.72, 0.32, (p) =>
+    setStage(count < 2 ? 0 : Math.min(count - 1, Math.floor(p * count))),
+  );
   return { ref, stage };
 }
