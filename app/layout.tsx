@@ -17,6 +17,13 @@ const charter = localFont({
   variable: "--font-charter",
   display: "swap",
 });
+const archivo = localFont({
+  src: "./fonts/archivo-variable.woff2",
+  weight: "100 900",
+  variable: "--font-archivo",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
 const iosevka = localFont({
   src: [
     { path: "./fonts/iosevka-400.woff2", weight: "400", style: "normal" },
@@ -48,11 +55,11 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${charter.variable} ${iosevka.variable}`}>
-      <body className="bg-paper text-ink font-serif antialiased">
+    <html lang="en" className={`${charter.variable} ${archivo.variable} ${iosevka.variable}`}>
+      <body className="bg-ground text-ink font-serif antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-sm"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:bg-ground focus:px-4 focus:py-2 focus:text-sm"
         >
           Skip to content
         </a>

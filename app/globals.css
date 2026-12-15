@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #fafaf8;
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #55524c;
-  --color-hairline: #e4e2dc;
+  /* v3 (2026-12-16): one committed hue. Tag yellow is only ever a surface
+     under dark text; it is never text or a line on the white ground (1.2:1). */
+  --color-tag: #f2ed2b; /* oklch(0.92 0.19 108) */
+  --color-ink: #19190e; /* 14.2:1 on tag, 16.9:1 on ground */
+  --color-ink-2: #504f2e; /* secondary text on tag, 6.8:1 */
+  --color-ground: #fafafa; /* chroma 0, never cream */
+  --color-ink-muted: #5b5b55; /* secondary text on ground, 6.5:1 */
+  --color-hairline: #dededa;
 
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
   --font-serif: var(--font-charter), "Bitstream Charter", Georgia, serif;
   --font-data: var(--font-iosevka), ui-monospace, monospace;
 
@@ -147,7 +152,7 @@
   height: 11px;
   border: 1px solid var(--color-hairline);
   border-radius: 2px;
-  background: var(--color-paper);
+  background: var(--color-ground);
   transition:
     background 320ms var(--ease-out-strong),
     border-color 320ms var(--ease-out-strong);
@@ -210,12 +215,12 @@
   }
   .group:hover .card-lift {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(26, 26, 26, 0.08);
+    box-shadow: 0 6px 16px rgba(25, 25, 14, 0.08);
   }
   /* A certificate lifts off the page on hover, surfacing that it verifies. */
   a:hover .cert-settle {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(26, 26, 26, 0.08);
+    box-shadow: 0 6px 16px rgba(25, 25, 14, 0.08);
   }
 }
 
@@ -262,7 +267,7 @@
 
 ::selection {
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-ground);
 }
 
 html {
@@ -273,9 +278,10 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-serif);
+  font-kerning: normal;
   font-size: 1.125rem; /* 18px */
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -318,7 +324,7 @@ button:focus-visible {
 .case-prose code {
   font-family: var(--font-data);
   font-size: 0.85em;
-  background: #f1efe9;
+  background: #efefeb;
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
 }

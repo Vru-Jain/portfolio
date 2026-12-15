@@ -1,11 +1,9 @@
 import snapshot from "@/content/contributions.json";
 import { ExternalLinkHint } from "@/components/external-link-hint";
-import { LIVE_GREEN } from "@/lib/colors";
 
-// GitHub's light-mode greens, with level 0 warmed from GitHub's cool
-// gray to sit on paper. This graph and the footer status dot are the
-// only chromatic elements on the site (spec §13.2).
-const LEVEL_COLORS = ["#EFEDE7", "#9BE9A8", LIVE_GREEN, "#30A14E", "#216E39"];
+// A grey ramp ending in ink (v3): the site's one hue, tag yellow, is a
+// surface, so activity is drawn in ink density instead of GitHub green.
+const LEVEL_COLORS = ["#EBEBE7", "#C9C9C2", "#9A9A92", "#5B5B55", "#19190E"];
 const CELL = 10;
 const GAP = 3;
 

@@ -1,28 +1,27 @@
 import Link from "next/link";
 
+const navLink =
+  "-my-3 inline-block py-3 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
+
+// A plain white bar above the home page's yellow band (METR's pattern), so the
+// band reads as content rather than as chrome.
 export function Header() {
   return (
-    <header className="mx-auto flex max-w-column items-baseline justify-between px-6 py-8">
-      <Link href="/" className="font-bold">
+    <header className="mx-auto flex max-w-content flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-6 py-6">
+      <Link href="/" className="font-display text-lg font-bold [font-stretch:112%]">
         Vrushabh Jain
       </Link>
-      <nav aria-label="Main" className="flex gap-6 text-sm">
-        <Link
-          href="/#work"
-          className="-my-1 py-1 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
-        >
+      <nav aria-label="Main" className="flex gap-5 text-sm sm:gap-6">
+        <Link href="/#work" className={navLink}>
           Work
         </Link>
-        <Link
-          href="/#about"
-          className="-my-1 py-1 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
-        >
+        <Link href="/#open-source" className={navLink}>
+          Open source
+        </Link>
+        <Link href="/#about" className={navLink}>
           About
         </Link>
-        <a
-          href="/cv.pdf"
-          className="-my-1 py-1 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink"
-        >
+        <a href="/cv.pdf" className={navLink}>
           CV
         </a>
       </nav>
