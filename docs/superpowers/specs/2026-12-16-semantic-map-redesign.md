@@ -126,3 +126,37 @@ replaces the yellow tag system and the stacked rows.
 - Clip-path aperture reveal on plates, scrubbed by scroll.
 - Plates regenerated with agy on charcoal, captioned AI-generated.
 - Left out on purpose: genie scroll, hyperspace tunnel, cylinder carousel.
+
+## Amendment v4: direction A (approved 2026-12-16, "A, METR green band")
+
+v3.1 was rejected as too simple with no METR essence; "semantic mapping" meant
+art-direction compounding (Jason Murray / Modern Art Direction), and the
+stamp-chip art was rejected for something from the field. Designs were then
+generated in Google Stitch (project "AI Verification Engineer Portfolio");
+he chose screen A. Stitch copy is NOT used: every fact stays in content/data.ts.
+
+- Layout (METR): deep green band with the nav, headline, one line, CV button
+  and the hero collage; then Featured work (topic pills that filter a card
+  grid, METR's "Featured work"); Measured results as numbered figures (Fig. 1-3)
+  with captions; Merged upstream; On GitHub; Recognition (Credly badges with
+  verify links, Yale certificate, Lexsi hackathon, UK-India bootcamp talk);
+  About; footer.
+- Art direction: Anthropic-research-style collages (B&W archival photo + flat
+  cobalt/red print + simple geometry), one semantic compound per project:
+  loupe over an attention map (hero), mail rack + token grid with one red tile
+  (injection), proof tree over a chalkboard (lean-audit), parts table over an
+  engine room (Parsel), allocation graph over a trading floor (CGPO), git
+  branches over bubble-chamber tracks (REANA). Generated in Stitch; only the
+  hero is full resolution (1200x896), the rest are 512px renders until agy
+  regenerates them.
+- Colour: band green #13382B with light text; white cards on a neutral page;
+  ink text; cobalt = checked, red = hostile (as in the collages).
+- Type: Archivo (headings 500, body), Iosevka for figures and dates.
+- Motion: hero collage tilts with the pointer (3D parallax, Charles Liu's list)
+  and drifts on scroll; pill filtering animates with the View Transitions API;
+  card images zoom on hover; figures scrub from start to result with scroll
+  (bars, proof grid, sliver, dissolving injected line); git branches draw in;
+  recognition staggers. Reduced motion: everything static at its final state.
+- Removed: the 3D map, its physics and three.js; the pinned stage; the
+  charcoal plates. Home drops agri-hub, AQI and two 2023 LinkedIn certificates
+  (Microsoft, Blue Prism) to keep the page tight.

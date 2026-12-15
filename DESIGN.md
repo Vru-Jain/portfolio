@@ -1,48 +1,50 @@
-# Design (v3.1, 2026-12-16)
+# Design (v4, 2026-12-16)
 
 ## Visual Theme
 
-Cool paper page with dark rounded stages for the interactive parts (Lusion's page-and-stage). Results first. Colour means something.
+METR's homepage structure: a deep green band at the top, then white cards and numbered figures on a near-white page. The art direction is the field's own (Anthropic's research collages): a black-and-white archival photo fused with one flat colour print or a diagram, one idea per image. Results first. Colour means something.
 
 ## Color
 
 | Token | Value | Use | Contrast |
 |---|---|---|---|
-| paper | `#EEF0F6` | page | ink 15.8:1 |
-| ink | `#14161F` | text, CTA | |
-| ink-muted | `#545A6C` | secondary text | 6.0:1 |
-| hairline | `#D5D9E4` | rules | |
-| stage | `#1A1D28` | 3D map, results stage, inline charts | |
-| on-stage / on-stage-muted | `#E9EBF3` / `#9CA2B6` | text on stage | 14.1:1 / 6.6:1 |
-| cobalt / cobalt-lt | `#2B3BFF` / `#8A93FF` | checked, result, tuned model (lt on stage) | 5.8:1 / 6.2:1 |
-| red / red-lt | `#E0302A` / `#FF6B5E` | hostile, base model, failed (lt on stage) | 4.0:1 large only / 6.0:1 |
+| paper | `#F6F7F5` | page | ink 16.8:1 |
+| band | `#13382B` | hero band, cards without a collage, active filter | |
+| on-band / on-band-muted | `#F1F5F1` / `#B9CCBF` | text on band | 11.7:1 / 7.7:1 |
+| ink | `#14161F` | text | |
+| ink-muted | `#545A6C` | secondary text | 6.4:1 on paper, 6.9:1 on white |
+| hairline | `#D5D9E4` | rules, pill borders | |
+| cobalt | `#2B3BFF` | checked, result, tuned model | 6.2:1 |
+| red | `#E0302A` | hostile marks, outlines, large text | 4.5:1 on white |
+| red-ink | `#B91C1C` | red small text and white-on-red fills | 6.5:1 |
 
 Contribution graph: cool grey ramp ending in ink. Footer status dot: cobalt.
 
 ## Typography
 
-- Archivo (variable, self-hosted, OFL): headings wide (`font-stretch` 112-118%), body at normal width, 17px.
-- Iosevka: numbers, dates, data lines, chart labels. Never decorative.
-- Hero h1 clamps 2.4rem to 4.6rem, breaks before "a person".
+- Archivo (variable, self-hosted, OFL): headings at weight 500, body 17px.
+- Iosevka: numbers, dates, data lines, topic lines, figure captions. Never decorative.
+- Hero h1 clamps 2.4rem to 3.5rem and keeps "a person" together.
 
 ## Layout
 
-- `--container-content` 68.75rem. Hero: full-width headline, then subline + CV (4/12) beside the map stage (8/12) with the idea buttons under it.
-- Results at lg: sticky stage (7/12) crossfading between charts, project text steps (5/12, min 88vh each). Below lg: chart inline above each project's text.
+- `--container-content` 68.75rem. Hero band: headline, subline and CV (6/12) beside the hero collage (6/12).
+- Featured work: heading, topic pills, then a 3-column card grid (2 at sm, 1 on phones). Every card leads with its collage; work without one leads with its measured figure on the band green.
+- Measured results: Fig. 1 (7/12, two rows) beside Fig. 2 and Fig. 3 (5/12), each a white panel with a numbered caption naming its source.
 - Later sections: heading in the left third, content in a 68ch measure.
 
 ## Components
 
-- `SemanticMap` (SVG, server render and fallback) and `MapScene` (three.js, physics from `lib/map-physics.ts`). Shared layout and `IDEA_COLOR` in semantic-map.tsx.
-- Charts: `BarsChart` (+ `InjectionStream`), `UnitsGrid`, `DurationBars`; pure, `progress` 0..1, default 1.
-- `Plate`: AI-generated still, aperture reveal, captioned.
-- `OpenSource`: git graph whose branches draw into main.
+- `Hero` with `TiltImage` (pointer tilt up to 5deg, scroll drift up to 60px).
+- `Featured`: pills are buttons with `aria-pressed`; the grid is a `<ul>`; filtering runs in a View Transition.
+- `Figures`: `BarsChart` (+ `InjectionStream`), `UnitsGrid`, `DurationBars`; pure, `progress` 0..1, default 1.
+- `OpenSource`: git graph whose branches draw into main. `Recognition`: badges with Credly verify links.
 
 ## Motion
 
 - One curve: `--ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1)`.
-- Map: assembles on load from scattered depth; pointer pushes by speed; click flicks a project or toggles an idea; focus gathers an idea's work to 55% of home distance. Loop sleeps at rest and off screen.
-- Results: chart progress = the step's travel from 90% to 50% of the viewport; stage crossfade out 150ms, in 500ms after 150ms.
-- Injection line: particles sampled from the glyphs, scrubbed between progress 0.45 and 0.85.
-- Plates: clip-path inset 18% to 0 with scroll. REANA branches: stroke-dashoffset with scroll, staggered.
-- Reduced motion: no 3D, no scrub; every element shows its final state.
+- Hero collage: tilts toward a fine pointer; drifts slower than the page on scroll.
+- Featured: topic change morphs the grid (380ms View Transition); card lifts 3px and its image zooms 4% on hover.
+- Figures: each chart's progress = the figure's travel from 95% to 55% of the viewport. Injection line dissolves into particles between 0.45 and 0.85.
+- REANA branches: stroke-dashoffset with scroll, staggered. Contribution graph sweeps once. Recognition and About stagger in.
+- Reduced motion: no tilt, drift, morph, zoom or scrub; every element shows its final state.

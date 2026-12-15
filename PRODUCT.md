@@ -14,7 +14,7 @@ Show, in the first screen, that he builds AI systems a person can check, and get
 
 ## Brand Personality
 
-Measured, checkable, physical. The site borrows the reel-era sites he admires (Lusion's page-and-stage, igloo's particles, Shopify Editions' flythrough) but every effect stands for something in the work. Voice is factual and first-person.
+Measured and checkable, in the visual language of AI-safety research groups: METR's green band, featured-work grid and numbered figures, and collage art direction in the style of Anthropic's research pages. Voice is factual and first-person.
 
 ## Anti-references
 
@@ -24,10 +24,10 @@ The AI-portfolio fingerprint kit stays banned: Fraunces/Inter/Geist identity sta
 
 - Results first, drawn as data; the server render of every chart is the result.
 - Colour carries meaning: cobalt = checked, red = hostile or failed. Nothing else is chromatic.
-- Each effect maps to an idea in the work (the semantic map in the spec), never decoration.
+- Each collage fuses two subjects into one idea from the work (semantic compounding); each effect is tied to the reader's scroll or pointer, never decoration.
 - State what did not work beside what did (the missed pass bar, no Sharpe claim).
 - The word "student" never appears; he is a graduated, employed engineer.
 
 ## Accessibility & Inclusion
 
-WCAG AA. Every control is a real link or button, reachable by keyboard, with a visible focus ring on both paper and stage. Every animation has a `prefers-reduced-motion` path that shows the final state; the 3D map falls back to the SVG map without WebGL, without motion, or below 640px. Light mode only.
+WCAG AA. Every control is a real link or button, reachable by keyboard, with a visible focus ring on both paper and the green band. Every animation has a `prefers-reduced-motion` path that shows the final state. Light mode only.

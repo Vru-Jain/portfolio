@@ -1,8 +1,8 @@
 # portfolio
 
-Vrushabh Jain's portfolio site (v3.1, 2026-12-16): cool paper page, dark stages for the interactive parts, results first. Light mode only.
+Vrushabh Jain's portfolio site (v4, 2026-12-16): METR-style green band, featured-work cards led by field collages, numbered figures. Results first. Light mode only.
 
-- Current spec: docs/superpowers/specs/2026-12-16-semantic-map-redesign.md (its "Amendment v3.1" section is the live visual system)
+- Current spec: docs/superpowers/specs/2026-12-16-semantic-map-redesign.md (its "Amendment v4" section is the live visual system; DESIGN.md has the tokens)
 - Plan and ledger: docs/superpowers/plans/2026-12-16-semantic-map-redesign.md
 - History: docs/superpowers/specs/2026-07-06-portfolio-design.md (v1/v2), 2026-09-03-show-not-tell-work-cards-design.md (§5 = why Parsel has no screenshot; still true)
 
@@ -15,11 +15,11 @@ Vrushabh Jain's portfolio site (v3.1, 2026-12-16): cool paper page, dark stages 
 - ALL structured content lives in content/data.ts — add projects/certs there, never in layout.
 - Case studies: app/work/<slug>/page.mdx wrapped in <CaseStudyShell>.
 - /images and /Certificates are untracked originals. Never commit them. app/fonts IS committed (with licenses).
-- Type: Archivo for headings (wide, `[font-stretch:112%]`+) and body; Iosevka strictly for data (numbers, dates, data lines). Never decorative mono, never uppercase tracked labels.
-- Colour has meaning, never decoration: cobalt = checked / result / tuned model; red = hostile input / base model / failure. Neutral ideas stay neutral. On the dark stage use the `-lt` tones (cobalt-lt, red-lt); plain cobalt and red fail contrast there.
+- Type: Archivo for headings (weight 500) and body; Iosevka strictly for data (numbers, dates, data lines, captions). Never decorative mono, never uppercase tracked labels.
+- Colour has meaning, never decoration: the band green carries the page; cobalt = checked / result / tuned model; red = hostile input / base model / failure. Red small text uses `red-ink`; plain red is for marks and large text only.
 - Every chart's server render is its result (progress defaults to 1); motion only travels toward the truth.
 - No Sharpe figure for CGPO anywhere, including inside screenshots (2026-12-03 audit). No NAUTOS.
-- Plates are AI-generated (agy) and always captioned "Illustration, AI-generated."
+- Collages (public/collages/) are AI-generated (Google Stitch now, agy for full-resolution redos): a B&W archival photo fused with one flat cobalt/red print or diagram. No invented text inside them. The hero collage is captioned "Collage, AI-generated."
 
 ## Voice
 - The word "student" must not appear in site copy (tested in tests/data.test.ts).
@@ -41,4 +41,4 @@ Non-negotiable regardless of how elaborate the motion gets:
 - Use real easing curves (ease-out for entrances, not linear or bounce).
 - If reaching for something more ambitious than the current site's fades/reveals, that's fine — just apply the emil-design-eng / impeccable judgment (duration fits the moment, not a fixed ceiling; interruptible transitions over restarting keyframes; GPU-cheap properties).
 
-Current motion, each tied to a meaning: the 3D map (components/site/map-scene.tsx, physics in lib/map-physics.ts) assembles on load and answers the pointer; the pinned results stage crossfades and its charts scrub from start to result (components/site/results.tsx); the injected line dissolves into particles (components/charts/injection-stream.tsx); plates open as an aperture; the REANA branches draw into main; the contribution graph sweeps once. The 3D loop sleeps at rest and off screen; three.js is code-split and only loads where it runs.
+Current motion, each tied to a meaning: the hero collage tilts toward the pointer and drifts on scroll (components/tilt-image.tsx); topic filters morph the work grid with a View Transition (components/site/featured.tsx); each figure's chart scrubs from start to result (components/site/figures.tsx); the injected line dissolves into particles (components/charts/injection-stream.tsx); the REANA branches draw into main; the contribution graph sweeps once.
