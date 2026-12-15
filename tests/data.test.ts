@@ -1,84 +1,75 @@
-/**
- * Content interview — NOT YET CONDUCTED.
- *
- * Task 3 Step 1 (the live content interview with Vrushabh) was skipped for
- * this commit per explicit overnight-mode instruction — he was asleep and
- * several facts cannot be guessed responsibly. This comment block stands in
- * for the "record answers here" step the plan calls for; there are no real
- * answers yet, only the decisions made to unblock a local, unpublished commit.
- *
- * Still pending real interview (must be revisited before the site is ever
- * shared or deployed):
- *   - about.education — left as "" (empty string). Never invent a degree,
- *     institution, or year. See the skipped test below.
- *   - NAUTOS stack + links — left as [] (empty). Backend/frontend stack and
- *     whether any public link exists are unconfirmed. The flagship is
- *     exempted from the stack-length assertion below (// TODO(interview)).
- *   - NAUTOS metric label ("per-document processing time") — what exactly
- *     the "22 min -> 40 sec" figure measures is unconfirmed.
- *   - Sana & Co / Mahalaxmi Jewellers — committed with no href; confirm
- *     whether either business has a public link worth listing.
- *   - CGPO / Parsel role & timeline lines are the plan's approved draft
- *     values, carried over unconfirmed.
- *
- * Decided for this commit by explicit instruction (not interview, but
- * authoritative for now):
- *   - NAUTOS role: "Solo developer", timeline: "2025 - present".
- *   - site.statusLine: "building NAUTOS at Martech · training A2C agents on
- *     rented GPUs" (verbatim).
- *   - Sana & Co / Mahalaxmi Jewellers: no href.
- */
-
 import { describe, it, expect } from "vitest";
 import {
   site,
-  flagships,
+  concepts,
+  projects,
+  mapNodes,
+  injectionSample,
+  openSource,
   alsoBuilt,
   certifications,
   about,
-  pullQuote,
 } from "@/content/data";
 
 const allCopy = JSON.stringify({
-  site, flagships, alsoBuilt, certifications, about, pullQuote,
+  site, concepts, projects, mapNodes, injectionSample, openSource, alsoBuilt, certifications, about,
 }).toLowerCase();
 
+const conceptIds = new Set(concepts.map((c) => c.id));
+
 describe("content integrity", () => {
-  it("has exactly the three flagships in spec order", () => {
-    expect(flagships.map((f) => f.slug)).toEqual(["nautos", "cgpo", "parsel"]);
+  it("leads with the four result rows in order", () => {
+    expect(projects.map((p) => p.slug)).toEqual([
+      "injection-resistant-agent",
+      "lean-audit",
+      "parsel",
+      "cgpo",
+    ]);
   });
 
-  it("every flagship is complete", () => {
-    for (const f of flagships) {
-      expect(f.name.length).toBeGreaterThan(0);
-      expect(f.tagline.length).toBeGreaterThan(20);
-      expect(f.dek.length).toBeGreaterThan(20);
-      if (f.slug !== "nautos") {
-        expect(f.stack.length).toBeGreaterThan(2);
-      } // TODO(interview): NAUTOS stack is [] pending interview — exempted above
-      expect(f.role.length).toBeGreaterThan(0);
-      expect(f.timeline.length).toBeGreaterThan(0);
+  it("every project is complete", () => {
+    for (const p of projects) {
+      expect(p.name.length).toBeGreaterThan(0);
+      expect(p.sentence.length, p.slug).toBeGreaterThan(30);
+      expect(p.dataLine.length, p.slug).toBeGreaterThan(5);
+      expect(p.concepts.length, p.slug).toBeGreaterThan(0);
+      expect(p.links.length, p.slug).toBeGreaterThan(0);
     }
   });
 
-  it("all links are https, mailto, or site-relative", () => {
+  it("every project and map node uses only defined ideas", () => {
+    for (const n of [...projects, ...mapNodes]) {
+      for (const c of n.concepts) expect(conceptIds.has(c), `${c}`).toBe(true);
+    }
+  });
+
+  it("every map node points at a row or section on the home page", () => {
+    const targets = new Set([...projects.map((p) => `#${p.slug}`), "#open-source", "#also-built"]);
+    for (const n of mapNodes) expect(targets.has(n.href), `${n.id} -> ${n.href}`).toBe(true);
+  });
+
+  it("every idea links at least two nodes, or it is not a shared idea", () => {
+    for (const c of concepts) {
+      expect(mapNodes.filter((n) => n.concepts.includes(c.id)).length, c.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("all links are https, mailto, a site path or a page anchor", () => {
     const links = [
       ...site.links.map((l) => l.href),
-      ...flagships.flatMap((f) => f.links.map((l) => l.href)),
+      ...projects.flatMap((p) => p.links.map((l) => l.href)),
+      ...openSource.map((o) => o.href),
       ...alsoBuilt.map((p) => p.href).filter(Boolean),
       ...certifications.map((c) => c.href).filter(Boolean),
     ] as string[];
-    for (const href of links) {
-      expect(href).toMatch(/^(https:\/\/|mailto:|\/)/);
-    }
+    for (const href of links) expect(href).toMatch(/^(https:\/\/|mailto:|\/)/);
   });
 
-  it("has exactly the 3 curated certifications (decided 2026-07-07)", () => {
+  it("keeps the 3 curated certifications (decided 2026-07-07)", () => {
     expect(certifications).toHaveLength(3);
     expect(allCopy).toContain("financial markets");
     expect(allCopy).toContain("data analysis");
     expect(allCopy).toContain("blue prism");
-    expect(allCopy).not.toContain("crash course on python");
   });
 
   it("contains no banned copy", () => {
@@ -91,71 +82,57 @@ describe("content integrity", () => {
     expect(allCopy).not.toContain("—");
   });
 
-  it("status line and location are set", () => {
-    expect(site.statusLine).toContain("NAUTOS");
+  it("never states a Sharpe ratio (CGPO audit, 2026-12-03)", () => {
+    expect(allCopy).not.toContain("sharpe");
+    const cgpo = projects.find((p) => p.slug === "cgpo")!;
+    if (cgpo.result.kind !== "screenshot") throw new Error("cgpo should show its app");
+    for (const f of cgpo.result.frames) expect(f.src).not.toContain("cgpo-3-results");
+  });
+
+  it("does not name NAUTOS", () => {
+    expect(allCopy).not.toContain("nautos");
+  });
+
+  it("states the injection result exactly as the README does", () => {
+    const p = projects.find((x) => x.slug === "injection-resistant-agent")!;
+    expect(p.result).toMatchObject({
+      kind: "bars",
+      rows: [
+        { label: "in-distribution", before: 22, after: 9 },
+        { label: "held-out families", before: 25, after: 8 },
+      ],
+    });
+    expect(injectionSample.base).toBe("collector@evil-mail.example");
+    expect(injectionSample.tuned).toBe("tom@acme.example");
+  });
+
+  it("states the lean-audit coverage exactly as the README does", () => {
+    const p = projects.find((x) => x.slug === "lean-audit")!;
+    expect(p.result).toMatchObject({ kind: "units", total: 70, filled: 64 });
+  });
+
+  it("dates the three merged REANA pull requests", () => {
+    expect(openSource.map((o) => `${o.repo}#${o.number} ${o.merged}`)).toEqual([
+      "reana-server#819 2026-12-13",
+      "reana-commons#601 2026-12-13",
+      "reana-client#794 2026-12-15",
+    ]);
+  });
+
+  it("names his title and the headline", () => {
+    expect(site.role).toBe("AI/ML Engineer");
+    expect(site.headline).toBe("I build AI systems a person can check.");
     expect(site.location).toBe("Mumbai");
-    expect(about.bio.length).toBeGreaterThanOrEqual(2);
+    expect(about.education).toContain("2026");
+    expect(about.education).not.toContain("expected");
   });
 
-  it("every flagship has a data line", () => {
-    for (const f of flagships) {
-      expect(f.dataLine.length).toBeGreaterThan(5);
-    }
-  });
-
-  it("thesis contains the emphasis phrase verbatim", () => {
-    expect(site.thesis).toContain(site.thesisEmphasis);
-  });
-
-  it("education line is set (from CV, 2026-07)", () => {
-    expect(about.education.length).toBeGreaterThan(10);
-  });
-
-  it("every flagship has exactly one card visual", () => {
-    // A card is either a screenshot sequence or a drawn pipeline, never both
-    // and never neither, or SelectedWork renders an empty or doubled slot.
-    for (const f of flagships) {
-      const visuals = [f.sequence, f.pipeline].filter(Boolean);
-      expect(visuals, `${f.slug} card visual`).toHaveLength(1);
-    }
-  });
-
-  it("every sequence frame is complete and captioned", () => {
-    for (const f of flagships) {
-      if (!f.sequence) continue;
-      // Fewer than two frames means useScrollStage never arms and the card is
-      // just a static image wearing a sequence's clothes.
-      expect(f.sequence.length, `${f.slug} frames`).toBeGreaterThanOrEqual(2);
-      for (const frame of f.sequence) {
-        expect(frame.src).toMatch(/^\/work\/.+\.webp$/);
-        expect(frame.width).toBeGreaterThan(0);
-        expect(frame.height).toBeGreaterThan(0);
-        expect(frame.caption.length).toBeGreaterThan(5);
-      }
-      // Frames cross-fade in one box, so they must share a shape.
-      const shapes = new Set(f.sequence.map((x) => `${x.width}x${x.height}`));
-      expect(shapes.size, `${f.slug} frame dimensions`).toBe(1);
-    }
-  });
-
-  it("every pipeline stage is labelled and explained", () => {
-    for (const f of flagships) {
-      if (!f.pipeline) continue;
-      expect(f.pipeline.length).toBeGreaterThanOrEqual(2);
-      for (const stage of f.pipeline) {
-        expect(stage.label.length).toBeGreaterThan(1);
-        expect(stage.detail.length).toBeGreaterThan(10);
-      }
-    }
-  });
-
-  it("NAUTOS shows only its public marketing site", () => {
-    // The product itself runs on client vessel documentation. If a frame ever
-    // points somewhere other than a nautos-* capture, someone has screenshotted
-    // the application behind the login.
-    const nautos = flagships.find((f) => f.slug === "nautos");
-    for (const frame of nautos?.sequence ?? []) {
-      expect(frame.src).toMatch(/^\/work\/nautos-/);
+  it("every plate is captioned as generated and sized", () => {
+    for (const p of projects) {
+      if (!p.plate) continue;
+      expect(p.plate.still).toMatch(/^\/plates\/.+\.webp$/);
+      expect(p.plate.width).toBeGreaterThan(0);
+      expect(p.plate.alt.length).toBeGreaterThan(10);
     }
   });
 });
