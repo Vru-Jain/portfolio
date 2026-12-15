@@ -12,7 +12,7 @@ export function Footer() {
       <p>Built in Mumbai.</p>
       <p className="mt-4 flex items-center gap-2 font-data text-sm text-ink-muted">
         <span
-          className="inline-block h-2 w-2 rounded-full bg-ink"
+          className="inline-block h-2 w-2 rounded-full bg-cobalt"
           aria-hidden="true"
         />
         <span>

@@ -4,16 +4,16 @@ import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Contributions } from "@/components/site/contributions";
 
-// v3 colour rule: yellow is the only hue, and only as a surface. The old
-// GitHub greens (graph, footer dot) are gone.
-const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39", "rgb(64, 196, 99)"];
+// v3.1 colour rule: cobalt means checked, red means hostile; nothing else is
+// chromatic. GitHub greens and the retired v3 yellow must not come back.
+const GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39", "rgb(64, 196, 99)", "#f2ed2b"];
 
 describe("v3 chrome", () => {
   it("draws the contribution graph in a grey ramp", () => {
     const { container } = render(<Contributions />);
     const html = container.innerHTML.toLowerCase();
     for (const g of GREENS) expect(html).not.toContain(g);
-    expect(html).toContain("#ebebe7");
+    expect(html).toContain("#14161f");
   });
 
   it("gives the footer status dot no green", () => {

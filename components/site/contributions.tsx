@@ -2,9 +2,9 @@ import snapshot from "@/content/contributions.json";
 import { ExternalLinkHint } from "@/components/external-link-hint";
 import { Section } from "@/components/section";
 
-// A grey ramp ending in ink (v3): the site's one hue, tag yellow, is a
-// surface, so activity is drawn in ink density instead of GitHub green.
-const LEVEL_COLORS = ["#EBEBE7", "#C9C9C2", "#9A9A92", "#5B5B55", "#19190E"];
+// A cool grey ramp ending in ink: activity is drawn in density, because
+// cobalt and red each carry a meaning (checked, hostile) that commits lack.
+const LEVEL_COLORS = ["#E1E4EC", "#B9BFCE", "#8A91A6", "#545A6C", "#14161F"];
 const CELL = 10;
 const GAP = 3;
 

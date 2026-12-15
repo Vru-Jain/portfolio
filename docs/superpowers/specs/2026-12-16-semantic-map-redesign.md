@@ -98,3 +98,31 @@ without them.
 Scroll-linked and reversible. Server render and reduced motion show the final
 state (results, filled squares, merged branches, the tuned model's call).
 Animation only moves toward that state from a truthful start.
+
+## Amendment v3.1 (approved 2026-12-16, "Yes, rebuild")
+
+He rejected the built v3 ("simple layout", wanted a real colour scheme) and
+pointed at a reel of ten effects from Lusion, igloo, Shopify Editions,
+offbrand, jhey.dev, Josh Puckett, Joel Califa and Sahir Veerancheri. This
+replaces the yellow tag system and the stacked rows.
+
+- Colour, each with one meaning: paper `#EEF0F6` (page), ink `#14161F` (15.8:1),
+  muted `#545A6C` (6.0:1), stage `#1A1D28` (dark panels; on-stage text `#E9EBF3`
+  14.1:1, muted `#9CA2B6` 6.6:1), cobalt `#2B3BFF` = checked / result / tuned
+  model (5.8:1 on paper; `#8A93FF` on stage, 6.2:1), signal red `#E0302A` =
+  hostile / base model / failed (marks and large text only on paper, 4.0:1;
+  `#FF6B5E` on stage, 6.0:1). Yellow is gone.
+- Type: Archivo for headings (wide) and body (normal width); Iosevka for
+  numbers. Charter retired.
+- Hero: the semantic map as a three.js scene in a dark stage. Ideas and
+  projects are physical objects on springs; the pointer pushes, a click
+  flicks, selecting an idea pulls its work into a cluster. Labels are real
+  HTML links and buttons over the scene. Reduced motion or no WebGL: the SVG
+  map, restyled for the stage.
+- Results: a pinned dark stage on the left crossfades between the four charts
+  while each project's text scrolls on the right; stacked on phones.
+- Particle disintegration on the injected line only, scrubbed by scroll as
+  attack success falls; the struck line stays as evidence.
+- Clip-path aperture reveal on plates, scrubbed by scroll.
+- Plates regenerated with agy on charcoal, captioned AI-generated.
+- Left out on purpose: genie scroll, hyperspace tunnel, cylinder carousel.

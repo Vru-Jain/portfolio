@@ -7,16 +7,6 @@ import { Footer } from "@/components/site/footer";
 import { SITE_URL } from "@/lib/site";
 import { site } from "@/content/data";
 
-const charter = localFont({
-  src: [
-    { path: "./fonts/charter_regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/charter_italic.woff2", weight: "400", style: "italic" },
-    { path: "./fonts/charter_bold.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/charter_bold_italic.woff2", weight: "700", style: "italic" },
-  ],
-  variable: "--font-charter",
-  display: "swap",
-});
 const archivo = localFont({
   src: "./fonts/archivo-variable.woff2",
   weight: "100 900",
@@ -55,11 +45,11 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${charter.variable} ${archivo.variable} ${iosevka.variable}`}>
-      <body className="bg-ground text-ink font-serif antialiased">
+    <html lang="en" className={`${archivo.variable} ${iosevka.variable}`}>
+      <body className="bg-paper text-ink font-sans antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:bg-ground focus:px-4 focus:py-2 focus:text-sm"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-sm"
         >
           Skip to content
         </a>

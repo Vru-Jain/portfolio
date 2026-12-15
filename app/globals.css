@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* v3 (2026-12-16): one committed hue. Tag yellow is only ever a surface
-     under dark text; it is never text or a line on the white ground (1.2:1). */
-  --color-tag: #f2ed2b; /* oklch(0.92 0.19 108) */
-  --color-ink: #19190e; /* 14.2:1 on tag, 16.9:1 on ground */
-  --color-ink-2: #504f2e; /* secondary text on tag, 6.8:1 */
-  --color-ground: #fafafa; /* chroma 0, never cream */
-  --color-ink-muted: #5b5b55; /* secondary text on ground, 6.5:1 */
-  --color-hairline: #dededa;
+  /* v3.1 (2026-12-16): each colour means one thing. Cobalt = checked (results,
+     the tuned model, matched proofs); red = hostile or failed (the injected
+     line, the base model, the missed pass bar). Everything else is neutral. */
+  --color-paper: #eef0f6; /* cool page, never cream */
+  --color-ink: #14161f; /* 15.8:1 on paper */
+  --color-ink-muted: #545a6c; /* 6.0:1 on paper */
+  --color-hairline: #d5d9e4;
+  --color-stage: #1a1d28; /* dark panels: the 3D map and the charts */
+  --color-on-stage: #e9ebf3; /* 14.1:1 on stage */
+  --color-on-stage-muted: #9ca2b6; /* 6.6:1 on stage */
+  --color-cobalt: #2b3bff; /* 5.8:1 on paper; fills on paper only */
+  --color-cobalt-lt: #8a93ff; /* cobalt on stage, 6.2:1 */
+  --color-red: #e0302a; /* marks and large text on paper only, 4.0:1 */
+  --color-red-lt: #ff6b5e; /* red on stage, 6.0:1 */
 
   --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
-  --font-serif: var(--font-charter), "Bitstream Charter", Georgia, serif;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
   --font-data: var(--font-iosevka), ui-monospace, monospace;
 
   --container-content: 68.75rem; /* 1100px */
@@ -108,12 +114,12 @@
   }
   .group:hover .card-lift {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(25, 25, 14, 0.08);
+    box-shadow: 0 6px 16px rgba(20, 22, 31, 0.08);
   }
   /* A certificate lifts off the page on hover, surfacing that it verifies. */
   a:hover .cert-settle {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(25, 25, 14, 0.08);
+    box-shadow: 0 6px 16px rgba(20, 22, 31, 0.08);
   }
 }
 
@@ -156,7 +162,7 @@
 
 ::selection {
   background: var(--color-ink);
-  color: var(--color-ground);
+  color: var(--color-paper);
 }
 
 html {
@@ -167,11 +173,11 @@ html {
 }
 
 body {
-  background: var(--color-ground);
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-kerning: normal;
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.0625rem; /* 17px: Archivo sets larger than Charter */
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -213,7 +219,7 @@ button:focus-visible {
 .case-prose code {
   font-family: var(--font-data);
   font-size: 0.85em;
-  background: #efefeb;
+  background: #e3e6ee;
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
 }
@@ -252,7 +258,7 @@ button:focus-visible {
 }
 .map-label {
   paint-order: stroke;
-  stroke: var(--color-tag);
+  stroke: var(--color-stage);
   stroke-width: 5px;
   stroke-linejoin: round;
 }

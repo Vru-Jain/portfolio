@@ -144,3 +144,30 @@
 - [ ] `npm run dev`; screenshot each section at 360, 768, 1280; check console; check reduced motion (emulate) shows final states.
 - [ ] impeccable critique then polish; fix findings.
 - [ ] Rewrite PRODUCT.md, DESIGN.md and CLAUDE.md rules for v3 (colour, type, semantic map). Commit `docs: v3 visual system`.
+
+---
+
+## Amendment v3.1 tasks (spec section "Amendment v3.1")
+
+### Task 11: Palette and type swap
+- Tokens in `app/globals.css`: paper, ink, muted (`ink-muted`), stage, on-stage, on-stage-muted, cobalt, cobalt-lt, red, red-lt, hairline `#D5D9E4`; remove tag, ink-2, ground; body font Archivo; drop Charter from `app/layout.tsx`.
+- Test: `tests/chrome.test.tsx` contribution ramp ends in ink `#14161F`, no yellow `#f2ed2b` anywhere in rendered chrome.
+
+### Task 12: Map physics (pure, `lib/map-physics.ts`)
+- `createSim(nodes, ideas, edges): Sim`, `step(sim, dt): number` (returns kinetic energy), `setFocus(sim, idea | null)`, `push(sim, point, radius, strength)`, `flick(sim, id, impulse)`.
+- Tests: energy decays to below 1e-3 within 600 steps from a perturbed start; with focus on an idea, mean distance from its nodes to it drops by at least 30% after 300 steps; a flick moves the node and it returns within 0.5 units of rest after settling.
+
+### Task 13: 3D hero
+- `components/site/map-scene.tsx` (client, three.js via dynamic import), `components/site/hero.tsx` stage. Overlay labels as links and idea buttons positioned from projected coordinates. SVG map (stage colours) is the server render and the fallback.
+- Tests: hero renders the SVG fallback and the idea buttons with `aria-pressed`; existing map tests keep passing.
+
+### Task 14: Pinned results stage + particle line
+- Charts take `progress` (default 1) instead of owning a hook. `Results` (client) measures each step and crossfades the active chart in a sticky stage at `lg`; inline charts below `lg`.
+- `InjectionStream` draws particles on a canvas from the injected line, positions a pure function of progress (0.45 to 0.85). SSR and reduced motion: struck line, no canvas.
+- Tests: charts still render final state with no progress prop; results rows and ids unchanged.
+
+### Task 15: Plates, remaining sections, OG
+- Plates: clip-path inset 18% to 0 with progress; new charcoal stills. Sections, footer, contributions, OG card in the new palette.
+
+### Task 16: Verify and document
+- Full suite, lint, build; screenshots at 360/768/1280 on the production build; impeccable critique + polish; PRODUCT.md, DESIGN.md, CLAUDE.md updated.
