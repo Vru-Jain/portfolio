@@ -1,71 +1,44 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { Hero } from "@/components/site/hero";
-import { SelectedWork } from "@/components/site/selected-work";
+import { renderToStaticMarkup } from "react-dom/server";
+import { render, screen, within } from "@testing-library/react";
+import { OpenSource } from "@/components/site/open-source";
+import { AlsoBuilt } from "@/components/site/also-built";
 import { About } from "@/components/site/about";
+import Home from "@/app/page";
 
-describe("Hero", () => {
-  it("sets the thesis as the h1 with italic emphasis", () => {
-    render(<Hero />);
-    const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toContain("run in production");
-    expect(h1.querySelector("em")?.textContent).toBe("run in production");
+describe("OpenSource", () => {
+  it("lists the three merged pull requests with dates and links", () => {
+    render(<OpenSource />);
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(within(items[0]).getByRole("link", { name: /reana-server#819/ })).toHaveAttribute(
+      "href",
+      "https://github.com/reanahub/reana-server/pull/819",
+    );
+    expect(within(items[2]).getByText(/15 Dec 2026/)).toBeInTheDocument();
   });
 
-  it("renders the byline and the four links", () => {
-    render(<Hero />);
-    expect(
-      screen.getByText(/Vrushabh Jain\. AI & Quant Developer, Mumbai/),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /GitHub/i })).toHaveAttribute(
-      "href",
-      "https://github.com/Vru-Jain",
-    );
-    expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
-      "href",
-      "https://www.linkedin.com/in/vru-jain",
-    );
-    expect(screen.getByRole("link", { name: /CV/i })).toHaveAttribute(
-      "href",
-      "/cv.pdf",
-    );
-    expect(screen.getByRole("link", { name: /email me/i })).toHaveAttribute(
-      "href",
-      "mailto:vrushabhjain2016@gmail.com",
-    );
+  it("draws every branch merged in the server render", () => {
+    const html = renderToStaticMarkup(<OpenSource />);
+    expect((html.match(/data-merged=""/g) ?? []).length).toBe(3);
   });
 });
 
-describe("SelectedWork", () => {
-  it("links to all three case studies", () => {
-    render(<SelectedWork />);
-    for (const slug of ["nautos", "cgpo", "parsel"]) {
-      expect(
-        screen.getAllByRole("link").some(
-          (a) => a.getAttribute("href") === `/work/${slug}`,
-        ),
-      ).toBe(true);
-    }
-  });
-
-  it("shows each flagship's data line", () => {
-    render(<SelectedWork />);
-    expect(screen.getByText("22 min → 40 sec per document")).toBeInTheDocument();
-  });
-
-  it("marks up the cards as a real list for assistive tech", () => {
-    render(<SelectedWork />);
-    expect(screen.getByRole("list")).toBeInTheDocument();
-    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+describe("AlsoBuilt", () => {
+  it("shows the orderbook throughput as a measured range", () => {
+    render(<AlsoBuilt />);
+    expect(screen.getByText("3.3M to 3.9M orders/s, three runs on a laptop")).toBeInTheDocument();
   });
 });
 
 describe("About", () => {
-  it("shows the three curated certifications", () => {
-    render(<About />);
-    expect(screen.getByText(/Financial Markets \(with honors\)/)).toBeInTheDocument();
-    expect(screen.getByText(/Career Essentials in Data Analysis/)).toBeInTheDocument();
-    expect(screen.getByText(/Robotic Process Automation/)).toBeInTheDocument();
+  it("lists the three certificates with a link to each scan", () => {
+    const { container } = render(<About />);
+    const rows = Array.from(container.querySelectorAll("li")).map((li) => li.textContent);
+    for (const name of [/Financial Markets/, /Data Analysis/, /Robotic Process Automation/]) {
+      expect(rows.some((r) => name.test(r ?? ""))).toBe(true);
+    }
+    expect(screen.getAllByRole("link", { name: /scan/ })).toHaveLength(3);
   });
 
   it("never uses student framing", () => {
@@ -73,17 +46,25 @@ describe("About", () => {
     expect(container.textContent!.toLowerCase()).not.toContain("student");
   });
 
-  it("shows the three certificate scans as framed images", () => {
+  it("keeps the bootcamp portrait with a meaningful alt", () => {
     render(<About />);
-    expect(screen.getByAltText(/Financial Markets/)).toBeInTheDocument();
-    expect(screen.getByAltText(/Data Analysis/)).toBeInTheDocument();
-    expect(screen.getByAltText(/Robotic Process Automation/)).toBeInTheDocument();
+    expect(screen.getByAltText(/UK-India Advanced AI Bootcamp/i)).toBeInTheDocument();
+  });
+});
+
+describe("Home", () => {
+  it("has every anchor the map and header point at", () => {
+    const { container } = render(<Home />);
+    for (const id of ["work", "open-source", "also-built", "about"]) {
+      expect(container.querySelector(`#${id}`), id).not.toBeNull();
+    }
   });
 
-  it("has the bootcamp portrait with a meaningful alt", () => {
-    render(<About />);
-    expect(
-      screen.getByAltText(/UK-India Advanced AI Bootcamp/i),
-    ).toBeInTheDocument();
+  it("keeps headings in order: one h1, then h2 sections", () => {
+    const { container } = render(<Home />);
+    const levels = Array.from(container.querySelectorAll("h1, h2, h3")).map((h) => Number(h.tagName[1]));
+    expect(levels[0]).toBe(1);
+    expect(levels.filter((l) => l === 1)).toHaveLength(1);
+    for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
   });
 });

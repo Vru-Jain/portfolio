@@ -36,10 +36,10 @@ const iosevka = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vrushabh Jain · AI & Quant Developer, Mumbai",
+    default: "Vrushabh Jain · AI/ML Engineer, Mumbai",
     template: "%s · Vrushabh Jain",
   },
-  description: site.thesis,
+  description: `${site.headline} ${site.subline}`,
 };
 
 const personJsonLd = {

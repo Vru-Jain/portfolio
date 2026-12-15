@@ -1,17 +1,20 @@
-import Image from "next/image";
 import { Section } from "@/components/section";
 import { FramedImage } from "@/components/framed-image";
 import { about, certifications } from "@/content/data";
 import { ExternalLinkHint } from "@/components/external-link-hint";
+
+const link = "underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
 
 export function About() {
   return (
     <Section title="About" id="about">
       <div className="reveal-item space-y-5">
         {about.bio.map((para, i) => (
-          <p key={i}>{para}</p>
+          <p key={i} className="text-pretty">
+            {para}
+          </p>
         ))}
-        {about.education ? <p className="text-ink-muted">{about.education}</p> : null}
+        <p className="text-ink-muted">{about.education}</p>
       </div>
       <div className="reveal-item" style={{ transitionDelay: "80ms" }}>
         <FramedImage
@@ -23,48 +26,30 @@ export function About() {
           desaturate
         />
       </div>
-      <h3 className="mt-14 font-bold">Certifications</h3>
-      <ul className="mt-6 grid gap-8 sm:grid-cols-3">
-        {certifications.map((c, i) => {
-          // Each scan settles from a slightly different angle, the way three
-          // sheets of paper actually land on a desk.
-          const tilt = ["-0.7deg", "0.5deg", "-0.4deg"][i % 3];
-          const scan = (
-            <span
-              className="cert-settle block overflow-hidden rounded-md border border-hairline bg-white shadow-[0_1px_3px_rgba(26,26,26,0.06)]"
-              style={{ ["--tilt" as string]: tilt }}
-            >
-              <Image
-                src={c.image.src}
-                alt={`${c.name} certificate, ${c.issuer}`}
-                width={c.image.width}
-                height={c.image.height}
-                className="h-auto w-full"
-              />
+      <h3 className="mt-12 font-display text-lg font-bold [font-stretch:112%]">Certificates</h3>
+      <ul className="mt-4 divide-y divide-hairline border-y border-hairline">
+        {certifications.map((c) => (
+          <li key={c.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
+            <span>
+              <span className="block">{c.name}</span>
+              <span className="font-data text-xs text-ink-muted">
+                {c.issuer} · {c.year}
+              </span>
             </span>
-          );
-          return (
-            <li
-              key={c.name}
-              className="reveal-item"
-              style={{ transitionDelay: `${160 + i * 80}ms` }}
-            >
+            <span className="flex gap-4 font-data text-sm">
+              <a href={c.image.src} target="_blank" rel="noreferrer" className={`${link} -my-3 py-3`}>
+                <span className="sr-only">{c.name} </span>scan
+                <ExternalLinkHint />
+              </a>
               {c.href ? (
-                <a href={c.href} target="_blank" rel="noreferrer" className="block">
-                  {scan}
+                <a href={c.href} target="_blank" rel="noreferrer" className={`${link} -my-3 py-3`}>
+                  <span className="sr-only">{c.name} </span>verify ↗
                   <ExternalLinkHint />
                 </a>
-              ) : (
-                scan
-              )}
-              <p className="mt-3 text-sm font-bold leading-snug">{c.name}</p>
-              <p className="mt-1 font-data text-xs text-ink-muted">
-                {c.issuer} · {c.year}
-                {c.href ? " · verified" : ""}
-              </p>
-            </li>
-          );
-        })}
+              ) : null}
+            </span>
+          </li>
+        ))}
       </ul>
     </Section>
   );

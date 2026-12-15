@@ -19,6 +19,6 @@ describe("Footer colophon", () => {
   it("shows the Mumbai line and the status line", () => {
     render(<Footer />);
     expect(screen.getByText("Built in Mumbai.")).toBeInTheDocument();
-    expect(screen.getByText(/building NAUTOS at Martech/)).toBeInTheDocument();
+    expect(screen.getByText(/AI\/ML Engineer at Martech Systems/)).toBeInTheDocument();
   });
 });

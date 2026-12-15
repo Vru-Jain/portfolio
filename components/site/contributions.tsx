@@ -1,5 +1,6 @@
 import snapshot from "@/content/contributions.json";
 import { ExternalLinkHint } from "@/components/external-link-hint";
+import { Section } from "@/components/section";
 
 // A grey ramp ending in ink (v3): the site's one hue, tag yellow, is a
 // surface, so activity is drawn in ink density instead of GitHub green.
@@ -17,15 +18,12 @@ export function Contributions() {
   const height = 7 * (CELL + GAP) - GAP;
 
   return (
-    <section
-      className="mx-auto max-w-column border-t border-hairline px-6 py-16"
-      aria-label={`GitHub contributions: ${snapshot.total} in the last year`}
-    >
+    <Section title="On GitHub" id="github">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         width="100%"
         role="img"
-        aria-hidden="true"
+        aria-label={`GitHub contributions: ${snapshot.total} in the last year`}
         className="block"
       >
         {weeks.map((week, x) =>
@@ -56,6 +54,6 @@ export function Contributions() {
           <ExternalLinkHint />
         </a>
       </p>
-    </section>
+    </Section>
   );
 }
