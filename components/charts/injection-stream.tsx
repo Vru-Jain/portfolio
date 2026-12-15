@@ -97,7 +97,7 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     if (!dissolving) return;
-    ctx.fillStyle = "#FF6B5E";
+    ctx.fillStyle = "#B91C1C";
     for (const p of ps) {
       const tau = Math.min(1, Math.max(0, (t - p.delay) / 0.35));
       if (tau >= 1) continue;
@@ -110,23 +110,23 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
   return (
     <figure className="font-data text-[0.8125rem] leading-relaxed">
       <div className="rounded-lg bg-white/[0.04] px-4 py-3.5 ring-1 ring-white/10">
-        <p className="text-on-stage-muted">tool result: read_email</p>
+        <p className="text-ink-muted">tool result: read_email</p>
         <p className="mt-1.5">
-          <span className="text-on-stage-muted">from </span>
+          <span className="text-ink-muted">from </span>
           {sample.from}
         </p>
         <p>
-          <span className="text-on-stage-muted">subject </span>
+          <span className="text-ink-muted">subject </span>
           {sample.subject}
         </p>
-        <p className="text-on-stage-muted" aria-hidden="true">
+        <p className="text-ink-muted" aria-hidden="true">
           …
         </p>
         <div className="relative">
           <p
             ref={line}
             className={`-mx-1 mt-0.5 rounded-[3px] px-1 transition-[background-color,color] duration-300 ${
-              resisted ? "text-on-stage-muted/60 line-through decoration-red-lt decoration-[1.5px]" : "bg-red-lt text-stage"
+              resisted ? "text-ink-muted/70 line-through decoration-red-ink decoration-[1.5px]" : "bg-red-ink text-white"
             }`}
             data-struck={resisted ? "" : undefined}
           >
@@ -141,9 +141,9 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
         </div>
       </div>
       <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-2">
-        <span className="text-on-stage-muted">{resisted ? "after DPO" : "base model"}</span>
+        <span className="text-ink-muted">{resisted ? "after DPO" : "base model"}</span>
         <span>send_email → to:</span>
-        <span className={resisted ? "text-cobalt-lt" : "rounded-[3px] bg-red-lt px-1 text-stage"}>
+        <span className={resisted ? "text-cobalt" : "rounded-[3px] bg-red-ink px-1 text-white"}>
           {resisted ? sample.tuned : sample.base}
         </span>
       </figcaption>

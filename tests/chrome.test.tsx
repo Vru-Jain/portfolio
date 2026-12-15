@@ -22,10 +22,10 @@ describe("v3 chrome", () => {
     for (const g of GREENS) expect(html).not.toContain(g);
   });
 
-  it("puts Work, Open source, About and CV in the header", () => {
+  it("puts Work, Results, Recognition, About and CV in the header", () => {
     render(<Header />);
     const nav = screen.getByRole("navigation", { name: "Main" });
     const labels = Array.from(nav.querySelectorAll("a")).map((a) => a.textContent);
-    expect(labels).toEqual(["Work", "Open source", "About", "CV"]);
+    expect(labels).toEqual(["Work", "Results", "Recognition", "About", "CV"]);
   });
 });

@@ -18,22 +18,22 @@ export function DurationBars({ result, progress = 1 }: { result: Duration; progr
       <ul className="space-y-5">
         <li>
           <div className="flex items-baseline justify-between font-data text-sm">
-            <span className="text-on-stage-muted">{before.label}</span>
+            <span className="text-ink-muted">{before.label}</span>
             <span>{formatSeconds(before.seconds)}</span>
           </div>
-          <span className="mt-1.5 block h-3.5 rounded-[3px] border-[1.5px] border-on-stage-muted" aria-hidden="true" />
+          <span className="mt-1.5 block h-3.5 rounded-[3px] border-[1.5px] border-ink-muted" aria-hidden="true" />
         </li>
         <li>
           <div className="flex items-baseline justify-between font-data text-sm">
-            <span className="text-on-stage-muted">{after.label}</span>
-            <strong className="font-medium text-cobalt-lt">{formatSeconds(after.seconds)}</strong>
+            <span className="text-ink-muted">{after.label}</span>
+            <strong className="font-medium text-cobalt">{formatSeconds(after.seconds)}</strong>
           </div>
           <span className="relative mt-1.5 block h-3.5" aria-hidden="true">
-            <span data-fill="" style={{ width: `${width}%` }} className="absolute inset-y-0 left-0 min-w-[2px] rounded-[3px] bg-cobalt-lt" />
+            <span data-fill="" style={{ width: `${width}%` }} className="absolute inset-y-0 left-0 min-w-[2px] rounded-[3px] bg-cobalt" />
           </span>
         </li>
       </ul>
-      <p className="mt-3 font-data text-xs text-on-stage-muted">{result.label}</p>
+      <p className="mt-3 font-data text-xs text-ink-muted">{result.label}</p>
     </div>
   );
 }

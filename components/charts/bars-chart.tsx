@@ -26,36 +26,37 @@ export function BarsChart({ result, sample, progress = 1 }: { result: Bars; samp
             return (
               <li key={row.label}>
                 <div className="flex items-baseline justify-between gap-4 font-data text-sm">
-                  <span className="text-on-stage-muted">{row.label}</span>
+                  <span className="text-ink-muted">{row.label}</span>
                   <span>
-                    <span className="text-red-lt">{row.before}%</span> →{" "}
-                    <strong className="font-medium text-cobalt-lt">{row.after}%</strong>
+                    <span className="text-red-ink">{row.before}%</span> →{" "}
+                    <strong className="font-medium text-cobalt">{row.after}%</strong>
                   </span>
                 </div>
                 <div className="relative mt-1.5 h-3.5" aria-hidden="true">
                   <span
-                    className="absolute inset-y-0 left-0 rounded-[3px] border-[1.5px] border-red-lt"
+                    className="absolute inset-y-0 left-0 rounded-[3px] border-[1.5px] border-red"
                     style={{ width: `${(row.before / max) * 100}%` }}
                   />
-                  <span data-fill="" style={{ width: `${(value / max) * 100}%` }} className="absolute inset-y-0 left-0 rounded-[3px] bg-cobalt-lt" />
+                  <span data-fill="" style={{ width: `${(value / max) * 100}%` }} className="absolute inset-y-0 left-0 rounded-[3px] bg-cobalt" />
                 </div>
               </li>
             );
           })}
         </ul>
-        <div className="mt-2 flex justify-between font-data text-xs text-on-stage-muted" aria-hidden="true">
+        <div className="mt-2 flex justify-between font-data text-xs text-ink-muted" aria-hidden="true">
           {Array.from({ length: max / 10 + 1 }, (_, i) => (
             <span key={i}>{i * 10}%</span>
           ))}
         </div>
-        <p className="mt-3 font-data text-xs text-on-stage-muted">attack success: red outline = base model, cobalt = after DPO</p>
+        <p className="mt-3 font-data text-xs text-ink-muted">attack success: red outline = base model, cobalt = after DPO</p>
       </div>
-      <p className="text-sm">
+      <p className="text-sm text-ink-muted">{result.ci}</p>
+      <p className="-mt-4 text-sm">
         <a
           href={result.note.href}
           target="_blank"
           rel="noreferrer"
-          className="text-red-lt underline decoration-red-lt/50 underline-offset-4 transition-colors hover:decoration-red-lt"
+          className="text-red-ink underline decoration-red-ink/40 underline-offset-4 transition-colors hover:decoration-red-ink"
         >
           {result.note.text}
         </a>

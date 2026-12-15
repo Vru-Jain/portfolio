@@ -3,8 +3,8 @@ import Link from "next/link";
 const navLink =
   "-my-3 inline-block py-3 underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
 
-// A plain white bar above the home page's yellow band (METR's pattern), so the
-// band reads as content rather than as chrome.
+// A plain bar above the home page's green band (METR's pattern), so the band
+// reads as content rather than as chrome.
 export function Header() {
   return (
     <header className="mx-auto flex max-w-content flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-6 py-6">
@@ -15,8 +15,11 @@ export function Header() {
         <Link href="/#work" className={navLink}>
           Work
         </Link>
-        <Link href="/#open-source" className={navLink}>
-          Open source
+        <Link href="/#results" className={navLink}>
+          Results
+        </Link>
+        <Link href="/#recognition" className={navLink}>
+          Recognition
         </Link>
         <Link href="/#about" className={navLink}>
           About

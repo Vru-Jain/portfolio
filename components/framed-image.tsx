@@ -8,6 +8,8 @@ type Props = {
   caption?: string;
   priority?: boolean;
   desaturate?: boolean;
+  /** Rendered width, so the browser fetches a file sized to the slot. */
+  sizes?: string;
 };
 
 export function FramedImage({
@@ -18,6 +20,7 @@ export function FramedImage({
   caption,
   priority,
   desaturate,
+  sizes = "(min-width: 768px) 768px, 100vw",
 }: Props) {
   return (
     <figure className="my-8">
@@ -28,6 +31,7 @@ export function FramedImage({
           width={width}
           height={height}
           priority={priority}
+          sizes={sizes}
           className={`h-auto w-full ${desaturate ? "saturate-[0.85]" : ""}`}
         />
       </div>

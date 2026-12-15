@@ -81,16 +81,3 @@ export function useScrollProgress<T extends HTMLElement = HTMLDivElement>(enter 
   useViewportTravel(ref, enter, exit, setProgress);
   return { ref, progress };
 }
-
-/**
- * Discrete stage for screenshot sequences. Starts at 0, the poster frame,
- * which is always a real screenshot.
- */
-export function useScrollStage<T extends HTMLElement = HTMLDivElement>(count: number) {
-  const ref = useRef<T>(null);
-  const [stage, setStage] = useState(0);
-  useViewportTravel(ref, 0.72, 0.32, (p) =>
-    setStage(count < 2 ? 0 : Math.min(count - 1, Math.floor(p * count))),
-  );
-  return { ref, stage };
-}

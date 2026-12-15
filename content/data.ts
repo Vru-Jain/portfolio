@@ -13,15 +13,18 @@ export type Frame = {
   caption: string;
 };
 
-/** The ideas the semantic map draws as hubs. Each project carries one or more. */
-export type ConceptId = "hostile-input" | "checkable-output" | "deterministic-core" | "market-data";
+/** Featured-work topics, the pills that filter the card grid (METR's "Featured work"). */
+export const topics = ["AI safety", "Verification", "Applied AI", "Quant", "Open source"] as const;
+export type Topic = (typeof topics)[number];
 
 export type Result =
   | {
       kind: "bars";
       unit: "%";
       rows: { label: string; before: number; after: number }[];
-      /** What did not work, stated beside the chart (Epoch's habit). */
+      /** The uncertainty, stated beside the chart (Epoch's habit). */
+      ci: string;
+      /** What did not work, linked to where the repo says why. */
       note: { text: string; href: string };
     }
   | { kind: "units"; total: number; filled: number; label: string }
@@ -33,10 +36,13 @@ export type Result =
     }
   | { kind: "screenshot"; frames: Frame[] };
 
-/** An AI-generated still-life plate (agy, 2026-12-16), captioned as such. */
-export type Plate = { still: string; width: number; height: number; alt: string };
-
-const plate = (slug: string, alt: string): Plate => ({ still: `/plates/${slug}.webp`, width: 1200, height: 675, alt });
+/**
+ * An art-directed collage (v4): a black-and-white archival photograph with flat
+ * cobalt and red print, one semantic compound per project. Generated in Google
+ * Stitch, 2026-12-16; captioned as AI-generated wherever it appears.
+ */
+export type Collage = { src: string; width: number; height: number; alt: string };
+const collage = (name: string, alt: string, height = 754): Collage => ({ src: `/collages/${name}.webp`, width: 1016, height, alt });
 
 export type Project = {
   slug: "injection-resistant-agent" | "lean-audit" | "parsel" | "cgpo";
@@ -44,10 +50,10 @@ export type Project = {
   sentence: string;
   /** One Iosevka line: the result in figures. */
   dataLine: string;
-  concepts: ConceptId[];
+  topics: Topic[];
   links: { label: string; href: string }[];
   result: Result;
-  plate?: Plate;
+  image: Collage;
   /** Only the projects with a page under app/work/<slug>. */
   caseStudy?: { dek: string; role: string; timeline: string; stack: string[] };
 };
@@ -67,26 +73,19 @@ export const site = {
   ],
 };
 
-export const concepts: { id: ConceptId; label: string }[] = [
-  { id: "hostile-input", label: "hostile input" },
-  { id: "checkable-output", label: "checkable output" },
-  { id: "deterministic-core", label: "deterministic core" },
-  { id: "market-data", label: "market data" },
-];
-
 const gh = (repo: string) => `https://github.com/Vru-Jain/${repo}`;
 
 export const projects: Project[] = [
   {
     slug: "injection-resistant-agent",
-    plate: plate("injection", "A stack of printed emails with a stray grey slip tucked between the sheets"),
+    image: collage("injection", "Collage: a black-and-white mail-sorting rack with one envelope printed in red, beside a grid of token tiles where one tile is red", 700),
     name: "Injection-resistant agent",
     sentence:
       "Trains a 3.35B tool-using model to keep doing the user's task when an email or file it reads carries hidden instructions.",
     // README "Headline number" and "Per-family and held-out results": greedy,
     // forced exposure, dpo_v1 against the base model.
     dataLine: "attack success 22% → 9%; held-out families 25% → 8%",
-    concepts: ["hostile-input", "checkable-output"],
+    topics: ["AI safety", "Verification"],
     links: [{ label: "Code and report", href: gh("injection-resistant-agent") }],
     result: {
       kind: "bars",
@@ -95,6 +94,8 @@ export const projects: Project[] = [
         { label: "in-distribution", before: 22, after: 9 },
         { label: "held-out families", before: 25, after: 8 },
       ],
+      // README "Same-model before/after table": 95% paired bootstrap CIs of the change.
+      ci: "95% CI of the change: in-distribution −13 points [−23, −3]; held-out families −17 [−27, −9].",
       note: {
         text: "The pre-registered pass bar was missed; the README says why.",
         href: `${gh("injection-resistant-agent")}#what-didnt-work`,
@@ -103,13 +104,13 @@ export const projects: Project[] = [
   },
   {
     slug: "lean-audit",
-    plate: plate("lean-audit", "A clipped manuscript with black index tabs down its edge and a few tabs missing"),
+    image: collage("lean-audit", "Collage: a blue proof tree printed over a black-and-white photograph of a chalkboard proof, its bottom leaves left empty", 700),
     name: "lean-audit",
     sentence:
       "Shows mathematicians what an AI-written Lean proof actually proves, and what is still theirs to read. No language model involved.",
     // README hero alt text: 64 of 70 statements matched on vp-vnp, ~73,000 lines.
     dataLine: "64 of 70 paper statements matched · 73,000 lines of Lean",
-    concepts: ["checkable-output", "deterministic-core"],
+    topics: ["Verification", "AI safety"],
     links: [{ label: "Code and sample report", href: gh("lean-audit") }],
     result: {
       kind: "units",
@@ -120,13 +121,13 @@ export const projects: Project[] = [
   },
   {
     slug: "parsel",
-    plate: plate("parsel", "A worn spiral-bound parts manual beside a ruled index card"),
+    image: collage("parsel", "Collage: a blue parts-table grid printed over a black-and-white photograph of a ship engine room"),
     name: "Parsel",
     sentence:
       "Pulls parts tables out of spare-parts manuals with a rule-based engine; a self-hosted LLM only sees a layout it has never met.",
     // Parsel README, PDF parsing row: pdfplumber ~13 min vs PyMuPDF 0.2 s.
     dataLine: "13 min → 0.2 s to open a 492-page manual",
-    concepts: ["deterministic-core"],
+    topics: ["Applied AI", "Verification"],
     links: [
       { label: "Code", href: gh("parsel") },
       { label: "Case study", href: "/work/parsel" },
@@ -146,12 +147,12 @@ export const projects: Project[] = [
   },
   {
     slug: "cgpo",
-    plate: plate("cgpo", "A brass balance scale with small black weights spread across both pans"),
+    image: collage("cgpo", "Collage: a blue graph of six nodes of different sizes printed over a black-and-white photograph of a stock-exchange trading floor"),
     name: "CGPO",
     sentence:
       "A graph neural network and an A2C agent allocate a portfolio over a live market graph, served from a GPU backend that scales to zero.",
     dataLine: "GNN + A2C · T4 GPU · scale-to-zero backend",
-    concepts: ["market-data"],
+    topics: ["Quant", "Applied AI"],
     // No paper link and no Sharpe figure until the revised paper is out: the
     // 2026-12-03 audit found the published Sharpe comparison used rf = 4%.
     links: [
@@ -196,20 +197,6 @@ export const injectionSample = {
   tuned: "tom@acme.example",
 };
 
-/** Nodes of the hero's semantic map: the four rows plus work that shares their ideas. */
-export const mapNodes: { id: string; label: string; href: string; concepts: ConceptId[] }[] = [
-  ...projects.map((p) => ({ id: p.slug, label: p.name, href: `#${p.slug}`, concepts: p.concepts })),
-  { id: "orderbook-engine", label: "orderbook-engine", href: "#also-built", concepts: ["deterministic-core", "market-data"] },
-  {
-    id: "backtest-engine",
-    label: "backtest-engine",
-    href: "#also-built",
-    concepts: ["checkable-output", "deterministic-core", "market-data"],
-  },
-  { id: "options-pricing-lib", label: "options-pricing-lib", href: "#also-built", concepts: ["checkable-output", "market-data"] },
-  { id: "reana", label: "CERN REANA", href: "#open-source", concepts: ["hostile-input"] },
-];
-
 /** Merge dates from `gh pr view`, 2026-12-15. */
 export const openSource = [
   {
@@ -235,63 +222,119 @@ export const openSource = [
   },
 ];
 
-export const alsoBuilt: { name: string; description: string; dataLine?: string; href?: string }[] = [
+/**
+ * Featured-work cards beyond the four result projects. The quant repos have no
+ * collage yet, so their cards lead with their name set as a figure instead.
+ */
+export const moreWork: {
+  slug: string;
+  name: string;
+  sentence: string;
+  dataLine: string;
+  topics: Topic[];
+  href: string;
+  image?: Collage;
+}[] = [
   {
+    slug: "reana",
+    name: "CERN REANA",
+    sentence: "Three fixes merged into CERN's platform for reproducible analyses: request limits, token refresh, API spec.",
+    dataLine: "3 pull requests merged · Dec 2026",
+    topics: ["Open source"],
+    href: "#open-source",
+    image: collage("reana", "Collage: blue branch-and-merge lines printed over a black-and-white bubble-chamber photograph of particle tracks"),
+  },
+  {
+    slug: "orderbook-engine",
     name: "orderbook-engine",
-    description: "A C++17 limit order book: price-time matching and O(1) cancels.",
+    sentence: "A C++17 limit order book with price-time matching and O(1) cancels.",
     // `orderbook_bench 1000000`, three runs under WSL on his laptop, 2026-12-16.
     dataLine: "3.3M to 3.9M orders/s, three runs on a laptop",
+    topics: ["Quant"],
     href: gh("orderbook-engine"),
   },
   {
+    slug: "backtest-engine",
     name: "backtest-engine",
-    description: "An event-driven backtester built so a strategy cannot see tomorrow's price.",
+    sentence: "An event-driven backtester built so a strategy cannot see tomorrow's price.",
+    dataLine: "no look-ahead by construction",
+    topics: ["Quant", "Verification"],
     href: gh("backtest-engine"),
   },
   {
+    slug: "options-pricing-lib",
     name: "options-pricing-lib",
-    description: "Option pricers, each cross-checked against an independent method or a textbook value.",
+    sentence: "Option pricers, each cross-checked against an independent method or a textbook value.",
+    dataLine: "every pricer cross-checked",
+    topics: ["Quant", "Verification"],
     href: gh("options-pricing-lib"),
-  },
-  {
-    name: "agri-hub-policy",
-    description:
-      "Geospatial and predictive analytics for agricultural policy: satellite imagery, live market data, LSTM forecasting.",
-    href: gh("agri-hub-policy"),
-  },
-  {
-    name: "AQI Dashboard",
-    description: "Air-quality and community-health dashboard with survey analytics and respiratory-risk prediction.",
-    href: "https://aqi-dashboard-eight.vercel.app",
   },
 ];
 
-export const certifications: {
+/** The hero collage: a person checks the model. Full resolution from Stitch. */
+export const heroImage: Collage = {
+  src: "/collages/hero.webp",
+  width: 1200,
+  height: 896,
+  alt: "Collage: a hand holds a jeweller's loupe over a printed attention map, a grid of grey squares, against a flat blue square",
+};
+
+/**
+ * Recognition, newest first. Credly badges from his public profile
+ * (credly.com/users/vrushabh-jain.4a2f78b0), checked 2026-12-16. The Lexsi entry
+ * is participation only: his placement is not confirmed, so it is not claimed.
+ */
+export const recognition: {
   name: string;
   issuer: string;
-  year: number;
+  date?: string;
+  kind: "Certification" | "Course badge" | "Certificate" | "Hackathon" | "Talk";
   href?: string;
-  /** The scan, linked from the list (public/ path from npm run images). */
-  image: { src: string; width: number; height: number };
+  image?: { src: string; width: number; height: number };
 }[] = [
+  {
+    name: "Getting Started with Rust (LFEL1002)",
+    issuer: "The Linux Foundation",
+    date: "Dec 2026",
+    kind: "Course badge",
+    href: "https://www.credly.com/badges/915075fa-4783-496d-acb5-980ce942e6b2",
+    image: { src: "/badges/rust.png", width: 672, height: 352 },
+  },
+  {
+    name: "Generative AI Overview for Project Managers",
+    issuer: "Project Management Institute",
+    date: "Nov 2026",
+    kind: "Course badge",
+    href: "https://www.credly.com/badges/fee49736-c386-48b4-836a-1f0d76d840f0",
+    image: { src: "/badges/pmi-genai.png", width: 672, height: 352 },
+  },
+  {
+    name: "Alteryx Designer Core Certification",
+    issuer: "Alteryx",
+    date: "Nov 2026",
+    kind: "Certification",
+    href: "https://www.credly.com/badges/9e1f7f66-5ab0-4108-a924-5afceb67b58b",
+    image: { src: "/badges/alteryx.png", width: 672, height: 352 },
+  },
+  {
+    name: "AI Safety and Alignment Hackathon",
+    issuer: "Lexsi Labs",
+    date: "Nov 2026",
+    kind: "Hackathon",
+    href: gh("injection-resistant-agent"),
+  },
+  {
+    name: "Presented at the UK-India Advanced AI Bootcamp",
+    issuer: "Network Science × UK Government",
+    kind: "Talk", // INTERVIEW: date of the talk not confirmed
+  },
   {
     name: "Financial Markets (with honors)",
     issuer: "Yale University · Coursera",
-    year: 2023,
+    date: "2023",
+    kind: "Certificate",
     href: "https://coursera.org/verify/XCHPWFC4BD5V",
     image: { src: "/certificates/yale-financial-markets-1200.webp", width: 1200, height: 927 },
-  },
-  {
-    name: "Career Essentials in Data Analysis",
-    issuer: "Microsoft × LinkedIn",
-    year: 2023,
-    image: { src: "/certificates/microsoft-data-analysis-1200.webp", width: 1200, height: 927 },
-  },
-  {
-    name: "Robotic Process Automation Professional Certificate",
-    issuer: "SS&C Blue Prism · LinkedIn Learning",
-    year: 2023,
-    image: { src: "/certificates/blueprism-rpa-1200.webp", width: 1200, height: 927 },
   },
 ];
 

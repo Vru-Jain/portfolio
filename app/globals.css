@@ -1,20 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* v3.1 (2026-12-16): each colour means one thing. Cobalt = checked (results,
+  /* v4 (2026-12-16): a green band carries the page; each other colour means one thing. Cobalt = checked (results,
      the tuned model, matched proofs); red = hostile or failed (the injected
      line, the base model, the missed pass bar). Everything else is neutral. */
-  --color-paper: #eef0f6; /* cool page, never cream */
-  --color-ink: #14161f; /* 15.8:1 on paper */
-  --color-ink-muted: #545a6c; /* 6.0:1 on paper */
+  --color-paper: #f6f7f5; /* page: neutral, never cream */
+  --color-band: #13382b; /* v4: METR-style green band */
+  --color-on-band: #f1f5f1; /* 11.7:1 on band */
+  --color-on-band-muted: #b9ccbf; /* 7.7:1 on band */
+  --color-red-ink: #b91c1c; /* red for small text and white-on-red fills, 6.5:1 on white */
+  --color-ink: #14161f; /* 16.8:1 on paper */
+  --color-ink-muted: #545a6c; /* 6.4:1 on paper */
   --color-hairline: #d5d9e4;
-  --color-stage: #1a1d28; /* dark panels: the 3D map and the charts */
-  --color-on-stage: #e9ebf3; /* 14.1:1 on stage */
-  --color-on-stage-muted: #9ca2b6; /* 6.6:1 on stage */
-  --color-cobalt: #2b3bff; /* 5.8:1 on paper; fills on paper only */
-  --color-cobalt-lt: #8a93ff; /* cobalt on stage, 6.2:1 */
-  --color-red: #e0302a; /* marks and large text on paper only, 4.0:1 */
-  --color-red-lt: #ff6b5e; /* red on stage, 6.0:1 */
+  --color-cobalt: #2b3bff; /* checked / result, 6.2:1 on paper */
+  --color-red: #e0302a; /* hostile: marks and large text only, 4.5:1 on white */
 
   --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
   --font-sans: var(--font-archivo), Arial, sans-serif;
@@ -82,18 +81,6 @@
   animation: cell-in 300ms ease-out both;
 }
 
-/* Work-card sequence: the product's real states, stepped by scroll position.
-   Frame 0 sits in normal flow and sets the box height; later frames stack on
-   top. Only the frame matching the current stage is opaque, and server-rendered
-   markup marks frame 0, so no-JS and reduced-motion both land on a real
-   screenshot rather than an empty box. */
-.seq-frame {
-  transition: opacity 320ms var(--ease-out-strong);
-}
-.seq-frame:not([data-on]) {
-  opacity: 0;
-}
-
 /* Certificates are scans of physical paper, so they settle flat rather than
    fading in: each starts fractionally rotated and squares up on reveal. */
 .cert-settle {
@@ -144,10 +131,6 @@
     transform: none;
     box-shadow: none;
   }
-  /* The sequence stays on frame 0 (useScrollStage never arms), so only the
-     transitions are dropped here. The opacity rule that hides later frames
-     must survive, or every frame would stack on screen at once. */
-  .seq-frame,
   .cert-settle {
     transition: none;
   }
@@ -188,6 +171,10 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
+}
+/* An ink ring disappears on the green band. */
+.bg-band a:focus-visible {
+  outline-color: var(--color-on-band);
 }
 
 /* Case-study reading surface — pure typography, no animation. */
@@ -241,46 +228,47 @@ button:focus-visible {
   vertical-align: top;
 }
 
-/* Semantic map (SVG): edges draw out from the ideas once on load, so the map
-   assembles rather than appearing whole. Labels get a stroke in the stage's
-   own colour so lines pass behind them, the way map labels sit on roads. */
-@keyframes edge-draw {
-  from {
-    stroke-dashoffset: 1;
+
+/* v4 motion. Featured-work filtering morphs the cards (View Transitions API);
+   the hero collage tilts toward the pointer. Both are off under reduced motion. */
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out-strong);
+}
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--drift, 0px));
+  transition: transform 500ms var(--ease-out-strong);
+}
+.card-img {
+  transition: transform 600ms var(--ease-out-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card-img {
+    transform: scale(1.04);
   }
-  to {
-    stroke-dashoffset: 0;
+  .card {
+    transition: transform 300ms var(--ease-out-strong), box-shadow 300ms var(--ease-out-strong);
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgba(20, 22, 31, 0.06), 0 8px 8px rgba(20, 22, 31, 0.05);
   }
 }
-.map-edge {
-  stroke-dasharray: 1;
-  animation: edge-draw 900ms var(--ease-out-strong) both;
-}
-.map-label {
-  paint-order: stroke;
-  stroke: var(--color-stage);
-  stroke-width: 5px;
-  stroke-linejoin: round;
-}
-/* Focus rings on the dark stage: ink would vanish there. */
-.map-node:focus-visible,
-.map-scene a:focus-visible {
-  outline: 2px solid var(--color-on-stage);
-  outline-offset: 3px;
+/* Grain on the green band (Charles Liu's "texture"): a tiled noise PNG. */
+.grain {
+  background-image: url("/noise.png");
+  background-size: 160px;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-edge {
+  ::view-transition-group(*) {
     animation: none;
   }
-}
-.map-tag {
-  transition: opacity 200ms var(--ease-out-strong);
-}
-.map-tag[data-dim="true"] {
-  opacity: 0.3;
-}
-/* The 3D scene and its labels stay hidden until the first frame renders;
-   until then (or if WebGL never starts) the SVG map is what shows. */
-.map-scene:not([data-live]) {
-  visibility: hidden;
+  .tilt,
+  .card-img,
+  .card {
+    transition: none;
+    transform: none;
+  }
 }

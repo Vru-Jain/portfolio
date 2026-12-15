@@ -1,25 +1,27 @@
 import { Hero } from "@/components/site/hero";
-import { Results } from "@/components/site/results";
+import { Featured } from "@/components/site/featured";
+import { Figures } from "@/components/site/figures";
 import { OpenSource } from "@/components/site/open-source";
 import { Contributions } from "@/components/site/contributions";
-import { AlsoBuilt } from "@/components/site/also-built";
+import { Recognition } from "@/components/site/recognition";
 import { About } from "@/components/site/about";
 import { Reveal } from "@/components/reveal";
 
-// Motion per section (spec, amendment v3.1): the 3D map assembles and answers
-// the pointer; the results stage, the git graph and the plates follow scroll;
-// the contribution graph sweeps once; lists stagger.
+// Motion per section (spec, amendment v4): the hero collage tilts and drifts;
+// featured cards morph when filtered and zoom on hover; figures and the git
+// graph scrub with scroll; the contribution graph sweeps once; lists stagger.
 export default function Home() {
   return (
     <>
       <Hero />
-      <Results />
+      <Featured />
+      <Figures />
       <OpenSource />
       <Reveal>
         <Contributions />
       </Reveal>
       <Reveal variant="stagger">
-        <AlsoBuilt />
+        <Recognition />
       </Reveal>
       <Reveal variant="stagger">
         <About />
