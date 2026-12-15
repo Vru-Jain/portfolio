@@ -17,15 +17,16 @@ export async function ogCard(kicker: string, title: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F2ED2B",
-          color: "#19190E",
+          background: "#1A1D28",
+          color: "#E9EBF3",
           padding: 72,
           fontFamily: "Archivo",
         }}
       >
-        <div style={{ fontSize: 28, color: "#504F2E" }}>{kicker}</div>
+        <div style={{ fontSize: 28, color: "#9CA2B6" }}>{kicker}</div>
         <div style={{ fontSize: 68, lineHeight: 1.05, maxWidth: 1040 }}>{title}</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 24, color: "#504F2E" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 24, color: "#9CA2B6" }}>
+          <div style={{ height: 4, width: 72, background: "#8A93FF" }} />
           Vrushabh Jain · AI/ML Engineer, Mumbai
         </div>
       </div>

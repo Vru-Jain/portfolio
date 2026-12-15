@@ -35,7 +35,9 @@ export default function MapScene({
   const labels = useRef<Record<string, HTMLElement | null>>({});
   const api = useRef<{ setFocus: (f: ConceptId | null) => void } | null>(null);
   const toggleRef = useRef(onToggle);
-  toggleRef.current = onToggle;
+  useEffect(() => {
+    toggleRef.current = onToggle;
+  }, [onToggle]);
 
   useEffect(() => {
     const el = wrap.current!;

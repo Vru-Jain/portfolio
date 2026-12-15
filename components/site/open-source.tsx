@@ -39,7 +39,7 @@ export function OpenSource() {
                   strokeDasharray={1}
                   strokeDashoffset={1 - p}
                 />
-                <circle cx={30} cy={48} r={3.5} fill="var(--color-ground)" stroke="var(--color-ink)" strokeWidth={1.5} opacity={p > 0.5 ? 1 : 0} />
+                <circle cx={30} cy={48} r={3.5} fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth={1.5} opacity={p > 0.5 ? 1 : 0} />
                 <circle cx={12} cy={90} r={4} fill="var(--color-ink)" opacity={p >= 1 ? 1 : 0} data-merged={p >= 1 ? "" : undefined} />
               </svg>
               <a

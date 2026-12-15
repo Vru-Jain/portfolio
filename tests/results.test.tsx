@@ -53,9 +53,9 @@ describe("Plate", () => {
     expect(img).toHaveAttribute("height", "675");
   });
 
-  it("renders at rest (no zoom) before any scroll", () => {
+  it("renders fully open (no clip) before any scroll", () => {
     const html = renderToStaticMarkup(<Plate plate={plate} />);
-    expect(html).toContain("transform:scale(1)");
+    expect(html).toContain("clip-path:inset(0% round 12px)");
   });
 });
 
