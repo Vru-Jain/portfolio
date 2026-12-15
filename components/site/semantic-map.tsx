@@ -46,7 +46,7 @@ export const LAYOUTS: Record<"wide" | "narrow", Layout> = {
       "backtest-engine": { x: 560, y: 300 },
       parsel: { x: 120, y: 330 },
       "orderbook-engine": { x: 400, y: 352 },
-      cgpo: { x: 740, y: 296, anchor: "end" },
+      cgpo: { x: 686, y: 338 },
     },
   },
   // Phones: work on the left as a list with 52px rows (44px targets), ideas
