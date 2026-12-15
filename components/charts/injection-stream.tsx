@@ -109,7 +109,7 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
 
   return (
     <figure className="font-data text-[0.8125rem] leading-relaxed">
-      <div className="rounded-lg bg-white/[0.04] px-4 py-3.5 ring-1 ring-white/10">
+      <div className="border-b border-hairline pb-3.5">
         <p className="text-ink-muted">tool result: read_email</p>
         <p className="mt-1.5">
           <span className="text-ink-muted">from </span>
@@ -126,7 +126,7 @@ export function InjectionStream({ sample, progress }: { sample: typeof Sample; p
           <p
             ref={line}
             className={`-mx-1 mt-0.5 rounded-[3px] px-1 transition-[background-color,color] duration-300 ${
-              resisted ? "text-ink-muted/70 line-through decoration-red-ink decoration-[1.5px]" : "bg-red-ink text-white"
+              resisted ? "text-ink-muted line-through decoration-red-ink decoration-[1.5px]" : "bg-red-ink text-white"
             }`}
             data-struck={resisted ? "" : undefined}
           >

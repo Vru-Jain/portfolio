@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { heroImage, site } from "@/content/data";
 import { TiltImage } from "@/components/tilt-image";
 
@@ -6,6 +7,7 @@ import { TiltImage } from "@/components/tilt-image";
  * left, the hero collage on the right, a fine grain over the green.
  */
 export function Hero() {
+  preload("/noise.webp", { as: "image", fetchPriority: "high" });
   return (
     <section className="relative overflow-hidden bg-band text-on-band">
       <div aria-hidden="true" className="grain pointer-events-none absolute inset-0" />

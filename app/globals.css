@@ -254,10 +254,12 @@ button:focus-visible {
     box-shadow: 0 2px 4px rgba(20, 22, 31, 0.06), 0 8px 8px rgba(20, 22, 31, 0.05);
   }
 }
-/* Grain on the green band (Charles Liu's "texture"): a tiled noise PNG. */
+/* Grain on the green band (Charles Liu's "texture"): a 128px noise tile, 8 KB WebP.
+   The hero preloads it, since a background image is found late and Lighthouse
+   counted this layer as the page's largest paint. */
 .grain {
-  background-image: url("/noise.png");
-  background-size: 160px;
+  background-image: url("/noise.webp");
+  background-size: 128px;
   opacity: 0.07;
   mix-blend-mode: overlay;
 }
