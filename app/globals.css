@@ -234,3 +234,35 @@ button:focus-visible {
   padding: 0.625rem 1rem 0.625rem 0;
   vertical-align: top;
 }
+
+/* Semantic map: edges draw out from the ideas once on load, so the map
+   assembles rather than appearing whole. Labels get a stroke in the band's
+   own yellow so lines pass behind them, the way map labels sit on roads. */
+@keyframes edge-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.map-edge {
+  stroke-dasharray: 1;
+  animation: edge-draw 900ms var(--ease-out-strong) both;
+}
+.map-label {
+  paint-order: stroke;
+  stroke: var(--color-tag);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.map-idea:focus-visible,
+.map-node:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-edge {
+    animation: none;
+  }
+}

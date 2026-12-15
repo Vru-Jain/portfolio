@@ -1,46 +1,40 @@
 import { site } from "@/content/data";
-import { ExternalLinkHint } from "@/components/external-link-hint";
-import { EmailLink } from "@/components/email-link";
+import { SemanticMap } from "@/components/site/semantic-map";
 
-const link =
-  "underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink";
-
+/**
+ * The yellow band (METR's colour band): the headline and one action on the
+ * left, the semantic map of the work on the right. Below 640px the map
+ * switches to its list layout so every node keeps a 44px target.
+ */
 export function Hero() {
-  const [before, after] = site.thesis.split(site.thesisEmphasis);
   return (
-    <section className="mx-auto max-w-column px-6 pb-20 pt-14 md:pt-20">
-      <p className="rise-in text-ink-muted">
-        {site.name}. {site.role}, {site.location}.
-      </p>
-      <h1
-        className="rise-in mt-6 text-[clamp(2rem,5.5vw,3rem)] font-normal leading-[1.2]"
-        style={{ animationDelay: "80ms" }}
-      >
-        {before}
-        <em>{site.thesisEmphasis}</em>
-        {after}
-      </h1>
-      <p className="rise-in mt-8 text-ink-muted" style={{ animationDelay: "160ms" }}>
-        Find me on{" "}
-        <a href={site.links[0].href} target="_blank" rel="noreferrer" className={link}>
-          GitHub
-          <ExternalLinkHint />
-        </a>{" "}
-        or{" "}
-        <a href={site.links[1].href} target="_blank" rel="noreferrer" className={link}>
-          LinkedIn
-          <ExternalLinkHint />
-        </a>
-        , read my{" "}
-        <a href="/cv.pdf" className={link}>
-          CV
-        </a>
-        , or{" "}
-        <EmailLink email={site.email} className={link}>
-          email me
-        </EmailLink>
-        .
-      </p>
+    <section className="bg-tag text-ink">
+      <div className="mx-auto grid max-w-content items-center gap-x-12 gap-y-10 px-6 pb-14 pt-12 md:pb-20 md:pt-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h1 className="rise-in font-display text-[clamp(2.4rem,6.4vw,4.1rem)] font-extrabold leading-[1.02] tracking-[-0.01em] text-balance [font-stretch:118%]">
+            {site.headline}
+          </h1>
+          <p className="rise-in mt-6 max-w-[40ch] text-pretty" style={{ animationDelay: "80ms" }}>
+            {site.subline}
+          </p>
+          <a
+            href="/cv.pdf"
+            className="rise-in mt-8 inline-flex min-h-11 items-center rounded-md bg-ink px-5 font-display text-sm font-semibold text-tag transition-transform duration-150 [font-stretch:110%] hover:-translate-y-px active:translate-y-0"
+            style={{ animationDelay: "160ms" }}
+          >
+            Download CV (PDF)
+          </a>
+        </div>
+        <div className="lg:col-span-7">
+          <div className="hidden sm:block">
+            <SemanticMap layout="wide" />
+          </div>
+          <div className="sm:hidden">
+            <SemanticMap layout="narrow" />
+          </div>
+          <p className="mt-4 font-data text-xs text-ink-2">Select an idea to see which work carries it.</p>
+        </div>
+      </div>
     </section>
   );
 }
