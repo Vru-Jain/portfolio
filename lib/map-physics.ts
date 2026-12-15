@@ -84,8 +84,8 @@ export function step(sim: Sim, dt: number): number {
 
   for (const s of sim.springs) {
     const focused = s.idea === sim.focus;
-    const rest = focused ? s.rest * 0.3 : s.rest;
-    const k = focused ? K_EDGE * 3 : K_EDGE;
+    const rest = focused ? s.rest * 0.55 : s.rest;
+    const k = focused ? K_EDGE * 2.5 : K_EDGE;
     const A = sim.bodies[s.a].p;
     const B = sim.bodies[s.b].p;
     const dx = B.x - A.x, dy = B.y - A.y, dz = B.z - A.z;

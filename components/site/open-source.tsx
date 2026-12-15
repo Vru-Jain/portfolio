@@ -5,8 +5,8 @@ import { ExternalLinkHint } from "@/components/external-link-hint";
 import { openSource } from "@/content/data";
 import { useScrollProgress } from "@/lib/use-scroll-stage";
 
-const ROW = 96;
-const BRANCH = "M12 6 C12 24 30 18 30 36 L30 60 C30 78 12 72 12 90";
+const ROW = 120;
+const BRANCH = "M12 6 C12 28 30 22 30 46 L30 78 C30 102 12 96 12 114";
 const date = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -39,8 +39,8 @@ export function OpenSource() {
                   strokeDasharray={1}
                   strokeDashoffset={1 - p}
                 />
-                <circle cx={30} cy={48} r={3.5} fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth={1.5} opacity={p > 0.5 ? 1 : 0} />
-                <circle cx={12} cy={90} r={4} fill="var(--color-ink)" opacity={p >= 1 ? 1 : 0} data-merged={p >= 1 ? "" : undefined} />
+                <circle cx={30} cy={62} r={3.5} fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth={1.5} opacity={p > 0.5 ? 1 : 0} />
+                <circle cx={12} cy={114} r={4} fill="var(--color-ink)" opacity={p >= 1 ? 1 : 0} data-merged={p >= 1 ? "" : undefined} />
               </svg>
               <a
                 href={pr.href}

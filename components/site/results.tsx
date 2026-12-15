@@ -43,17 +43,19 @@ function Chart({ project, progress }: { project: Project; progress: number }) {
 function Step({
   project,
   index,
-  progress,
   onProgress,
   onActive,
 }: {
   project: Project;
   index: number;
-  progress: number;
   onProgress: (i: number, p: number) => void;
   onActive: (i: number) => void;
 }) {
   const { ref, progress: own } = useScrollProgress<HTMLElement>(0.9, 0.5);
+  // Phones: the chart sits above a long article, so it measures itself and
+  // reaches its result while it is still on screen. Hidden at lg, where the
+  // observer never fires and this stays at 1.
+  const { ref: inlineRef, progress: inlineProgress } = useScrollProgress<HTMLDivElement>(0.95, 0.55);
   const article = useRef<HTMLElement | null>(null);
 
   useEffect(() => onProgress(index, own), [index, own, onProgress]);
@@ -76,13 +78,13 @@ function Step({
       }}
       className="scroll-mt-6 border-b border-hairline py-14 last:border-b-0 lg:flex lg:min-h-[88vh] lg:flex-col lg:justify-center lg:border-0 lg:py-10"
     >
-      <div className="mb-8 rounded-2xl bg-stage p-5 text-on-stage sm:p-8 lg:hidden">
-        <Chart project={project} progress={progress} />
+      <div ref={inlineRef} className="mb-8 rounded-2xl bg-stage p-5 text-on-stage sm:p-8 lg:hidden">
+        <Chart project={project} progress={inlineProgress} />
       </div>
       <p className="flex flex-wrap gap-x-3 gap-y-1 font-data text-xs text-ink-muted">
         {project.concepts.map((id) => (
           <span key={id} className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: IDEA_COLOR[id].base }} />
+            <span aria-hidden="true" className="h-2 w-2 rounded-[2px] ring-1 ring-ink/30" style={{ backgroundColor: IDEA_COLOR[id].base }} />
             {concepts.find((c) => c.id === id)!.label}
           </span>
         ))}
@@ -135,8 +137,8 @@ export function Results() {
                 <div
                   key={p.slug}
                   inert={i !== active}
-                  className={`absolute inset-0 flex flex-col justify-center p-10 transition-[opacity,transform] duration-500 ease-[var(--ease-out-strong)] ${
-                    i === active ? "opacity-100" : "translate-y-4 opacity-0"
+                  className={`absolute inset-0 flex flex-col justify-center p-10 transition-[opacity,transform] ease-[var(--ease-out-strong)] ${
+                    i === active ? "opacity-100 delay-150 duration-500" : "translate-y-4 opacity-0 duration-150"
                   }`}
                 >
                   <Chart project={p} progress={progress[i]} />
@@ -147,7 +149,7 @@ export function Results() {
         </div>
         <div className="lg:col-span-5">
           {projects.map((p, i) => (
-            <Step key={p.slug} project={p} index={i} progress={progress[i]} onProgress={onProgress} onActive={setActive} />
+            <Step key={p.slug} project={p} index={i} onProgress={onProgress} onActive={setActive} />
           ))}
         </div>
       </div>

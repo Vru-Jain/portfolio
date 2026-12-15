@@ -88,7 +88,7 @@ export function Hero() {
                 >
                   <span
                     aria-hidden="true"
-                    className="h-2.5 w-2.5 rounded-[3px] border border-ink/20"
+                    className="h-2.5 w-2.5 rounded-[3px] ring-1 ring-ink/30"
                     style={{ backgroundColor: IDEA_COLOR[c.id].base }}
                   />
                   {c.label}
