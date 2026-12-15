@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { formatIST } from "@/components/site/ist-clock";
 import { Footer } from "@/components/site/footer";
+import { site } from "@/content/data";
 
 describe("formatIST", () => {
   it("formats UTC noon as 17:30 IST", () => {
@@ -15,10 +16,27 @@ describe("formatIST", () => {
   });
 });
 
-describe("Footer colophon", () => {
-  it("shows the Mumbai line and the status line", () => {
+describe("Footer", () => {
+  it("closes the page with the email address as its main action", () => {
     render(<Footer />);
-    expect(screen.getByText("Built in Mumbai.")).toBeInTheDocument();
-    expect(screen.getByText(/AI\/ML Engineer at Martech Systems/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Get in touch" })).toBeInTheDocument();
+    const email = screen.getByRole("link", { name: new RegExp(site.email) });
+    expect(email).toHaveAttribute("href", `mailto:${site.email}`);
+  });
+
+  it("links the CV and every profile, profiles in a new tab", () => {
+    render(<Footer />);
+    expect(screen.getByRole("link", { name: /CV \(PDF\)/ })).toHaveAttribute("href", "/cv.pdf");
+    for (const l of site.links) {
+      const a = screen.getByRole("link", { name: new RegExp(l.label) });
+      expect(a).toHaveAttribute("href", l.href);
+      expect(a).toHaveAttribute("target", "_blank");
+    }
+  });
+
+  it("drops the lines that repeat the hero", () => {
+    render(<Footer />);
+    expect(screen.queryByText("Built in Mumbai.")).toBeNull();
+    expect(screen.queryByText(/AI\/ML Engineer at Martech Systems/)).toBeNull();
   });
 });

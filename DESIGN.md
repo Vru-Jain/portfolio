@@ -9,7 +9,7 @@ METR's homepage structure: a deep green band at the top, then white cards and nu
 | Token | Value | Use | Contrast |
 |---|---|---|---|
 | paper | `#F6F7F5` | page | ink 16.8:1 |
-| band | `#13382B` | hero band, cards without a collage, active filter | |
+| band | `#13382B` | hero and footer bands, cards without a collage, active filter | |
 | on-band / on-band-muted | `#F1F5F1` / `#B9CCBF` | text on band | 11.7:1 / 7.7:1 |
 | ink | `#14161F` | text | |
 | ink-muted | `#545A6C` | secondary text | 6.4:1 on paper, 6.9:1 on white |
@@ -18,7 +18,7 @@ METR's homepage structure: a deep green band at the top, then white cards and nu
 | red | `#E0302A` | hostile marks, outlines, large text | 4.5:1 on white |
 | red-ink | `#B91C1C` | red small text and white-on-red fills | 6.5:1 |
 
-Contribution graph: cool grey ramp ending in ink. Footer status dot: cobalt.
+Contribution graph: cool grey ramp ending in ink. The footer is a second green band (METR's bookend): "Get in touch", the email as the one action, CV and profiles, Mumbai time.
 
 ## Typography
 

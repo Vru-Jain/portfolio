@@ -43,13 +43,13 @@ export function EmailLink({
         <ExternalLinkHint />
       </a>
       {status === "copied" ? (
-        <span role="status" className="text-ink-muted">
+        <span role="status" className="opacity-80">
           {" "}
           (copied to clipboard)
         </span>
       ) : null}
       {status === "failed" ? (
-        <span role="status" className="text-ink-muted">
+        <span role="status" className="opacity-80">
           {" "}
           ({email})
         </span>
