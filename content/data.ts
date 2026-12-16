@@ -38,8 +38,9 @@ export type Result =
 
 /**
  * An art-directed collage (v4): a black-and-white archival photograph with flat
- * cobalt and red print, one semantic compound per project. Generated in Google
- * Stitch, 2026-12-16; captioned as AI-generated wherever it appears.
+ * cobalt and red print, one semantic compound per project. Hero, injection and
+ * lean-audit from Google Stitch; Parsel, CGPO and REANA regenerated at full
+ * resolution with agy, 2026-12-16. Captioned as AI-generated where they appear.
  */
 export type Collage = { src: string; width: number; height: number; alt: string };
 const collage = (name: string, alt: string, height = 754): Collage => ({ src: `/collages/${name}.webp`, width: 1016, height, alt });
