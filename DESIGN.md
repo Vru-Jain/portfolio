@@ -18,7 +18,7 @@ METR's homepage structure: a deep green band at the top, then white cards and nu
 | red | `#E0302A` | hostile marks, outlines, large text | 4.5:1 on white |
 | red-ink | `#B91C1C` | red small text and white-on-red fills | 6.5:1 |
 
-Contribution graph: cool grey ramp ending in ink. The footer is a second green band (METR's bookend): "Get in touch", the email as the one action, CV and profiles, Mumbai time.
+Favicon: the collage style at tab size, an eye seen through a loupe on cobalt (agy, source in images/favicon/, untracked); app/favicon.ico, icon.png and apple-icon.png. Contribution graph: cool grey ramp ending in ink. The footer is a second green band (METR's bookend): "Get in touch", the email as the one action, CV and profiles, Mumbai time.
 
 ## Typography
 
