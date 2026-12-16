@@ -40,7 +40,8 @@ export type Result =
  * An art-directed collage (v4): a black-and-white archival photograph with flat
  * cobalt and red print, one semantic compound per project. Hero, injection and
  * lean-audit from Google Stitch; Parsel, CGPO and REANA regenerated at full
- * resolution with agy, 2026-12-16. Captioned as AI-generated where they appear.
+ * resolution with agy, 2026-12-16; QuantEcon made with agy the same day (prompt in
+ * images/compounds/quantecon.txt). Captioned as AI-generated where they appear.
  */
 export type Collage = { src: string; width: number; height: number; alt: string };
 const collage = (name: string, alt: string, height = 754): Collage => ({ src: `/collages/${name}.webp`, width: 1016, height, alt });
@@ -264,6 +265,7 @@ export const moreWork: {
     dataLine: "98% test coverage",
     topics: ["Open source", "Verification"],
     href: "https://github.com/QuantEcon/QuantEcon.py/pull/995",
+    image: collage("quantecon", "Collage: a blue Kalman filter trace, noisy points around one smooth line with shrinking ellipses, printed over a black-and-white photograph of the Phillips hydraulic economics machine"),
   },
   {
     slug: "orderbook-engine",

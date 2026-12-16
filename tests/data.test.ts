@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import {
   site,
@@ -35,6 +36,13 @@ describe("content integrity", () => {
     const cards = [...projects, ...moreWork];
     for (const c of cards) for (const t of c.topics) expect(topicSet.has(t), t).toBe(true);
     for (const t of topics) expect(cards.some((c) => c.topics.includes(t)), t).toBe(true);
+  });
+
+  it("leads every open-source card with a collage that exists on disk", () => {
+    for (const m of moreWork.filter((w) => w.topics.includes("Open source"))) {
+      expect(m.image, m.slug).toBeDefined();
+      expect(existsSync(`public${m.image!.src}`), m.image!.src).toBe(true);
+    }
   });
 
   it("every collage is a sized webp with a descriptive alt", () => {
