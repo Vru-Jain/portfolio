@@ -33,7 +33,7 @@ export function TiltImage({ src, alt, width, height }: { src: string; alt: strin
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => el.style.setProperty("--drift", `${Math.min(window.scrollY * 0.08, 60).toFixed(1)}px`));
+      frame = requestAnimationFrame(() => el.style.setProperty("--drift", `${-Math.min(window.scrollY * 0.08, 60).toFixed(1)}px`));
     };
     const zone = el.parentElement ?? el;
     if (fine) {

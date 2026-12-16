@@ -4,7 +4,7 @@ import path from "node:path";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-// Share cards wear the home page's band: tag yellow, ink, Archivo wide bold.
+// Share cards wear the home page's green band, light text, Archivo wide bold.
 export async function ogCard(kicker: string, title: string) {
   // Satori cannot parse woff2 or variable axes; this static TTF exists for OG only.
   const archivo = await readFile(path.join(process.cwd(), "app/fonts/archivo-wide-bold-og.ttf"));
@@ -24,7 +24,8 @@ export async function ogCard(kicker: string, title: string) {
         }}
       >
         <div style={{ fontSize: 28, color: "#B9CCBF" }}>{kicker}</div>
-        <div style={{ fontSize: 68, lineHeight: 1.05, maxWidth: 1040 }}>{title}</div>
+        {/* Case-study deks run to ~165 characters; at 68px they would overrun the 630px card. */}
+        <div style={{ fontSize: title.length > 90 ? 46 : 68, lineHeight: 1.1, maxWidth: 1040 }}>{title}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 24, color: "#B9CCBF" }}>
           <div style={{ height: 4, width: 72, background: "#8A93FF" }} />
           Vrushabh Jain · AI/ML Engineer, Mumbai

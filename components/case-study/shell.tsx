@@ -18,11 +18,11 @@ export function CaseStudyShell({
 
   return (
     <div className="mx-auto max-w-content px-6 py-14">
-      <Link href={`/#${slug}`} className={`text-sm text-ink-muted ${link}`}>
-        ← Back to results
+      <Link href="/#work" className={`text-sm text-ink-muted ${link}`}>
+        ← Back to work
       </Link>
       <header className="mt-8 border-b border-hairline pb-8">
-        <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-tight [font-stretch:112%]">
+        <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-medium leading-tight">
           {project.name}
         </h1>
         <p className="mt-3 max-w-[58ch] text-lg leading-relaxed text-ink-muted">
