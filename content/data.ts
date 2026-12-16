@@ -285,7 +285,9 @@ export const heroImage: Collage = {
 /**
  * Recognition, newest first. Credly badges from his public profile
  * (credly.com/users/vrushabh-jain.4a2f78b0), checked 2026-12-16. The Lexsi entry
- * is participation only: his placement is not confirmed, so it is not claimed.
+ * links to Lexsi's own results page, which on 2026-12-16 showed: verified by
+ * Lexsi Labs, top 25%, team DataDynamos (with Aniket Vijaybahadur Vishwakaram),
+ * certificate LX26-HM7D2-CPECF.
  */
 export const recognition: {
   name: string;
@@ -321,11 +323,11 @@ export const recognition: {
     image: { src: "/badges/alteryx.png", width: 672, height: 352 },
   },
   {
-    name: "AI Safety and Alignment Hackathon",
+    name: "AI Safety and Alignment Hackathon, top 25%",
     issuer: "Lexsi Labs",
     date: "Nov 2026",
     kind: "Hackathon",
-    href: gh("injection-resistant-agent"),
+    href: "https://hackathon.lexsi.ai/results?c=Hm7D2cpEcf",
     // The entry itself: the injection-resistant agent's collage.
     image: { src: "/collages/injection.webp", width: 1016, height: 700, cover: true },
   },

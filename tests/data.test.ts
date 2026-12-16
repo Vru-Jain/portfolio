@@ -124,4 +124,10 @@ describe("content integrity", () => {
   it("gives every recognition item a real image, never a placeholder word", () => {
     for (const r of recognition) expect(r.image?.src).toMatch(/^\/(badges|certificates|collages|photos)\//);
   });
+
+  it("links the Lexsi card to Lexsi's own verification page and states the verified placement", () => {
+    const lexsi = recognition.find((r) => r.issuer === "Lexsi Labs")!;
+    expect(lexsi.href).toBe("https://hackathon.lexsi.ai/results?c=Hm7D2cpEcf");
+    expect(lexsi.name).toContain("top 25%");
+  });
 });
