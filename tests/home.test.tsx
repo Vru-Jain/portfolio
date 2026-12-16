@@ -48,6 +48,15 @@ describe("Featured", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(all);
   });
 
+  it("shows both merged upstream projects under Open source", () => {
+    render(<Featured />);
+    fireEvent.click(screen.getByRole("button", { name: "Open source" }));
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "#open-source",
+      "https://github.com/QuantEcon/QuantEcon.py/pull/995",
+    ]);
+  });
+
   it("links case studies in the tab and code in a new tab", () => {
     render(<Featured />);
     const parsel = screen.getByRole("link", { name: /Parsel/ });

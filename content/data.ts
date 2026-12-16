@@ -257,6 +257,15 @@ export const moreWork: {
     image: collage("reana", "Collage: blue branch-and-merge lines printed over a black-and-white bubble-chamber photograph of particle tracks"),
   },
   {
+    // PR #995, merged 2026-12-16; coverage as the maintainer's review re-measured it (see openSource).
+    slug: "quantecon",
+    name: "QuantEcon.py",
+    sentence: "Kalman filter and state-space tests, merged into QuantEcon's economics library.",
+    dataLine: "98% test coverage",
+    topics: ["Open source", "Verification"],
+    href: "https://github.com/QuantEcon/QuantEcon.py/pull/995",
+  },
+  {
     slug: "orderbook-engine",
     name: "orderbook-engine",
     sentence: "A C++17 limit order book with price-time matching and O(1) cancels.",
