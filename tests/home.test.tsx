@@ -84,20 +84,24 @@ describe("Recognition", () => {
 });
 
 describe("OpenSource", () => {
-  it("lists the three merged pull requests with dates and links", () => {
+  it("lists the four merged pull requests with dates and links", () => {
     render(<OpenSource />);
     const items = screen.getAllByRole("listitem");
-    expect(items).toHaveLength(3);
+    expect(items).toHaveLength(4);
     expect(within(items[0]).getByRole("link", { name: /reana-server#819/ })).toHaveAttribute(
       "href",
       "https://github.com/reanahub/reana-server/pull/819",
     );
     expect(within(items[2]).getByText(/15 Dec 2026/)).toBeInTheDocument();
+    expect(within(items[3]).getByRole("link", { name: /QuantEcon\.py#995/ })).toHaveAttribute(
+      "href",
+      "https://github.com/QuantEcon/QuantEcon.py/pull/995",
+    );
   });
 
   it("draws every branch merged in the server render", () => {
     const html = renderToStaticMarkup(<OpenSource />);
-    expect((html.match(/data-merged=""/g) ?? []).length).toBe(3);
+    expect((html.match(/data-merged=""/g) ?? []).length).toBe(4);
   });
 });
 

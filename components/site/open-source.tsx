@@ -21,7 +21,7 @@ export function OpenSource() {
 
   return (
     <Section title="Merged upstream" id="open-source">
-      <p className="text-pretty">Three fixes merged into REANA, CERN&apos;s platform for reproducible analyses.</p>
+      <p className="text-pretty">Three fixes merged into REANA, CERN&apos;s platform for reproducible analyses, and new tests into QuantEcon.</p>
       <div className="relative mt-8">
         <span aria-hidden="true" className="absolute bottom-3 left-[11.25px] top-1.5 w-[1.5px] bg-ink" />
         <ul ref={ref}>

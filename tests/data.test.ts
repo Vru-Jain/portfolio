@@ -101,11 +101,12 @@ describe("content integrity", () => {
     expect(p.result).toMatchObject({ kind: "units", total: 70, filled: 64 });
   });
 
-  it("dates the three merged REANA pull requests", () => {
+  it("dates the four merged upstream pull requests", () => {
     expect(openSource.map((o) => `${o.repo}#${o.number} ${o.merged}`)).toEqual([
       "reana-server#819 2026-12-13",
       "reana-commons#601 2026-12-13",
       "reana-client#794 2026-12-15",
+      "QuantEcon.py#995 2026-12-16",
     ]);
   });
 

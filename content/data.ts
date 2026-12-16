@@ -199,7 +199,10 @@ export const injectionSample = {
   tuned: "tom@acme.example",
 };
 
-/** Merge dates from `gh pr view`, 2026-12-15. */
+/**
+ * Merge dates from `gh pr view`, 2026-12-16. QuantEcon #995: coverage 99% (_lss)
+ * and 98% (_kalman), as the maintainer's approving review re-measured it.
+ */
 export const openSource = [
   {
     repo: "reana-server",
@@ -221,6 +224,13 @@ export const openSource = [
     title: "Refreshes the access token when its saved expiry is invalid",
     merged: "2026-12-15",
     href: "https://github.com/reanahub/reana-client/pull/794",
+  },
+  {
+    repo: "QuantEcon.py",
+    number: 995,
+    title: "Tests the Kalman filter and state-space models to 98% coverage",
+    merged: "2026-12-16",
+    href: "https://github.com/QuantEcon/QuantEcon.py/pull/995",
   },
 ];
 
