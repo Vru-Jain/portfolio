@@ -65,9 +65,15 @@ describe("content integrity", () => {
     for (const href of links) expect(href).toMatch(/^(https:\/\/|mailto:|\/|#)/);
   });
 
-  it("lists his three Credly badges with verify links", () => {
+  it("lists his two Credly badges with verify links", () => {
     const credly = recognition.filter((r) => r.href?.startsWith("https://www.credly.com/badges/"));
-    expect(credly.map((r) => r.issuer)).toEqual(["The Linux Foundation", "Project Management Institute", "Alteryx"]);
+    expect(credly.map((r) => r.issuer)).toEqual(["The Linux Foundation", "Project Management Institute"]);
+  });
+
+  it("links the Securiti certificate to its verification page and does not call it a certification", () => {
+    const securiti = recognition.find((r) => r.issuer === "Securiti")!;
+    expect(securiti.href).toBe("https://education.securiti.ai/verification/150EB24CB-150EB0012-14AC70773/");
+    expect(securiti.kind).toBe("Certificate");
   });
 
   it("contains no banned copy", () => {

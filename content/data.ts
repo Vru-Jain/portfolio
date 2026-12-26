@@ -314,11 +314,20 @@ export const recognition: {
   name: string;
   issuer: string;
   date?: string;
-  kind: "Certification" | "Course badge" | "Certificate" | "Hackathon" | "Talk";
+  kind: "Course badge" | "Certificate" | "Hackathon" | "Talk";
   href?: string;
   /** cover: photos fill the tile; badges and certificates keep their whole shape. */
   image?: { src: string; width: number; height: number; cover?: boolean };
 }[] = [
+  {
+    // Issued 2026-12-26; the certificate itself says "Course certificate".
+    name: "AI Security & Governance",
+    issuer: "Securiti",
+    date: "Dec 2026",
+    kind: "Certificate",
+    href: "https://education.securiti.ai/verification/150EB24CB-150EB0012-14AC70773/",
+    image: { src: "/badges/securiti.png", width: 672, height: 352 },
+  },
   {
     name: "Getting Started with Rust (LFEL1002)",
     issuer: "The Linux Foundation",
@@ -334,14 +343,6 @@ export const recognition: {
     kind: "Course badge",
     href: "https://www.credly.com/badges/fee49736-c386-48b4-836a-1f0d76d840f0",
     image: { src: "/badges/pmi-genai.png", width: 672, height: 352 },
-  },
-  {
-    name: "Alteryx Designer Core Certification",
-    issuer: "Alteryx",
-    date: "Nov 2026",
-    kind: "Certification",
-    href: "https://www.credly.com/badges/9e1f7f66-5ab0-4108-a924-5afceb67b58b",
-    image: { src: "/badges/alteryx.png", width: 672, height: 352 },
   },
   {
     name: "AI Safety and Alignment Hackathon, top 25%",
