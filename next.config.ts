@@ -15,9 +15,18 @@ const nextConfig: NextConfig = {
   // testing nearly impossible to trust (a browser or intermediate cache
   // can pin the pre-fix page for the rest of the day). VERCEL is only set
   // in Vercel's own build/runtime, so this only disables caching locally.
-  // The NAUTOS case study was removed on 2026-12-16; old links land on the home page.
   async redirects() {
-    return [{ source: "/work/nautos", destination: "/", permanent: true }];
+    return [
+      // Google indexed the Vercel address as a second copy of the site.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "portfolio-neon-six-1dyxcrq28d.vercel.app" }],
+        destination: "https://vru-jain.dev/:path*",
+        permanent: true,
+      },
+      // The NAUTOS case study was removed on 2026-12-16; old links land on the home page.
+      { source: "/work/nautos", destination: "/", permanent: true },
+    ];
   },
   async headers() {
     if (process.env.VERCEL) return [];

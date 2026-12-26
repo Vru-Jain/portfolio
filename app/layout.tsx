@@ -25,6 +25,8 @@ const iosevka = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // "./" resolves to each page's own path, so every page names vru-jain.dev as its address.
+  alternates: { canonical: "./" },
   title: {
     default: "Vrushabh Jain · AI/ML Engineer, Mumbai",
     template: "%s · Vrushabh Jain",
