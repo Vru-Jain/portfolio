@@ -314,7 +314,7 @@ export const recognition: {
   name: string;
   issuer: string;
   date?: string;
-  kind: "Course badge" | "Certificate" | "Hackathon" | "Talk";
+  kind: "Certification" | "Course badge" | "Certificate" | "Hackathon" | "Talk";
   href?: string;
   /** cover: photos fill the tile; badges and certificates keep their whole shape. */
   image?: { src: string; width: number; height: number; cover?: boolean };
@@ -327,6 +327,14 @@ export const recognition: {
     kind: "Certificate",
     href: "https://education.securiti.ai/verification/150EB24CB-150EB0012-14AC70773/",
     image: { src: "/badges/securiti.png", width: 672, height: 352 },
+  },
+  {
+    name: "Alteryx Designer Core Certification",
+    issuer: "Alteryx",
+    date: "Nov 2026",
+    kind: "Certification",
+    href: "https://www.credly.com/badges/9e1f7f66-5ab0-4108-a924-5afceb67b58b",
+    image: { src: "/badges/alteryx.png", width: 672, height: 352 },
   },
   {
     name: "Getting Started with Rust (LFEL1002)",

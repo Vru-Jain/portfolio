@@ -83,7 +83,7 @@ describe("Recognition", () => {
   it("lists the badges and talks with verify links where they exist", () => {
     render(<Recognition />);
     const items = screen.getAllByRole("listitem");
-    expect(items.length).toBe(6);
+    expect(items.length).toBe(7);
     const rust = items.find((li) => li.textContent?.includes("Rust"))!;
     expect(within(rust).getByRole("link")).toHaveAttribute(
       "href",

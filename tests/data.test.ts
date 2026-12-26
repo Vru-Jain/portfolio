@@ -65,9 +65,9 @@ describe("content integrity", () => {
     for (const href of links) expect(href).toMatch(/^(https:\/\/|mailto:|\/|#)/);
   });
 
-  it("lists his two Credly badges with verify links", () => {
+  it("lists his three Credly badges with verify links", () => {
     const credly = recognition.filter((r) => r.href?.startsWith("https://www.credly.com/badges/"));
-    expect(credly.map((r) => r.issuer)).toEqual(["The Linux Foundation", "Project Management Institute"]);
+    expect(credly.map((r) => r.issuer)).toEqual(["Alteryx", "The Linux Foundation", "Project Management Institute"]);
   });
 
   it("links the Securiti certificate to its verification page and does not call it a certification", () => {
